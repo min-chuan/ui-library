@@ -57,6 +57,9 @@ importers:
       prettier:
         specifier: ^3.8.1
         version: 3.8.1
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
       vue-eslint-parser:
         specifier: ^10.4.0
         version: 10.4.0(eslint@10.0.3(jiti@2.6.1))
@@ -86,11 +89,23 @@ importers:
         specifier: ^3.2.5
         version: 3.2.6(typescript@5.9.3)
 
-  packages/components: {}
+  packages/components:
+    dependencies:
+      '@ui-library/utils':
+        specifier: workspace:^
+        version: link:../utils
+    devDependencies:
+      vue:
+        specifier: ^3.5.30
+        version: 3.5.30(typescript@5.9.3)
 
   packages/hooks: {}
 
-  packages/utils: {}
+  packages/utils:
+    devDependencies:
+      vue:
+        specifier: ^3.5.30
+        version: 3.5.30(typescript@5.9.3)
 
 packages:
 

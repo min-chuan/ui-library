@@ -2,7 +2,7 @@
 export * from './components'
 
 import components from './utils/components'
-import { App } from 'vue'
+import type { App } from 'vue'
 
 // 封装一个全局注册所有组件的插件函数
 export const install = (app: App) => {

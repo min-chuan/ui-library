@@ -2,7 +2,7 @@
 <template>
   <button>这是测试按钮</button>
 </template>
-<script setup>
+<script setup lang="ts">
   defineOptions({
     name: 'a-button',
   })
