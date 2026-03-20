@@ -18,7 +18,8 @@
   "dependencies": {
     "@ui-library/components": "workspace:^",
     "@ui-library/hooks": "workspace:^",
-    "@ui-library/utils": "workspace:^"
+    "@ui-library/utils": "workspace:^",
+    "vue": "^3.5.30"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",

@@ -50,6 +50,7 @@ export default [
     },
     rules: {
       'vue/multi-word-component-names': 'off',
+      'vue/component-definition-name-casing': 'off', // 禁用组件名大小写检查
       'no-undef': 'off',
     },
   },

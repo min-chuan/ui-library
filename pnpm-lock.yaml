@@ -17,6 +17,9 @@ importers:
       '@ui-library/utils':
         specifier: workspace:^
         version: link:packages/utils
+      vue:
+        specifier: ^3.5.30
+        version: 3.5.30(typescript@5.9.3)
     devDependencies:
       '@commitlint/cli':
         specifier: ^20.5.0
