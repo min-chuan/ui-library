@@ -1,4 +1,65 @@
+# Dependencies
 node_modules
+.pnpm-store
+
+# Build outputs
 dist
+build
+*.tgz
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Local env files
 *.local
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage
+.nyc_output
+
+# Cache
+.cache
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.turbo
+
+# Temp files
+tmp
+temp
+*.tmp
+*.temp
+
+# TypeScript
+*.tsbuildinfo
+
+# Vite
+*.local
+
+# Misc
+.npmrc
+!.npmrc.example
