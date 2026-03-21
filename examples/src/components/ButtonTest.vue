@@ -1,5 +1,5 @@
 <template>
-  <a-button />
+  <a-button>默认</a-button>
 </template>
 
 <script setup lang="ts">

@@ -1,6 +1,10 @@
 <!-- button 按钮组件的源代码 -->
 <template>
-  <button :class="[ns.b(), ns.m('primary')]">这是测试按钮</button>
+  <button :class="[ns.b(), ns.m('primary')]">
+    <span v-if="$slots.default">
+      <slot></slot>
+    </span>
+  </button>
 </template>
 <script setup lang="ts">
   import { useNamespace } from '@ui-library/hooks'
