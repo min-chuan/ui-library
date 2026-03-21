@@ -13,6 +13,7 @@
       ns.is('dashed', dashed),
       ns.is('block', block),
       ns.m('size', size),
+      ns.is('circle', circle),
     ]"
   >
     <span v-if="$slots.default">
@@ -31,6 +32,7 @@
     dashed?: boolean
     block?: boolean
     size?: 'default' | 'small' | 'large'
+    circle?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   defineOptions({
@@ -45,6 +47,7 @@
     border: false,
     dashed: false,
     size: 'default',
+    circle: false,
   })
 
   const ns = useNamespace('button')

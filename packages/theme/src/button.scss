@@ -66,15 +66,37 @@
     width: 100%;
   }
 
+  // 默认尺寸
+  &.a-button--size_default {
+    &.is-circle {
+      width: 32px;
+    }
+  }
+
+  // 小尺寸
   &.a-button--size_small {
     height: 24px;
     padding: 0 10px;
     font-size: 12px;
+    &.is-circle {
+      width: 24px;
+    }
   }
 
+  // 大尺寸
   &.a-button--size_large {
     height: 40px;
     font-size: 16px;
+    &.is-circle {
+      width: 40px;
+    }
+  }
+
+  // 圆形按钮
+  &.is-circle {
+    min-width: auto;
+    padding: 0;
+    border-radius: 50%;
   }
 }
 
