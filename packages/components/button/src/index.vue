@@ -8,6 +8,7 @@
       ns.is('round', round),
       ns.is('disabled', disabled),
       ns.is('text', text),
+      ns.is('link', link),
     ]"
   >
     <span v-if="$slots.default">
@@ -22,6 +23,7 @@
     round?: boolean
     disabled?: boolean
     text?: boolean
+    link?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   import { toRefs } from 'vue'
@@ -33,9 +35,10 @@
     round: false,
     disabled: false,
     text: false,
+    link: false,
   })
 
-  const { type, round, disabled, text } = toRefs(props)
+  const { type, round, disabled, text, link } = toRefs(props)
 
   const ns = useNamespace('button')
   // console.log('组件的命名空间是：' + ns.namespace)
