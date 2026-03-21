@@ -20,6 +20,11 @@
   border-radius: 6px;
   user-select: none;
   vertical-align: middle;
+
+  // 圆角按钮的类名
+  &.is-round {
+    border-radius: 100px;
+  }
 }
 
 // 默认按钮修改器类名
@@ -46,7 +51,7 @@
   }
 }
 
-// 主要按钮修改器类名
+// 成功按钮修改器类名
 .a-button--success {
   background-color: #14cd70;
   border-color: #14cd70;
@@ -58,7 +63,7 @@
   }
 }
 
-// 主要按钮修改器类名
+// 警告按钮修改器类名
 .a-button--warning {
   background-color: #ffa81a;
   border-color: #ffa81a;
@@ -70,7 +75,7 @@
   }
 }
 
-// 主要按钮修改器类名
+// 错误按钮修改器类名
 .a-button--error {
   background-color: #ff4a5b;
   border-color: #ff4a5b;

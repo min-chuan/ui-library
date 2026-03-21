@@ -1,6 +1,6 @@
 <!-- button 按钮组件的源代码 -->
 <template>
-  <button :class="[ns.b(), ns.m(props.type)]">
+  <button :class="[ns.b(), ns.m(type), ns.is('round', round)]">
     <span v-if="$slots.default">
       <slot></slot>
     </span>
@@ -10,14 +10,19 @@
   type ButtonTypes = 'default' | 'primary' | 'success' | 'warning' | 'error'
   interface Props {
     type?: ButtonTypes
+    round?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
+  import { toRefs } from 'vue'
   defineOptions({
     name: 'a-button',
   })
   const props = withDefaults(defineProps<Props>(), {
     type: 'default',
+    round: false,
   })
+
+  const { type, round } = toRefs(props)
 
   const ns = useNamespace('button')
   console.log('组件的命名空间是：' + ns.namespace)

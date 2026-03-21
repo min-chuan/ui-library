@@ -20,17 +20,20 @@ const defaultNamespace = 'a'
 
 export const useNamespace = (block: string) => {
   const namespace = defaultNamespace
-  // 用于生成符合BEM规范的块类名
+  // 定义b函数,用于生成符合BEM规范的块类名
   const b = (blockSuffix = '') => _bem(namespace, block, blockSuffix)
-  // 用于生成符合BEM规范的元素类名
+  // 定义e函数,用于生成符合BEM规范的元素类名
   const e = (element: string) => _bem(namespace, block, undefined, element)
-  // 用于生成符合BEM规范的修改器类名
+  // 定义m函数,用于生成符合BEM规范的修改器类名
   const m = (modifier: string, modifierValue?: string) =>
     _bem(namespace, block, undefined, undefined, modifier, modifierValue)
+  // 定义is函数,用于生成状态类名
+  const is = (activeName: string, state: boolean): string => (state ? `is-${activeName}` : '')
   return {
     namespace,
     b,
     e,
     m,
+    is,
   }
 }
