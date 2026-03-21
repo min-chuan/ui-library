@@ -2,7 +2,13 @@
 <template>
   <button
     :disabled="disabled"
-    :class="[ns.b(), ns.m(type), ns.is('round', round), ns.is('disabled', disabled)]"
+    :class="[
+      ns.b(),
+      ns.m(type),
+      ns.is('round', round),
+      ns.is('disabled', disabled),
+      ns.is('text', text),
+    ]"
   >
     <span v-if="$slots.default">
       <slot></slot>
@@ -15,6 +21,7 @@
     type?: ButtonTypes
     round?: boolean
     disabled?: boolean
+    text?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   import { toRefs } from 'vue'
@@ -25,9 +32,10 @@
     type: 'default',
     round: false,
     disabled: false,
+    text: false,
   })
 
-  const { type, round, disabled } = toRefs(props)
+  const { type, round, disabled, text } = toRefs(props)
 
   const ns = useNamespace('button')
   // console.log('组件的命名空间是：' + ns.namespace)
