@@ -8,6 +8,7 @@
     <a-button type="error">错误</a-button>
   </div>
   <hr />
+
   <p>圆角按钮</p>
   <div class="row-gap">
     <a-button round>默认</a-button>
@@ -16,6 +17,7 @@
     <a-button type="warning" round>警告</a-button>
     <a-button type="error" round>错误</a-button>
   </div>
+
   <p>禁用按钮</p>
   <div class="row-gap">
     <a-button disabled>默认</a-button>
@@ -24,6 +26,7 @@
     <a-button type="warning" disabled>警告</a-button>
     <a-button type="error" disabled>错误</a-button>
   </div>
+
   <p>文字按钮</p>
   <div class="row-gap">
     <a-button text>默认</a-button>
@@ -32,6 +35,7 @@
     <a-button type="warning" text>警告</a-button>
     <a-button type="error" text>错误</a-button>
   </div>
+
   <p>链接按钮</p>
   <div class="row-gap">
     <a-button link>默认</a-button>
@@ -40,6 +44,7 @@
     <a-button type="warning" link>警告</a-button>
     <a-button type="error" link>错误</a-button>
   </div>
+
   <p>边框按钮</p>
   <div class="row-gap">
     <a-button border>默认</a-button>
@@ -48,6 +53,7 @@
     <a-button type="warning" border>警告</a-button>
     <a-button type="error" border>错误</a-button>
   </div>
+
   <p>虚线边框按钮</p>
   <div class="row-gap">
     <a-button border dashed>默认</a-button>
@@ -56,6 +62,7 @@
     <a-button type="warning" border dashed>警告</a-button>
     <a-button type="error" border dashed>错误</a-button>
   </div>
+
   <p>块级按钮</p>
   <div class="col-gap">
     <a-button block>默认</a-button>
@@ -63,6 +70,15 @@
     <a-button type="success" block>成功</a-button>
     <a-button type="warning" block>警告</a-button>
     <a-button type="error" block>错误</a-button>
+  </div>
+
+  <p>按钮尺寸</p>
+  <div class="row-gap">
+    <a-button>默认</a-button>
+    <a-button type="primary" size="default">主要</a-button>
+    <a-button type="success" size="large">成功</a-button>
+    <a-button type="warning" size="small">警告</a-button>
+    <a-button type="error" size="small">错误</a-button>
   </div>
 </template>
 
@@ -75,6 +91,7 @@
   .row-gap {
     display: flex;
     column-gap: 10px;
+    align-items: center;
   }
   .col-gap {
     display: flex;
