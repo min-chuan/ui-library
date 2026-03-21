@@ -106,6 +106,9 @@ importers:
       '@ui-library/components':
         specifier: workspace:^
         version: 'link:'
+      '@ui-library/theme':
+        specifier: workspace:^
+        version: link:../theme
       vue:
         specifier: ^3.5.0
         version: 3.5.30(typescript@5.9.3)

@@ -18,7 +18,7 @@ const _bem = (
 // 组件库统一的命名空间
 const defaultNamespace = 'a'
 
-export const userNamespace = (block: string) => {
+export const useNamespace = (block: string) => {
   const namespace = defaultNamespace
   // 用于生成符合BEM规范的块类名
   const b = (blockSuffix = '') => _bem(namespace, block, blockSuffix)
