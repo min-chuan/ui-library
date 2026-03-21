@@ -59,6 +59,12 @@
   &.is-dashed {
     border-style: dashed;
   }
+
+  // 块级边框按钮
+  &.is-block {
+    display: block;
+    width: 100%;
+  }
 }
 
 // 默认按钮修改器类名

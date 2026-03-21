@@ -11,6 +11,7 @@
       ns.is('link', link),
       ns.is('border', border),
       ns.is('dashed', dashed),
+      ns.is('block', block),
     ]"
   >
     <span v-if="$slots.default">
@@ -27,6 +28,7 @@
     link?: boolean
     border?: boolean
     dashed?: boolean
+    block?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   defineOptions({
