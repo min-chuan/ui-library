@@ -5,6 +5,7 @@ import pluginVue from 'eslint-plugin-vue'
 import prettierPlugin from 'eslint-plugin-prettier'
 import prettierConfig from 'eslint-config-prettier'
 import vueParser from 'vue-eslint-parser'
+import globals from 'globals'
 
 export default [
   // 忽略文件
@@ -23,6 +24,10 @@ export default [
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
+      },
+      globals: {
+        ...globals.browser, // 浏览器环境（包含 console、window 等）
+        ...globals.node, // Node.js 环境（可选）
       },
     },
     plugins: {
