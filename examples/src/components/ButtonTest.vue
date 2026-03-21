@@ -16,7 +16,6 @@
     <a-button type="warning" round>警告</a-button>
     <a-button type="error" round>错误</a-button>
   </div>
-  <hr />
   <p>禁用按钮</p>
   <div class="row-gap">
     <a-button disabled>默认</a-button>
@@ -25,7 +24,6 @@
     <a-button type="warning" disabled>警告</a-button>
     <a-button type="error" disabled>错误</a-button>
   </div>
-  <hr />
   <p>文字按钮</p>
   <div class="row-gap">
     <a-button text>默认</a-button>
@@ -34,7 +32,6 @@
     <a-button type="warning" text>警告</a-button>
     <a-button type="error" text>错误</a-button>
   </div>
-  <hr />
   <p>链接按钮</p>
   <div class="row-gap">
     <a-button link>默认</a-button>
@@ -42,6 +39,22 @@
     <a-button type="success" link>成功</a-button>
     <a-button type="warning" link>警告</a-button>
     <a-button type="error" link>错误</a-button>
+  </div>
+  <p>边框按钮</p>
+  <div class="row-gap">
+    <a-button border>默认</a-button>
+    <a-button type="primary" border>主要</a-button>
+    <a-button type="success" border>成功</a-button>
+    <a-button type="warning" border>警告</a-button>
+    <a-button type="error" border>错误</a-button>
+  </div>
+  <p>虚线边框按钮</p>
+  <div class="row-gap">
+    <a-button border dashed>默认</a-button>
+    <a-button type="primary" border dashed>主要</a-button>
+    <a-button type="success" border dashed>成功</a-button>
+    <a-button type="warning" border dashed>警告</a-button>
+    <a-button type="error" border dashed>错误</a-button>
   </div>
 </template>
 

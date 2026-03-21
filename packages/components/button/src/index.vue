@@ -9,6 +9,8 @@
       ns.is('disabled', disabled),
       ns.is('text', text),
       ns.is('link', link),
+      ns.is('border', border),
+      ns.is('dashed', dashed),
     ]"
   >
     <span v-if="$slots.default">
@@ -17,28 +19,28 @@
   </button>
 </template>
 <script setup lang="ts">
-  type ButtonTypes = 'default' | 'primary' | 'success' | 'warning' | 'error'
   interface Props {
-    type?: ButtonTypes
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
     round?: boolean
     disabled?: boolean
     text?: boolean
     link?: boolean
+    border?: boolean
+    dashed?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
-  import { toRefs } from 'vue'
   defineOptions({
     name: 'a-button',
   })
-  const props = withDefaults(defineProps<Props>(), {
+  withDefaults(defineProps<Props>(), {
     type: 'default',
     round: false,
     disabled: false,
     text: false,
     link: false,
+    border: false,
+    dashed: false,
   })
-
-  const { type, round, disabled, text, link } = toRefs(props)
 
   const ns = useNamespace('button')
   // console.log('组件的命名空间是：' + ns.namespace)

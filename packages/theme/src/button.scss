@@ -46,6 +46,19 @@
       background-color: transparent;
     }
   }
+
+  // 边框按钮的类名
+  &.is-border {
+    &,
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  // 虚线边框按钮
+  &.is-dashed {
+    border-style: dashed;
+  }
 }
 
 // 默认按钮修改器类名
@@ -85,6 +98,11 @@
     &:hover {
       text-decoration-color: #4d5059;
     }
+  }
+
+  // 边框按钮的类名
+  &.is-border {
+    color: #4d5059;
   }
 }
 
@@ -126,6 +144,11 @@
       text-decoration-color: #3069ff;
     }
   }
+
+  // 边框按钮的类名
+  &.is-border {
+    color: #3069ff;
+  }
 }
 
 // 成功按钮修改器类名
@@ -165,6 +188,11 @@
     &:hover {
       text-decoration-color: #14cd70;
     }
+  }
+
+  // 边框按钮的类名
+  &.is-border {
+    color: #14cd70;
   }
 }
 
@@ -206,6 +234,11 @@
       text-decoration-color: #ffa81a;
     }
   }
+
+  // 边框按钮的类名
+  &.is-border {
+    color: #ffa81a;
+  }
 }
 
 // 错误按钮修改器类名
@@ -245,5 +278,10 @@
     &:hover {
       text-decoration-color: #ff4a5b;
     }
+  }
+
+  // 边框按钮的类名
+  &.is-border {
+    color: #ff4a5b;
   }
 }
