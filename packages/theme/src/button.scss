@@ -37,6 +37,13 @@
     border-color: #97b4fe;
     color: #3069ff;
   }
+  // 禁用按钮的类名
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: #fff;
+    border-color: #ebeef5;
+    color: #abb1bf;
+  }
 }
 
 // 主要按钮修改器类名
@@ -47,6 +54,13 @@
   &:hover {
     background-color: #6e96ff;
     border-color: #6e96ff;
+    color: #fff;
+  }
+  // 禁用按钮的类名
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: #98b4ff;
+    border-color: #98b4ff;
     color: #fff;
   }
 }
@@ -61,6 +75,13 @@
     border-color: #5bdc9b;
     color: #fff;
   }
+  // 禁用按钮的类名
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: #bae6b8;
+    border-color: #bae6b8;
+    color: #fff;
+  }
 }
 
 // 警告按钮修改器类名
@@ -73,6 +94,13 @@
     border-color: #ffc25f;
     color: #fff;
   }
+  // 禁用按钮的类名
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: #ffd48d;
+    border-color: #ffd48d;
+    color: #fff;
+  }
 }
 
 // 错误按钮修改器类名
@@ -83,6 +111,13 @@
   &:hover {
     background-color: #ff808c;
     border-color: #ff808c;
+    color: #fff;
+  }
+  // 禁用按钮的类名
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: #ffa5ad;
+    border-color: #ffa5ad;
     color: #fff;
   }
 }

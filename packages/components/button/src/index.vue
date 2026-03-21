@@ -1,6 +1,9 @@
 <!-- button 按钮组件的源代码 -->
 <template>
-  <button :class="[ns.b(), ns.m(type), ns.is('round', round)]">
+  <button
+    :disabled="disabled"
+    :class="[ns.b(), ns.m(type), ns.is('round', round), ns.is('disabled', disabled)]"
+  >
     <span v-if="$slots.default">
       <slot></slot>
     </span>
@@ -11,6 +14,7 @@
   interface Props {
     type?: ButtonTypes
     round?: boolean
+    disabled?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   import { toRefs } from 'vue'
@@ -20,14 +24,15 @@
   const props = withDefaults(defineProps<Props>(), {
     type: 'default',
     round: false,
+    disabled: false,
   })
 
-  const { type, round } = toRefs(props)
+  const { type, round, disabled } = toRefs(props)
 
   const ns = useNamespace('button')
-  console.log('组件的命名空间是：' + ns.namespace)
-  console.log('Buton的类名是：' + ns.b('wrap'))
-  console.log('生成元素类名:', ns.e('item'))
-  console.log('生成修改器类名:', ns.m('size', 'small'))
+  // console.log('组件的命名空间是：' + ns.namespace)
+  // console.log('Buton的类名是：' + ns.b('wrap'))
+  // console.log('生成元素类名:', ns.e('item'))
+  // console.log('生成修改器类名:', ns.m('size', 'small'))
 </script>
 <style scoped></style>
