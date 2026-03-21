@@ -3,11 +3,11 @@
   <button :class="[ns.b(), ns.m('primary')]">这是测试按钮</button>
 </template>
 <script setup lang="ts">
-  import { userNamespace } from '@ui-library/hooks'
+  import { useNamespace } from '@ui-library/hooks'
   defineOptions({
     name: 'a-button',
   })
-  const ns = userNamespace('button')
+  const ns = useNamespace('button')
   console.log('组件的命名空间是：' + ns.namespace)
   console.log('Buton的类名是：' + ns.b('wrap'))
   console.log('生成元素类名:', ns.e('item'))
