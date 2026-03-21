@@ -1,0 +1,11 @@
+// 全局组件类型声明
+// 注意：对于运行时才能获得的类型，TypeScript本身并不支持，需要插件+声明文件配合
+// 使得 Vue(Official)插件能够识别全局注册的组件及其 Props 类型
+
+declare module 'vue' {
+  export interface GlobalComponents {
+    'a-button': (typeof import('./components/button'))['AButton']
+    // 未来添加更多组件...
+  }
+}
+export {}
