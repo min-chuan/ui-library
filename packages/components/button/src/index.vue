@@ -12,7 +12,7 @@
       ns.is('border', border),
       ns.is('dashed', dashed),
       ns.is('block', block),
-      ns.m('size', size),
+      ns.m('size', _size),
       ns.is('circle', circle),
       ns.is('loading', loading || _loading),
       ns.is('button-group', _isGroup),
@@ -67,7 +67,7 @@
     link: false,
     border: false,
     dashed: false,
-    size: 'default',
+    size: undefined,
     circle: false,
     icon: undefined,
     suffixIcon: undefined,
@@ -96,5 +96,9 @@
 
   /* 接收数据isGroup */
   const _isGroup = inject('isGroup', false)
+  /* 接收数据groupSize */
+  const _groupSize = inject('groupSize')
+  // _size是最终计算出来的尺寸
+  const _size = (props.size || _groupSize || 'default') as string
 </script>
 <style scoped></style>
