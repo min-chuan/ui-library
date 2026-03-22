@@ -1,0 +1,13 @@
+@use './config.scss';
+// 动态拼接获取css变量名称
+// 通过 形参名... 定义Rest参数
+@function getVarName($list...) {
+  // 返回格式：--a-color-white
+  $name: '--' + config.$namespace;
+  @each $item in $list {
+    @if $item != '' {
+      $name: $name + '-' + $item;
+    }
+  }
+  @return $name;
+}
