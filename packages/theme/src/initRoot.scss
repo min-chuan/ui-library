@@ -2,4 +2,5 @@
 
 :root {
   @include mixins.set-base-color();
+  @include mixins.set-level-color();
 }

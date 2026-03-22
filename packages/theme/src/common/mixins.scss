@@ -2,11 +2,24 @@
 @use './function.scss' as fn;
 @use 'sass:map';
 
-// 用于给:root动态生成基础颜色的css变量
+// 用于给:root动态生成主题基础色的css变量
+// --a-color-black
 @mixin set-base-color() {
   @each $type in var.$types {
     $color: map.get(var.$colors, $type, base);
     $name: fn.getVarName('color', $type);
     #{$name}: #{$color};
+  }
+}
+
+// 用于给:root动态生成主题层次色的css变量
+// --a-color-black-light-1
+@mixin set-level-color($mode: 'light') {
+  @each $type in var.$types-mix {
+    @for $i from 1 through 9 {
+      $name: fn.getVarName('color', $type, $mode, $i);
+      $color: map.get(var.$colors, $type, #{$mode + '-' + $i});
+      #{$name}: #{$color};
+    }
   }
 }
