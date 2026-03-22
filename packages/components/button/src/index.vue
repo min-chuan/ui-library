@@ -1,7 +1,7 @@
 <!-- button 按钮组件的源代码 -->
 <template>
   <button
-    :disabled="disabled"
+    :disabled="disabled || loading"
     :class="[
       ns.b(),
       ns.m(type),
@@ -14,9 +14,13 @@
       ns.is('block', block),
       ns.m('size', size),
       ns.is('circle', circle),
+      ns.is('loading', loading),
     ]"
   >
     <span v-if="$slots.default" :class="[ns.e('inner')]">
+      <!-- 加载icon图标 -->
+      <span v-if="loading" class="iconfont icon-jiazai" :class="ns.is('loading-animate', loading)">
+      </span>
       <!-- 前置icon图标 -->
       <span v-if="icon" class="iconfont" :class="icon"></span>
       <slot></slot>
@@ -41,6 +45,7 @@
     circle?: boolean
     icon?: string // 普通按钮前置图标 或 圆形按钮图标
     suffixIcon?: string
+    loading?: boolean
   }
   import { useNamespace } from '@ui-library/hooks'
   defineOptions({
@@ -56,7 +61,9 @@
     dashed: false,
     size: 'default',
     circle: false,
-    icon: '',
+    icon: undefined,
+    suffixIcon: undefined,
+    loading: false,
   })
 
   const ns = useNamespace('button')

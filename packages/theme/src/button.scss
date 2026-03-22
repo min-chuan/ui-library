@@ -128,7 +128,8 @@
   }
 
   // 禁用按钮的类名
-  &.is-disabled {
+  &.is-disabled,
+  &.is-loading {
     cursor: not-allowed;
     &,
     &:hover {
@@ -173,7 +174,8 @@
   }
 
   // 禁用按钮的类名
-  &.is-disabled {
+  &.is-disabled,
+  &.is-loading {
     cursor: not-allowed;
     &,
     &:hover {
@@ -218,7 +220,8 @@
   }
 
   // 禁用按钮的类名
-  &.is-disabled {
+  &.is-disabled,
+  &.is-loading {
     cursor: not-allowed;
     &,
     &:hover {
@@ -263,7 +266,8 @@
   }
 
   // 禁用按钮的类名
-  &.is-disabled {
+  &.is-disabled,
+  &.is-loading {
     cursor: not-allowed;
     &,
     &:hover {
@@ -308,7 +312,8 @@
   }
 
   // 禁用按钮的类名
-  &.is-disabled {
+  &.is-disabled,
+  &.is-loading {
     cursor: not-allowed;
     &,
     &:hover {
