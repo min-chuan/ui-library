@@ -16,9 +16,15 @@
       ns.is('circle', circle),
     ]"
   >
-    <span v-if="$slots.default">
+    <span v-if="$slots.default" :class="[ns.e('inner')]">
+      <!-- 前置icon图标 -->
+      <span v-if="icon" class="iconfont" :class="icon"></span>
       <slot></slot>
+      <!-- 后置icon图标 -->
+      <span v-if="suffixIcon" class="iconfont" :class="suffixIcon"></span>
     </span>
+    <!-- 图形按钮的icon图标 -->
+    <span v-if="circle && icon" class="iconfont" :class="icon"></span>
   </button>
 </template>
 <script setup lang="ts">
@@ -33,6 +39,8 @@
     block?: boolean
     size?: 'default' | 'small' | 'large'
     circle?: boolean
+    icon?: string // 普通按钮前置图标 或 圆形按钮图标
+    suffixIcon?: string
   }
   import { useNamespace } from '@ui-library/hooks'
   defineOptions({
@@ -48,6 +56,7 @@
     dashed: false,
     size: 'default',
     circle: false,
+    icon: '',
   })
 
   const ns = useNamespace('button')

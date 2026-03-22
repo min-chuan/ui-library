@@ -1,6 +1,9 @@
 // 向外按需导出所有组件
 export * from './components'
 
+// 一次性导入所有icon-fonts
+import './utils/icon-fonts/iconfont.css'
+
 import components from './utils/components'
 import type { App } from 'vue'
 

@@ -29,6 +29,7 @@ export const useNamespace = (block: string) => {
     _bem(namespace, block, undefined, undefined, modifier, modifierValue)
   // 定义is函数,用于生成状态类名
   const is = (activeName: string, state: boolean): string => (state ? `is-${activeName}` : '')
+
   return {
     namespace,
     b,

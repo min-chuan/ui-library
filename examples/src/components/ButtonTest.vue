@@ -89,6 +89,29 @@
     <a-button type="warning" size="small" circle>警告</a-button>
     <a-button type="error" size="small" circle>错误</a-button>
   </div>
+  <div class="row-gap">
+    <a-button circle icon="icon-fangda-xianxing"></a-button>
+    <a-button type="primary" size="default" circle icon="icon-gouxuan-xianxing"></a-button>
+    <a-button type="success" size="large" circle icon="icon-pc-xianxing"></a-button>
+    <a-button type="warning" size="small" circle icon="icon-tianjia-xianxing"></a-button>
+    <a-button type="error" size="small" circle icon="icon-liebiao-xianxing"></a-button>
+  </div>
+
+  <p>图标按钮</p>
+  <div class="row-gap">
+    <a-button icon="icon-fangda-xianxing">默认</a-button>
+    <a-button type="primary" size="default" icon="icon-gouxuan-xianxing">主要</a-button>
+    <a-button type="success" size="large" icon="icon-pc-xianxing">成功</a-button>
+    <a-button type="warning" size="small" icon="icon-tianjia-xianxing">警告</a-button>
+    <a-button type="error" size="small" icon="icon-liebiao-xianxing">错误</a-button>
+  </div>
+  <div class="row-gap">
+    <a-button suffix-icon="icon-fangda-xianxing">默认</a-button>
+    <a-button type="primary" suffix-icon="icon-gouxuan-xianxing">主要</a-button>
+    <a-button type="success" suffix-icon="icon-pc-xianxing">成功</a-button>
+    <a-button type="warning" suffix-icon="icon-tianjia-xianxing">警告</a-button>
+    <a-button type="error" suffix-icon="icon-liebiao-xianxing">错误</a-button>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -101,6 +124,7 @@
     display: flex;
     column-gap: 10px;
     align-items: center;
+    margin-bottom: 10px;
   }
   .col-gap {
     display: flex;

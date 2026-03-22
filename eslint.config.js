@@ -10,7 +10,7 @@ import globals from 'globals'
 export default [
   // 忽略文件
   {
-    ignores: ['**/node_modules/**', '**/dist/**', 'pnpm-lock.yaml'],
+    ignores: ['**/node_modules/**', '**/dist/**', 'pnpm-lock.yaml', '**/icon-fonts/**'],
   },
 
   // JavaScript 基础配置

@@ -71,6 +71,9 @@
     &.is-circle {
       width: 32px;
     }
+    .iconfont {
+      font-size: 14px;
+    }
   }
 
   // 小尺寸
@@ -81,6 +84,9 @@
     &.is-circle {
       width: 24px;
     }
+    .iconfont {
+      font-size: 12px;
+    }
   }
 
   // 大尺寸
@@ -90,6 +96,9 @@
     &.is-circle {
       width: 40px;
     }
+    .iconfont {
+      font-size: 16px;
+    }
   }
 
   // 圆形按钮
@@ -98,6 +107,13 @@
     padding: 0;
     border-radius: 50%;
   }
+}
+
+// 默认插槽包裹元素类名
+.a-button__inner {
+  display: inline-flex;
+  gap: 0 4px;
+  align-items: center;
 }
 
 // 默认按钮修改器类名
