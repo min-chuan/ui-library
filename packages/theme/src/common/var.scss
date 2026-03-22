@@ -39,13 +39,6 @@ $color-success: map.get($colors, success, base);
 $color-warning: map.get($colors, warning, base);
 $color-error: map.get($colors, error, base);
 
-@debug $color-white;
-@debug $color-black;
-@debug $color-primary;
-@debug $color-success;
-@debug $color-warning;
-@debug $color-error;
-
 // 自定义混入(主题色设置)
 @mixin set-color-level($type, $number, $mix-color: #ffffff, $mode: light) {
   $colors: map.deep-merge(
