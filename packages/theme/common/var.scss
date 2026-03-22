@@ -1,0 +1,71 @@
+@use 'sass:map';
+@use 'sass:color';
+
+// !default 表示变量有初始值，但是允许被用户重新改写
+$colors: () !default;
+
+// 对象合并操作：map.deep-merge
+$colors: map.deep-merge(
+  (
+    black: (
+      base: #000000,
+    ),
+    white: (
+      base: #ffffff,
+    ),
+    primary: (
+      base: #3069ff,
+    ),
+    success: (
+      base: #14cd70,
+    ),
+    warning: (
+      base: #ffa81a,
+    ),
+    error: (
+      base: #ff4a5b,
+    ),
+  ),
+  $colors
+);
+
+// 取值操作：map.get(变量,属性,属性...)
+// 取出基础色
+$color-white: map.get($colors, white, base);
+$color-black: map.get($colors, black, base);
+$color-primary: map.get($colors, primary, base);
+$color-success: map.get($colors, success, base);
+$color-warning: map.get($colors, warning, base);
+$color-error: map.get($colors, error, base);
+
+@debug $color-white;
+@debug $color-black;
+@debug $color-primary;
+@debug $color-success;
+@debug $color-warning;
+@debug $color-error;
+
+// 自定义混入
+@mixin set-color-level($type, $number, $mix-color: #ffffff, $mode: light) {
+  $colors: map.deep-merge(
+    (
+      $type: (
+        #{$mode}-#{$number}: color.mix($mix-color, map.get($colors, $type, base), $number * 10 * 1%),
+      ),
+    ),
+    $colors
+  ) !global; // !global扩展作用域到全局，这里表示修改全局的$colors
+}
+
+// 生成层次色
+$types-mix: (black, primary, success, warning, error);
+// @each $item in 数组 {}
+@each $type in $types-mix {
+  // @for 变量 from 初始值 through 终值 {}
+  @for $i from 1 through 9 {
+    // 通过 @include 调用自定义的mixin函数
+    @include set-color-level($type, $i);
+  }
+}
+
+@debug $colors;
