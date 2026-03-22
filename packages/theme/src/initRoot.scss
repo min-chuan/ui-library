@@ -1,8 +1,5 @@
-@use './common/var.scss' as *;
+@use './common/mixins.scss';
 
 :root {
-  --a-color-primary: #{$color-primary};
-  --a-color-success: #{$color-success};
-  --a-color-warning: #{$color-warning};
-  --a-color-error: #{$color-error};
+  @include mixins.set-base-color();
 }
