@@ -1,7 +1,7 @@
 <!-- button 按钮组件的源代码 -->
 <template>
   <button
-    :disabled="disabled || loading"
+    :disabled="disabled || loading || _loading"
     :class="[
       ns.b(),
       ns.m(type),
@@ -14,12 +14,17 @@
       ns.is('block', block),
       ns.m('size', size),
       ns.is('circle', circle),
-      ns.is('loading', loading),
+      ns.is('loading', loading || _loading),
     ]"
+    @click="clickHandler"
   >
     <span v-if="$slots.default" :class="[ns.e('inner')]">
       <!-- 加载icon图标 -->
-      <span v-if="loading" class="iconfont icon-jiazai" :class="ns.is('loading-animate', loading)">
+      <span
+        v-if="loading || _loading"
+        class="iconfont icon-jiazai"
+        :class="ns.is('loading-animate', loading || _loading)"
+      >
       </span>
       <!-- 前置icon图标 -->
       <span v-if="icon" class="iconfont" :class="icon"></span>
@@ -46,12 +51,14 @@
     icon?: string // 普通按钮前置图标 或 圆形按钮图标
     suffixIcon?: string
     loading?: boolean
+    beforeChange?: () => Promise<any>
   }
   import { useNamespace } from '@ui-library/hooks'
+  import { ref } from 'vue'
   defineOptions({
     name: 'a-button',
   })
-  withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<Props>(), {
     type: 'default',
     round: false,
     disabled: false,
@@ -64,6 +71,7 @@
     icon: undefined,
     suffixIcon: undefined,
     loading: false,
+    beforeChange: undefined,
   })
 
   const ns = useNamespace('button')
@@ -71,5 +79,18 @@
   // console.log('Buton的类名是：' + ns.b('wrap'))
   // console.log('生成元素类名:', ns.e('item'))
   // console.log('生成修改器类名:', ns.m('size', 'small'))
+
+  /* 自动触发加载状态 */
+  const _loading = ref(false) // 内部loading状态
+  const clickHandler = () => {
+    if (props.beforeChange) {
+      // 展示loading状态
+      _loading.value = true
+      props.beforeChange().finally(() => {
+        // 隐藏loading状态
+        _loading.value = false
+      })
+    }
+  }
 </script>
 <style scoped></style>
