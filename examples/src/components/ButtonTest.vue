@@ -132,6 +132,17 @@
     <a-button type="warning" size="small" :before-change="beforeChangeHandler">警告</a-button>
     <a-button type="error" size="small" :before-change="beforeChangeHandler">错误</a-button>
   </div>
+
+  <p>group按钮组</p>
+  <div class="row-gap">
+    <a-button-group>
+      <a-button>默认</a-button>
+      <a-button type="primary">主要</a-button>
+      <a-button type="success">成功</a-button>
+      <a-button type="warning">警告</a-button>
+      <a-button type="error">错误</a-button>
+    </a-button-group>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -139,6 +150,8 @@
 
   // 按需导入Button组件
   // import { AButton } from '../../../packages'
+  // 按需导入ButtonGroup组件
+  // import { AButtonGroup } from '../../../packages'
 
   /* 加载按钮(手动触发) */
   const loading = ref(false)

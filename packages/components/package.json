@@ -12,6 +12,7 @@
   "packageManager": "pnpm@10.28.2",
   "dependencies": {
     "@ui-library/components": "workspace:^",
+    "@ui-library/hooks": "workspace:^",
     "@ui-library/theme": "workspace:^"
   },
   "peerDependencies": {

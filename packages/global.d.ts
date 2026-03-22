@@ -5,6 +5,7 @@
 declare module 'vue' {
   export interface GlobalComponents {
     'a-button': (typeof import('./components/button'))['AButton']
+    'a-button-group': (typeof import('./components/button-group'))['AButtonGroup']
     // 未来添加更多组件...
   }
 }

@@ -107,6 +107,21 @@
     padding: 0;
     border-radius: 50%;
   }
+
+  // 是否属于按钮组
+  &.is-button-group {
+    border-radius: 0;
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    &:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+    & + .is-button-group {
+      // 从第二个button开始，叠盖左侧button有边框
+      margin-left: -2px;
+    }
+  }
 }
 
 // 默认插槽包裹元素类名

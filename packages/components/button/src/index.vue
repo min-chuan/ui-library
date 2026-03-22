@@ -15,6 +15,7 @@
       ns.m('size', size),
       ns.is('circle', circle),
       ns.is('loading', loading || _loading),
+      ns.is('button-group', _isGroup),
     ]"
     @click="clickHandler"
   >
@@ -54,7 +55,7 @@
     beforeChange?: () => Promise<any>
   }
   import { useNamespace } from '@ui-library/hooks'
-  import { ref } from 'vue'
+  import { inject, ref } from 'vue'
   defineOptions({
     name: 'a-button',
   })
@@ -92,5 +93,8 @@
       })
     }
   }
+
+  /* 接收数据isGroup */
+  const _isGroup = inject('isGroup', false)
 </script>
 <style scoped></style>

@@ -106,6 +106,9 @@ importers:
       '@ui-library/components':
         specifier: workspace:^
         version: 'link:'
+      '@ui-library/hooks':
+        specifier: workspace:^
+        version: link:../hooks
       '@ui-library/theme':
         specifier: workspace:^
         version: link:../theme
