@@ -59,8 +59,20 @@
 
   // 文本按钮的类名
   &.is-text {
+    color: var(#{fn.getVarName('button', 'is-text-color')});
     border-color: transparent;
     background-color: transparent;
+    &:hover {
+      color: var(#{fn.getVarName('button', 'hover-is-text-color')});
+      border-color: var(#{fn.getVarName('button', 'hover-is-text-bg-color')});
+      background-color: var(#{fn.getVarName('button', 'hover-is-text-bg-color')});
+    }
+    &.is-disabled,
+    &.is-loading {
+      color: var(#{fn.getVarName('button', 'disabled-is-text-color')});
+      background-color: transparent;
+      border-color: transparent;
+    }
   }
 
   // 链接按钮的类名
@@ -166,15 +178,6 @@
 
 // 默认按钮修改器类名
 .a-button--default {
-  // 文本按钮的类名
-  &.is-text {
-    color: #4d5059;
-    &:hover {
-      background-color: #f5f6fa;
-      border-color: #f5f6fa;
-    }
-  }
-
   // 边框按钮的类名
   &.is-border {
     color: #4d5059;
@@ -183,15 +186,6 @@
 
 // 主要按钮修改器类名
 .a-button--primary {
-  // 文本按钮的类名
-  &.is-text {
-    color: #3069ff;
-    &:hover {
-      background-color: #eaf0ff;
-      border-color: #eaf0ff;
-    }
-  }
-
   // 边框按钮的类名
   &.is-border {
     color: #3069ff;
@@ -200,15 +194,6 @@
 
 // 成功按钮修改器类名
 .a-button--success {
-  // 文本按钮的类名
-  &.is-text {
-    color: #14cd70;
-    &:hover {
-      background-color: #e8faf1;
-      border-color: #e8faf1;
-    }
-  }
-
   // 边框按钮的类名
   &.is-border {
     color: #14cd70;
@@ -217,15 +202,6 @@
 
 // 警告按钮修改器类名
 .a-button--warning {
-  // 文本按钮的类名
-  &.is-text {
-    color: #ffa81a;
-    &:hover {
-      background-color: #fff6e8;
-      border-color: #fff6e8;
-    }
-  }
-
   // 边框按钮的类名
   &.is-border {
     color: #ffa81a;
@@ -234,15 +210,6 @@
 
 // 错误按钮修改器类名
 .a-button--error {
-  // 文本按钮的类名
-  &.is-text {
-    color: #ff4a5b;
-    &:hover {
-      background-color: #ffedef;
-      border-color: #ffedef;
-    }
-  }
-
   // 边框按钮的类名
   &.is-border {
     color: #ff4a5b;

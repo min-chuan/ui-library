@@ -16,6 +16,7 @@
       'default': fn.getVarName('color', 'white'),
       'type': fn.getVarName('color', $type),
     ),
+
     // 按钮的hover状态
     'hover-border-color': (
         'default': fn.getVarName('color', 'primary', 'light-5'),
@@ -29,6 +30,7 @@
       'default': fn.getVarName('color', 'primary', 'light-9'),
       'type': fn.getVarName('color', $type, 'light-3'),
     ),
+
     // 按钮的禁用状态
     'disabled-border-color': (
         'default': fn.getVarName('border-color', 'disabled'),
@@ -42,6 +44,7 @@
       'default': fn.getVarName('color', 'white'),
       'type': fn.getVarName('color', $type, 'light-6'),
     ),
+
     // 定义按钮的尺寸变量
     // --a-button-size
     'size': (
@@ -51,6 +54,7 @@
     'font-size': (
         'default': fn.getVarName('font-size', 'default'),
       ),
+
     // 链接按钮-普通状态
     'is-link-color': (
         'default': fn.getVarName('text-color', 'primary'),
@@ -63,6 +67,26 @@
       ),
     // 链接按钮-禁用状态
     'disabled-is-link-color': (
+        'default': fn.getVarName('text-color', 'disabled'),
+        'type': fn.getVarName('color', $type, 'light-6'),
+      ),
+
+    // 文字按钮-普通状态
+    'is-text-color': (
+        'default': fn.getVarName('text-color', 'primary'),
+        'type': fn.getVarName('color', $type),
+      ),
+    // 文字按钮-hover状态
+    'hover-is-text-color': (
+        'default': fn.getVarName('text-color', 'primary'),
+        'type': fn.getVarName('color', $type),
+      ),
+    'hover-is-text-bg-color': (
+      'default': fn.getVarName('text-color', 'disabled'),
+      'type': fn.getVarName('color', $type, 'light-9'),
+    ),
+    // 文字按钮-禁用状态
+    'disabled-is-text-color': (
         'default': fn.getVarName('text-color', 'disabled'),
         'type': fn.getVarName('color', $type, 'light-6'),
       )
