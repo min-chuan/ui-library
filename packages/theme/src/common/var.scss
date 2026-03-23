@@ -1,7 +1,7 @@
 @use 'sass:map';
 @use 'sass:color';
 
-$types: (black, white, primary, success, warning, error);
+$types: ('black', 'white', 'primary', 'success', 'warning', 'error');
 
 /* 主题色设置 */
 // !default 表示变量有初始值，但是允许被用户重新改写
@@ -10,23 +10,23 @@ $colors: () !default;
 // 对象合并操作：map.deep-merge
 $colors: map.deep-merge(
   (
-    black: (
-      base: #000000,
+    'black': (
+      'base': #000000,
     ),
-    white: (
-      base: #ffffff,
+    'white': (
+      'base': #ffffff,
     ),
-    primary: (
-      base: #3069ff,
+    'primary': (
+      'base': #3069ff,
     ),
-    success: (
-      base: #14cd70,
+    'success': (
+      'base': #14cd70,
     ),
-    warning: (
-      base: #ffa81a,
+    'warning': (
+      'base': #ffa81a,
     ),
-    error: (
-      base: #ff4a5b,
+    'error': (
+      'base': #ff4a5b,
     ),
   ),
   $colors
@@ -34,19 +34,23 @@ $colors: map.deep-merge(
 
 // 取值操作：map.get(变量,属性,属性...)
 // 取出基础色
-$color-white: map.get($colors, white, base);
-$color-black: map.get($colors, black, base);
-$color-primary: map.get($colors, primary, base);
-$color-success: map.get($colors, success, base);
-$color-warning: map.get($colors, warning, base);
-$color-error: map.get($colors, error, base);
+$color-white: map.get($colors, 'white', 'base');
+$color-black: map.get($colors, 'black', 'base');
+$color-primary: map.get($colors, 'primary', 'base');
+$color-success: map.get($colors, 'success', 'base');
+$color-warning: map.get($colors, 'warning', 'base');
+$color-error: map.get($colors, 'error', 'base');
 
 // 自定义混入(主题色设置)
-@mixin set-color-level($type, $number, $mix-color: #ffffff, $mode: light) {
+@mixin set-color-level($type, $number, $mix-color: #ffffff, $mode: 'light') {
   $colors: map.deep-merge(
     (
       $type: (
-        #{$mode}-#{$number}: color.mix($mix-color, map.get($colors, $type, base), $number * 10 * 1%),
+        #{$mode}-#{$number}: color.mix(
+            $mix-color,
+            map.get($colors, $type, 'base'),
+            $number * 10 * 1%
+          ),
       ),
     ),
     $colors
@@ -54,7 +58,7 @@ $color-error: map.get($colors, error, base);
 }
 
 // 生成层次色
-$types-mix: (black, primary, success, warning, error);
+$types-mix: ('black', 'primary', 'success', 'warning', 'error');
 // @each $item in 数组 {}
 @each $type in $types-mix {
   // @for 变量 from 初始值 through 终值 {}
@@ -69,13 +73,13 @@ $text-color: () !default;
 $text-color: map.deep-merge(
   (
     // 文字主色
-    primary: #4d5059,
+    'primary': #4d5059,
     // 文字辅色
-    secondary: #7c808c,
+    'secondary': #7c808c,
     // 文字禁用
-    disabled: #abb1bf,
+    'disabled': #abb1bf,
     // 文字占位
-    placeholder: #c9cdd9
+    'placeholder': #c9cdd9
   ),
   $text-color
 );
@@ -85,11 +89,11 @@ $border-color: () !default;
 $border-color: map.deep-merge(
   (
     // 默认边框
-    default: #e2e6f1,
+    'default': #e2e6f1,
     // 禁用边框
-    disabled: #ebeef5,
+    'disabled': #ebeef5,
     // hover边框
-    hover: #c9cdd9
+    'hover': #c9cdd9
   ),
   $border-color
 );
@@ -98,9 +102,9 @@ $border-color: map.deep-merge(
 $font-size: () !default;
 $font-size: map.deep-merge(
   (
-    small: 12px,
-    default: 14px,
-    large: 16px,
+    'small': 12px,
+    'default': 14px,
+    'large': 16px,
   ),
   $font-size
 );
@@ -109,9 +113,17 @@ $font-size: map.deep-merge(
 $component-size: () !default;
 $component-size: map.deep-merge(
   (
-    small: 24px,
-    default: 32px,
-    large: 40px,
+    'small': 24px,
+    'default': 32px,
+    'large': 40px,
   ),
   $component-size
+);
+
+// 全局通用样式
+$global: (
+  'text-color': $text-color,
+  'border-color': $border-color,
+  'font-size': $font-size,
+  'component-size': $component-size,
 );

@@ -6,7 +6,7 @@
 // --a-color-black
 @mixin set-base-color() {
   @each $type in var.$types {
-    $color: map.get(var.$colors, $type, base);
+    $color: map.get(var.$colors, $type, 'base');
     $name: fn.getVarName('color', $type);
     #{$name}: #{$color};
   }
@@ -20,6 +20,20 @@
       $name: fn.getVarName('color', $type, $mode, $i);
       $color: map.get(var.$colors, $type, #{$mode + '-' + $i});
       #{$name}: #{$color};
+    }
+  }
+}
+
+// 用于给:root动态生成全局通用的css变量
+// --a-text-color-primary
+@mixin set-global-var() {
+  // 注意：如果@each遍历的集合是键值对结构，则可以拿到$key和$value
+  //      如果@each遍历的集合是列表结构，则只能达到$item
+  @each $key, $data in var.$global {
+    @each $key2, $data2 in $data {
+      $name: fn.getVarName($key, $key2);
+      $value: map.get(var.$global, $key, $key2);
+      #{$name}: #{$value};
     }
   }
 }
