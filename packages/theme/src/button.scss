@@ -15,10 +15,10 @@
   align-items: center;
   min-width: 80px;
   height: 32px;
-  background-color: var(--a-button-bg-color);
-  border: 2px solid var(--a-button-border-color);
   font-size: 14px;
-  color: var(--a-button-text-color);
+  background-color: var(#{fn.getVarName('button', 'bg-color')});
+  border: 2px solid var(#{fn.getVarName('button', 'border-color')});
+  color: var(#{fn.getVarName('button', 'text-color')});
 
   padding: 0 16px;
   box-sizing: border-box;
@@ -31,6 +31,13 @@
   border-radius: 6px;
   user-select: none;
   vertical-align: middle;
+
+  // 按钮hover时候的样式
+  &:hover {
+    background-color: var(#{fn.getVarName('button', 'hover', 'bg-color')});
+    border-color: var(#{fn.getVarName('button', 'hover', 'border-color')});
+    color: var(#{fn.getVarName('button', 'hover', 'text-color')});
+  }
 
   // 圆角按钮的类名
   &.is-round {
@@ -147,11 +154,11 @@
   // background-color: #fff;
   // border-color: #e2e6f1;
   // color: #4d5059;
-  &:hover {
-    background-color: #eaf0ff;
-    border-color: #97b4fe;
-    color: #3069ff;
-  }
+  // &:hover {
+  //   background-color: #eaf0ff;
+  //   border-color: #97b4fe;
+  //   color: #3069ff;
+  // }
 
   // 禁用按钮的类名
   &.is-disabled,

@@ -3,15 +3,26 @@
 // 用于声明每一类组件的私有变量
 @function getButtonVar() {
   $button: (
+    // 按钮的默认状态
     'border-color': (
-      default: fn.getVarName('border-color', 'default'),
-    ),
+        'default': fn.getVarName('border-color', 'default'),
+      ),
     'text-color': (
-      default: fn.getVarName('text-color', 'primary'),
+      'default': fn.getVarName('text-color', 'primary'),
     ),
     'bg-color': (
-      default: fn.getVarName('color', 'white'),
+      'default': fn.getVarName('color', 'white'),
     ),
+    // 按钮的hover状态
+    'hover-border-color': (
+        'default': fn.getVarName('color', 'primary', 'light-5'),
+      ),
+    'hover-text-color': (
+      'default': fn.getVarName('color', 'primary'),
+    ),
+    'hover-bg-color': (
+      'default': fn.getVarName('color', 'primary', 'light-9'),
+    )
   );
 
   @return $button;
