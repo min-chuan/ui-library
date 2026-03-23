@@ -1,37 +1,46 @@
 @use './function.scss' as fn;
 
 // 用于声明每一类组件的私有变量
-@function getButtonVar() {
+@function getButtonVar($type: '') {
   $button: (
-    // 按钮的默认状态
+    // 按钮的普通状态
     'border-color': (
         'default': fn.getVarName('border-color', 'default'),
+        'type': fn.getVarName('color', $type),
       ),
     'text-color': (
       'default': fn.getVarName('text-color', 'primary'),
+      'type': fn.getVarName('color', 'white'),
     ),
     'bg-color': (
       'default': fn.getVarName('color', 'white'),
+      'type': fn.getVarName('color', $type),
     ),
     // 按钮的hover状态
     'hover-border-color': (
         'default': fn.getVarName('color', 'primary', 'light-5'),
+        'type': fn.getVarName('color', $type, 'light-3'),
       ),
     'hover-text-color': (
       'default': fn.getVarName('color', 'primary'),
+      'type': fn.getVarName('color', 'white'),
     ),
     'hover-bg-color': (
       'default': fn.getVarName('color', 'primary', 'light-9'),
+      'type': fn.getVarName('color', $type, 'light-3'),
     ),
     // 按钮的禁用状态
     'disabled-border-color': (
         'default': fn.getVarName('border-color', 'disabled'),
+        'type': fn.getVarName('color', $type, 'light-6'),
       ),
     'disabled-text-color': (
       'default': fn.getVarName('text-color', 'disabled'),
+      'type': fn.getVarName('color', 'white'),
     ),
     'disabled-bg-color': (
       'default': fn.getVarName('color', 'white'),
+      'type': fn.getVarName('color', $type, 'light-6'),
     )
   );
 

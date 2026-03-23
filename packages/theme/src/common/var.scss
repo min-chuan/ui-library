@@ -2,6 +2,7 @@
 @use 'sass:color';
 
 $types: ('black', 'white', 'primary', 'success', 'warning', 'error');
+$types-base: ('primary', 'success', 'warning', 'error');
 
 /* 主题色设置 */
 // !default 表示变量有初始值，但是允许被用户重新改写
