@@ -15,7 +15,7 @@
   justify-content: center;
   align-items: center;
   min-width: 80px;
-  height: 32px;
+  height: var(#{fn.getVarName('button', 'size')});
   font-size: 14px;
   background-color: var(#{fn.getVarName('button', 'bg-color')});
   border: 2px solid var(#{fn.getVarName('button', 'border-color')});
@@ -99,9 +99,6 @@
 
   // 默认尺寸
   &.a-button--size_default {
-    &.is-circle {
-      width: 32px;
-    }
     .iconfont {
       font-size: 14px;
     }
@@ -109,12 +106,10 @@
 
   // 小尺寸
   &.a-button--size_small {
-    height: 24px;
+    // 覆盖尺寸变量
+    #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'small')});
     padding: 0 10px;
     font-size: 12px;
-    &.is-circle {
-      width: 24px;
-    }
     .iconfont {
       font-size: 12px;
     }
@@ -122,11 +117,9 @@
 
   // 大尺寸
   &.a-button--size_large {
-    height: 40px;
+    // 覆盖尺寸变量
+    #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'large')});
     font-size: 16px;
-    &.is-circle {
-      width: 40px;
-    }
     .iconfont {
       font-size: 16px;
     }
@@ -134,6 +127,7 @@
 
   // 圆形按钮
   &.is-circle {
+    width: var(#{fn.getVarName('button', 'size')});
     min-width: auto;
     padding: 0;
     border-radius: 50%;
