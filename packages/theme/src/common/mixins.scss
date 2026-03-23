@@ -6,8 +6,8 @@
 // --a-color-black
 @mixin set-base-color() {
   @each $type in var.$types {
-    $color: map.get(var.$colors, $type, 'base');
     $name: fn.getVarName('color', $type);
+    $color: map.get(var.$colors, $type, 'base');
     #{$name}: #{$color};
   }
 }

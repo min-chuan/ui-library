@@ -1,3 +1,5 @@
+@use './common/function.scss' as fn;
+
 .a-button {
   display: inline-flex;
   justify-content: center;
@@ -179,8 +181,9 @@
 
 // 主要按钮修改器类名
 .a-button--primary {
-  background-color: var(--a-color-primary);
-  border-color: var(--a-color-primary);
+  $var: fn.getVarName('color', 'primary');
+  background-color: var(#{$var});
+  border-color: var(#{$var});
   color: #fff;
   &:hover {
     background-color: #6e96ff;
@@ -225,8 +228,9 @@
 
 // 成功按钮修改器类名
 .a-button--success {
-  background-color: var(--a-color-success);
-  border-color: var(--a-color-success);
+  $var: fn.getVarName('color', 'success');
+  background-color: var(#{$var});
+  border-color: var(#{$var});
   color: #fff;
   &:hover {
     background-color: #5bdc9b;
@@ -271,8 +275,9 @@
 
 // 警告按钮修改器类名
 .a-button--warning {
-  background-color: #ffa81a;
-  border-color: #ffa81a;
+  $var: fn.getVarName('color', 'warning');
+  background-color: var(#{$var});
+  border-color: var(#{$var});
   color: #fff;
   &:hover {
     background-color: #ffc25f;
@@ -317,8 +322,9 @@
 
 // 错误按钮修改器类名
 .a-button--error {
-  background-color: #ff4a5b;
-  border-color: #ff4a5b;
+  $var: fn.getVarName('color', 'error');
+  background-color: var(#{$var});
+  border-color: var(#{$var});
   color: #fff;
   &:hover {
     background-color: #ff808c;
