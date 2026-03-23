@@ -34,9 +34,21 @@
 
   // 按钮hover时候的样式
   &:hover {
-    background-color: var(#{fn.getVarName('button', 'hover', 'bg-color')});
-    border-color: var(#{fn.getVarName('button', 'hover', 'border-color')});
-    color: var(#{fn.getVarName('button', 'hover', 'text-color')});
+    background-color: var(#{fn.getVarName('button', 'hover-bg-color')});
+    border-color: var(#{fn.getVarName('button', 'hover-border-color')});
+    color: var(#{fn.getVarName('button', 'hover-text-color')});
+  }
+
+  // 禁用和加载按钮的类名
+  &.is-disabled,
+  &.is-loading {
+    cursor: not-allowed;
+    &,
+    &:hover {
+      background-color: var(#{fn.getVarName('button', 'disabled-bg-color')});
+      border-color: var(#{fn.getVarName('button', 'disabled-border-color')});
+      color: var(#{fn.getVarName('button', 'disabled-text-color')});
+    }
   }
 
   // 圆角按钮的类名
@@ -161,16 +173,16 @@
   // }
 
   // 禁用按钮的类名
-  &.is-disabled,
-  &.is-loading {
-    cursor: not-allowed;
-    &,
-    &:hover {
-      background-color: #fff;
-      border-color: #ebeef5;
-      color: #abb1bf;
-    }
-  }
+  // &.is-disabled,
+  // &.is-loading {
+  //   cursor: not-allowed;
+  //   &,
+  //   &:hover {
+  //     background-color: #fff;
+  //     border-color: #ebeef5;
+  //     color: #abb1bf;
+  //   }
+  // }
 
   // 文本按钮的类名
   &.is-text {

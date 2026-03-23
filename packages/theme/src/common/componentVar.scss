@@ -22,6 +22,16 @@
     ),
     'hover-bg-color': (
       'default': fn.getVarName('color', 'primary', 'light-9'),
+    ),
+    // 按钮的禁用状态
+    'disabled-border-color': (
+        'default': fn.getVarName('border-color', 'disabled'),
+      ),
+    'disabled-text-color': (
+      'default': fn.getVarName('text-color', 'disabled'),
+    ),
+    'disabled-bg-color': (
+      'default': fn.getVarName('color', 'white'),
     )
   );
 
