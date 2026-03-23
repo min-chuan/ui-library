@@ -209,27 +209,43 @@
 
 // 主要按钮修改器类名
 .a-button--primary {
-  $var: fn.getVarName('color', 'primary');
-  background-color: var(#{$var});
-  border-color: var(#{$var});
-  color: #fff;
-  &:hover {
-    background-color: #6e96ff;
-    border-color: #6e96ff;
-    color: #fff;
-  }
+  // $var: fn.getVarName('color', 'primary');
+  // background-color: var(#{$var});
+  // border-color: var(#{$var});
+  // color: #fff;
+  // &:hover {
+  //   background-color: #6e96ff;
+  //   border-color: #6e96ff;
+  //   color: #fff;
+  // }
 
-  // 禁用按钮的类名
-  &.is-disabled,
-  &.is-loading {
-    cursor: not-allowed;
-    &,
-    &:hover {
-      background-color: #98b4ff;
-      border-color: #98b4ff;
-      color: #fff;
-    }
-  }
+  // // 禁用按钮的类名
+  // &.is-disabled,
+  // &.is-loading {
+  //   cursor: not-allowed;
+  //   &,
+  //   &:hover {
+  //     background-color: #98b4ff;
+  //     border-color: #98b4ff;
+  //     color: #fff;
+  //   }
+  // }
+
+  // 覆盖 a.a-button中的css变量的值
+  // 普通状态
+  --a-button-border-color: var(--a-color-primary);
+  --a-button-bg-color: var(--a-color-primary);
+  --a-button-text-color: var(--a-color-white);
+
+  // hover状态
+  --a-button-hover-border-color: var(--a-color-primary-light-3);
+  --a-button-hover-bg-color: var(--a-color-primary-light-3);
+  --a-button-hover-text-color: var(--a-color-white);
+
+  // 禁用状态
+  --a-button-disabled-border-color: var(--a-color-primary-light-6);
+  --a-button-disabled-bg-color: var(--a-color-primary-light-6);
+  --a-button-disabled-text-color: var(--a-color-white);
 
   // 文本按钮的类名
   &.is-text {
@@ -256,27 +272,43 @@
 
 // 成功按钮修改器类名
 .a-button--success {
-  $var: fn.getVarName('color', 'success');
-  background-color: var(#{$var});
-  border-color: var(#{$var});
-  color: #fff;
-  &:hover {
-    background-color: #5bdc9b;
-    border-color: #5bdc9b;
-    color: #fff;
-  }
+  // $var: fn.getVarName('color', 'success');
+  // background-color: var(#{$var});
+  // border-color: var(#{$var});
+  // color: #fff;
+  // &:hover {
+  //   background-color: #5bdc9b;
+  //   border-color: #5bdc9b;
+  //   color: #fff;
+  // }
 
-  // 禁用按钮的类名
-  &.is-disabled,
-  &.is-loading {
-    cursor: not-allowed;
-    &,
-    &:hover {
-      background-color: #bae6b8;
-      border-color: #bae6b8;
-      color: #fff;
-    }
-  }
+  // // 禁用按钮的类名
+  // &.is-disabled,
+  // &.is-loading {
+  //   cursor: not-allowed;
+  //   &,
+  //   &:hover {
+  //     background-color: #bae6b8;
+  //     border-color: #bae6b8;
+  //     color: #fff;
+  //   }
+  // }
+
+  // 覆盖 a.a-button中的css变量的值
+  // 普通状态
+  --a-button-border-color: var(--a-color-success);
+  --a-button-bg-color: var(--a-color-success);
+  --a-button-text-color: var(--a-color-white);
+
+  // hover状态
+  --a-button-hover-border-color: var(--a-color-success-light-3);
+  --a-button-hover-bg-color: var(--a-color-success-light-3);
+  --a-button-hover-text-color: var(--a-color-white);
+
+  // 禁用状态
+  --a-button-disabled-border-color: var(--a-color-success-light-6);
+  --a-button-disabled-bg-color: var(--a-color-success-light-6);
+  --a-button-disabled-text-color: var(--a-color-white);
 
   // 文本按钮的类名
   &.is-text {
@@ -303,27 +335,43 @@
 
 // 警告按钮修改器类名
 .a-button--warning {
-  $var: fn.getVarName('color', 'warning');
-  background-color: var(#{$var});
-  border-color: var(#{$var});
-  color: #fff;
-  &:hover {
-    background-color: #ffc25f;
-    border-color: #ffc25f;
-    color: #fff;
-  }
+  // $var: fn.getVarName('color', 'warning');
+  // background-color: var(#{$var});
+  // border-color: var(#{$var});
+  // color: #fff;
+  // &:hover {
+  //   background-color: #ffc25f;
+  //   border-color: #ffc25f;
+  //   color: #fff;
+  // }
 
-  // 禁用按钮的类名
-  &.is-disabled,
-  &.is-loading {
-    cursor: not-allowed;
-    &,
-    &:hover {
-      background-color: #ffd48d;
-      border-color: #ffd48d;
-      color: #fff;
-    }
-  }
+  // // 禁用按钮的类名
+  // &.is-disabled,
+  // &.is-loading {
+  //   cursor: not-allowed;
+  //   &,
+  //   &:hover {
+  //     background-color: #ffd48d;
+  //     border-color: #ffd48d;
+  //     color: #fff;
+  //   }
+  // }
+
+  // 覆盖 a.a-button中的css变量的值
+  // 普通状态
+  --a-button-border-color: var(--a-color-warning);
+  --a-button-bg-color: var(--a-color-warning);
+  --a-button-text-color: var(--a-color-white);
+
+  // hover状态
+  --a-button-hover-border-color: var(--a-color-warning-light-3);
+  --a-button-hover-bg-color: var(--a-color-warning-light-3);
+  --a-button-hover-text-color: var(--a-color-white);
+
+  // 禁用状态
+  --a-button-disabled-border-color: var(--a-color-warning-light-6);
+  --a-button-disabled-bg-color: var(--a-color-warning-light-6);
+  --a-button-disabled-text-color: var(--a-color-white);
 
   // 文本按钮的类名
   &.is-text {
@@ -350,27 +398,43 @@
 
 // 错误按钮修改器类名
 .a-button--error {
-  $var: fn.getVarName('color', 'error');
-  background-color: var(#{$var});
-  border-color: var(#{$var});
-  color: #fff;
-  &:hover {
-    background-color: #ff808c;
-    border-color: #ff808c;
-    color: #fff;
-  }
+  // $var: fn.getVarName('color', 'error');
+  // background-color: var(#{$var});
+  // border-color: var(#{$var});
+  // color: #fff;
+  // &:hover {
+  //   background-color: #ff808c;
+  //   border-color: #ff808c;
+  //   color: #fff;
+  // }
 
-  // 禁用按钮的类名
-  &.is-disabled,
-  &.is-loading {
-    cursor: not-allowed;
-    &,
-    &:hover {
-      background-color: #ffa5ad;
-      border-color: #ffa5ad;
-      color: #fff;
-    }
-  }
+  // // 禁用按钮的类名
+  // &.is-disabled,
+  // &.is-loading {
+  //   cursor: not-allowed;
+  //   &,
+  //   &:hover {
+  //     background-color: #ffa5ad;
+  //     border-color: #ffa5ad;
+  //     color: #fff;
+  //   }
+  // }
+
+  // 覆盖 a.a-button中的css变量的值
+  // 普通状态
+  --a-button-border-color: var(--a-color-error);
+  --a-button-bg-color: var(--a-color-error);
+  --a-button-text-color: var(--a-color-white);
+
+  // hover状态
+  --a-button-hover-border-color: var(--a-color-error-light-3);
+  --a-button-hover-bg-color: var(--a-color-error-light-3);
+  --a-button-hover-text-color: var(--a-color-white);
+
+  // 禁用状态
+  --a-button-disabled-border-color: var(--a-color-error-light-6);
+  --a-button-disabled-bg-color: var(--a-color-error-light-6);
+  --a-button-disabled-text-color: var(--a-color-white);
 
   // 文本按钮的类名
   &.is-text {
