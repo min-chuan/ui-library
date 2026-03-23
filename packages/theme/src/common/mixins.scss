@@ -37,3 +37,12 @@
     }
   }
 }
+
+// --a-button-bg-color: var(--a-color-white)
+@mixin set-component-var($com-type, $var, $var-key: 'default') {
+  @each $key, $data in $var {
+    $name: fn.getVarName($com-type, $key);
+    $value: var(#{map.get($var, $key, $var-key)});
+    #{$name}: #{$value};
+  }
+}
