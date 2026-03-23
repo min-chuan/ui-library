@@ -16,7 +16,7 @@
   align-items: center;
   min-width: 80px;
   height: var(#{fn.getVarName('button', 'size')});
-  font-size: 14px;
+  font-size: var(#{fn.getVarName('button', 'font-size')});
   background-color: var(#{fn.getVarName('button', 'bg-color')});
   border: 2px solid var(#{fn.getVarName('button', 'border-color')});
   color: var(#{fn.getVarName('button', 'text-color')});
@@ -97,32 +97,24 @@
     width: 100%;
   }
 
-  // 默认尺寸
-  &.a-button--size_default {
-    .iconfont {
-      font-size: 14px;
-    }
+  // 图标
+  .iconfont {
+    font-size: var(#{fn.getVarName('button', 'font-size')});
   }
 
   // 小尺寸
   &.a-button--size_small {
     // 覆盖尺寸变量
     #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'small')});
+    #{fn.getVarName('button','font-size')}: var(#{fn.getVarName('font-size', 'small')});
     padding: 0 10px;
-    font-size: 12px;
-    .iconfont {
-      font-size: 12px;
-    }
   }
 
   // 大尺寸
   &.a-button--size_large {
     // 覆盖尺寸变量
     #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'large')});
-    font-size: 16px;
-    .iconfont {
-      font-size: 16px;
-    }
+    #{fn.getVarName('button','font-size')}: var(#{fn.getVarName('font-size', 'large')});
   }
 
   // 圆形按钮
