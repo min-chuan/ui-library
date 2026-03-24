@@ -1,11 +1,12 @@
 <template>
-  <i :class="[ns.b()]" :style="[{ color }, { fontSize: size + 'px' }]">
+  <i :class="[ns.b()]" :style="[styledColor, styledFSize]">
     <slot></slot>
   </i>
 </template>
 
 <script setup lang="ts">
-  import { useNamespace } from '@ui-library/hooks'
+  import { useNamespace, useStyle } from '@ui-library/hooks'
+  import { computed } from 'vue'
   interface Props {
     color?: string
     size?: number | string
@@ -13,8 +14,16 @@
   defineOptions({
     name: 'a-icon',
   })
-  defineProps<Props>()
+  const props = withDefaults(defineProps<Props>(), {
+    color: undefined,
+    size: undefined,
+  })
   const ns = useNamespace('icon')
+
+  // 样式相关
+  const uStyle = useStyle()
+  const styledFSize = computed(() => uStyle.fontSize(props.size))
+  const styledColor = computed(() => uStyle.color(props.color))
 </script>
 
 <style scoped></style>
