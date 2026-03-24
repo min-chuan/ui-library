@@ -261,16 +261,4 @@
   }
 </script>
 
-<style scoped>
-  .row-gap {
-    display: flex;
-    column-gap: 10px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .col-gap {
-    display: flex;
-    flex-direction: column;
-    gap: 10px 0;
-  }
-</style>
+<style scoped></style>
