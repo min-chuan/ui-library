@@ -1,7 +1,9 @@
 <template>
   <p>基础图标</p>
   <div class="row-gap">
-    <a-icon> 默认 </a-icon>
+    <a-icon>
+      <span class="iconfont icon-fangda-xianxing"></span>
+    </a-icon>
   </div>
   <hr />
 </template>

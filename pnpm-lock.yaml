@@ -75,6 +75,9 @@ importers:
 
   examples:
     dependencies:
+      '@ui-library/components':
+        specifier: workspace:^
+        version: link:../packages/components
       '@ui-library/theme':
         specifier: workspace:^
         version: link:../packages/theme
