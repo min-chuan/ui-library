@@ -82,3 +82,23 @@
     }
   }
 }
+
+// 生成状态类名
+@mixin s($attrs, $and: true) {
+  $selector: '';
+
+  @each $attr in $attrs {
+    // 三元表达式 if(表达式,值1,值2)
+    $selector: $selector +
+      if(
+        sass($and): '&.' ; else: '.',
+      ) +
+      config.$is-prefix +
+      $attr +
+      ',';
+  }
+
+  #{$selector} {
+    @content;
+  }
+}

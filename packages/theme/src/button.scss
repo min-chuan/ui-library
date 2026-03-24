@@ -41,8 +41,7 @@
   }
 
   // 禁用和加载按钮的类名
-  &.is-disabled,
-  &.is-loading {
+  @include mixins.s(('disabled', 'loading')) {
     cursor: not-allowed;
     &,
     &:hover {
@@ -53,12 +52,12 @@
   }
 
   // 圆角按钮的类名
-  &.is-round {
+  @include mixins.s(('round')) {
     border-radius: 100px;
   }
 
   // 文本按钮的类名
-  &.is-text {
+  @include mixins.s(('text')) {
     color: var(#{fn.getVarName('button', 'is-text-color')});
     border-color: transparent;
     background-color: transparent;
@@ -67,8 +66,7 @@
       border-color: var(#{fn.getVarName('button', 'hover-is-text-bg-color')});
       background-color: var(#{fn.getVarName('button', 'hover-is-text-bg-color')});
     }
-    &.is-disabled,
-    &.is-loading {
+    @include mixins.s(('disabled', 'loading')) {
       color: var(#{fn.getVarName('button', 'disabled-is-text-color')});
       background-color: transparent;
       border-color: transparent;
@@ -76,7 +74,7 @@
   }
 
   // 链接按钮的类名
-  &.is-link {
+  @include mixins.s(('link')) {
     padding: 0;
     min-width: auto;
     height: auto;
@@ -91,15 +89,15 @@
       background-color: transparent;
       text-decoration-color: var(#{fn.getVarName('button', 'hover-is-link-color')});
     }
-    &.is-disabled,
-    &.is-loading {
+
+    @include mixins.s(('disabled', 'loading')) {
       color: var(#{fn.getVarName('button', 'disabled-is-link-color')});
       text-decoration-color: transparent;
     }
   }
 
   // 边框按钮的类名
-  &.is-border {
+  @include mixins.s(('border')) {
     color: var(#{fn.getVarName('button', 'is-border-text-color')});
     border-color: var(#{fn.getVarName('button', 'is-border-color')});
     background-color: transparent;
@@ -107,8 +105,8 @@
       color: var(#{fn.getVarName('button', 'hover-is-border-text-color')});
       border-color: var(#{fn.getVarName('button', 'hover-is-border-color')});
     }
-    &.is-disabled,
-    &.is-loading {
+
+    @include mixins.s(('disabled', 'loading')) {
       color: var(#{fn.getVarName('button', 'disabled-is-border-text-color')});
       border-color: var(#{fn.getVarName('button', 'disabled-is-border-color')});
       background-color: transparent;
@@ -116,12 +114,12 @@
   }
 
   // 虚线边框按钮
-  &.is-dashed {
+  @include mixins.s(('dashed')) {
     border-style: dashed;
   }
 
   // 块级边框按钮
-  &.is-block {
+  @include mixins.s(('block')) {
     display: block;
     width: 100%;
   }
@@ -147,7 +145,7 @@
   }
 
   // 圆形按钮
-  &.is-circle {
+  @include mixins.s(('circle')) {
     width: var(#{fn.getVarName('button', 'size')});
     min-width: auto;
     padding: 0;
@@ -155,7 +153,7 @@
   }
 
   // 是否属于按钮组
-  &.is-button-group {
+  @include mixins.s(('button-group')) {
     border-radius: 0;
     &:first-child {
       border-radius: 6px 0 0 6px;
