@@ -132,7 +132,7 @@
   }
 
   // 小尺寸
-  &.a-button--size_small {
+  @include mixins.m('size', 'small') {
     // 覆盖尺寸变量
     #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'small')});
     #{fn.getVarName('button','font-size')}: var(#{fn.getVarName('font-size', 'small')});
@@ -140,7 +140,7 @@
   }
 
   // 大尺寸
-  &.a-button--size_large {
+  @include mixins.m('size', 'large') {
     // 覆盖尺寸变量
     #{fn.getVarName('button','size')}: var(#{fn.getVarName('component-size', 'large')});
     #{fn.getVarName('button','font-size')}: var(#{fn.getVarName('font-size', 'large')});

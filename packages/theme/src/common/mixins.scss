@@ -69,3 +69,16 @@
     }
   }
 }
+
+// 生成Modifier修改器类名
+@mixin m($modifier, $value: '') {
+  $m: $b + config.$modifier-connect + $modifier;
+  @if $value != '' {
+    $m: $m + config.$modifier-value-connect + $value;
+  }
+  @at-root {
+    #{$m} {
+      @content;
+    }
+  }
+}
