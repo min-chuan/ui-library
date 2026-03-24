@@ -4,7 +4,7 @@
 @use './common/mixins.scss';
 
 // .a-button 是 button 组件基础类名
-.a-button {
+@include mixins.b('button') {
   // 声明 button 组件的私有变量，值来源于全局css变量
   // --a-button-border-color: var(#{fn.getVarName('border-color', 'default')});
   // --a-button-text-color: var(#{fn.getVarName('text-color', 'primary')});

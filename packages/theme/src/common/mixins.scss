@@ -1,5 +1,6 @@
 @use './var.scss';
 @use './function.scss' as fn;
+@use './config.scss';
 @use 'sass:map';
 
 // 用于给:root动态生成主题基础色的css变量
@@ -38,11 +39,21 @@
   }
 }
 
+// 用于给组件生成私有css变量名
 // --a-button-bg-color: var(--a-color-white)
 @mixin set-component-var($com-type, $var, $var-key: 'default') {
   @each $key, $data in $var {
     $name: fn.getVarName($com-type, $key);
     $value: var(#{map.get($var, $key, $var-key)});
     #{$name}: #{$value};
+  }
+}
+
+// 生成Block块类名
+@mixin b($block) {
+  $b: '.' + config.$namespace + config.$connect + $block;
+  #{$b} {
+    // 占位符
+    @content;
   }
 }
