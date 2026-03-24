@@ -171,7 +171,7 @@
 }
 
 // 默认插槽包裹元素类名
-.a-button__inner {
+@include mixins.e('inner') {
   display: inline-flex;
   gap: 0 4px;
   align-items: center;

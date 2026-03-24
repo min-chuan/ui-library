@@ -51,9 +51,21 @@
 
 // 生成Block块类名
 @mixin b($block) {
-  $b: '.' + config.$namespace + config.$connect + $block;
+  $b: '.' + config.$namespace + config.$connect + $block !global;
   #{$b} {
     // 占位符
     @content;
+  }
+}
+
+// 生成Element元素类名
+@mixin e($el) {
+  $e: $b + config.$element-connect + $el;
+  // @at-root 指令可以将选择器或规则从当前的嵌套层级中提升到根层级，从而改变变量的作用域
+  @at-root {
+    #{$e} {
+      // 占位符
+      @content;
+    }
   }
 }
