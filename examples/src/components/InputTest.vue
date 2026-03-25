@@ -10,6 +10,12 @@
     <a-input disabled></a-input>
   </div>
   <hr />
+
+  <p>输入框-placeholder & maxLength</p>
+  <div class="row-gap">
+    <a-input placeholder="请输入11位手机号" :max-length="11"></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">

@@ -6,9 +6,10 @@
       <!-- 前缀区域 -->
       <input
         type="text"
-        placeholder="请输入内容"
+        :placeholder="placeholder"
         :class="[ns.e('inner')]"
         :disabled="disabled"
+        :maxlength="maxLength"
         @focus="focusHandler"
         @blur="blurHandler"
       />
@@ -25,12 +26,16 @@
 
   interface Props {
     disabled?: boolean
+    placeholder?: string
+    maxLength?: number | string
   }
   defineOptions({
     name: 'a-input',
   })
   withDefaults(defineProps<Props>(), {
     disabled: false,
+    placeholder: '请输入内容',
+    maxLength: undefined,
   })
   const ns = useNamespace('input')
 
