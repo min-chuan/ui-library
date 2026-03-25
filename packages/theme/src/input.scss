@@ -26,6 +26,20 @@
     #{fn.getVarName('input', 'bg-color')}: var(#{fn.getVarName('color-gray', 'light-9')});
   }
 
+  // 尺寸 - small
+  @include mixins.m('size', 'small') {
+    #{fn.getVarName('input', 'round')}: var(#{fn.getVarName('component-round', 'small')});
+    #{fn.getVarName('input', 'size')}: var(#{fn.getVarName('component-size', 'small')});
+    #{fn.getVarName('input', 'font-size')}: var(#{fn.getVarName('font-size', 'small')});
+  }
+
+  // 尺寸 - large
+  @include mixins.m('size', 'large') {
+    #{fn.getVarName('input', 'round')}: var(#{fn.getVarName('component-round', 'large')});
+    #{fn.getVarName('input', 'size')}: var(#{fn.getVarName('component-size', 'large')});
+    #{fn.getVarName('input', 'font-size')}: var(#{fn.getVarName('font-size', 'large')});
+  }
+
   // 文本框的容器
   @include mixins.e('wrapper') {
     display: inline-flex;

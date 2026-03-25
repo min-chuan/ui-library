@@ -1,19 +1,27 @@
 <template>
   <p>输入框</p>
-  <div class="row-gap">
+  <div class="col-gap">
     <a-input></a-input>
   </div>
   <hr />
 
   <p>输入框-禁用</p>
-  <div class="row-gap">
+  <div class="col-gap">
     <a-input disabled></a-input>
   </div>
   <hr />
 
   <p>输入框-placeholder & maxLength</p>
-  <div class="row-gap">
+  <div class="col-gap">
     <a-input placeholder="请输入11位手机号" :max-length="11"></a-input>
+  </div>
+  <hr />
+
+  <p>输入框-尺寸</p>
+  <div class="col-gap">
+    <a-input></a-input>
+    <a-input size="small"></a-input>
+    <a-input size="large"></a-input>
   </div>
   <hr />
 </template>
