@@ -14,6 +14,9 @@ importers:
       '@ui-library/hooks':
         specifier: workspace:^
         version: link:packages/hooks
+      '@ui-library/icons':
+        specifier: workspace:^
+        version: link:packages/icons
       '@ui-library/theme':
         specifier: workspace:^
         version: link:packages/theme
@@ -78,6 +81,9 @@ importers:
       '@ui-library/components':
         specifier: workspace:^
         version: link:../packages/components
+      '@ui-library/icons':
+        specifier: workspace:^
+        version: link:../packages/icons
       '@ui-library/theme':
         specifier: workspace:^
         version: link:../packages/theme
@@ -123,6 +129,8 @@ importers:
         version: 3.5.30(typescript@5.9.3)
 
   packages/hooks: {}
+
+  packages/icons: {}
 
   packages/theme: {}
 

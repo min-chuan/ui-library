@@ -8,9 +8,19 @@
     </a-icon>
   </div>
   <hr />
+  <p>Svg 图标</p>
+  <div class="row-gap">
+    <a-icon :color="color" :size="size">
+      <Activity />
+    </a-icon>
+    <a-icon :color="color" :size="size">
+      <Tv />
+    </a-icon>
+  </div>
 </template>
 
 <script setup lang="ts">
+  import { Activity, Tv } from '@ui-library/icons'
   import { ref } from 'vue'
 
   // 按需导入
