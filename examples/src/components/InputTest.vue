@@ -40,6 +40,12 @@
     <a-input size="large" prefix-icon="icon-fangda-xianxing" :suffix-icon="Tv"></a-input>
   </div>
   <hr />
+
+  <p>输入框-前缀、后缀文本内容</p>
+  <div class="col-gap">
+    <a-input prefix="￥" suffix="RMB"></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">

@@ -13,7 +13,10 @@
     <div :class="[ns.e('wrapper')]">
       <!-- 前缀区域 -->
       <div v-if="_prefix" :class="[ns.e('fix-wrapper'), ns.e('prefix')]">
-        <a-icon :icon="prefixIcon"></a-icon>
+        <!-- 小图标 -->
+        <a-icon v-if="prefixIcon" :icon="prefixIcon"></a-icon>
+        <!-- 文本内容 -->
+        <span v-if="prefix">{{ prefix }}</span>
       </div>
       <input
         type="text"
@@ -26,7 +29,10 @@
       />
       <!-- 后缀区域 -->
       <div v-if="_suffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
-        <a-icon :icon="suffixIcon"></a-icon>
+        <!-- 小图标 -->
+        <a-icon v-if="suffixIcon" :icon="suffixIcon"></a-icon>
+        <!-- 文本内容 -->
+        <span v-if="suffix">{{ suffix }}</span>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -47,6 +53,8 @@
     round?: boolean
     prefixIcon?: string | Component
     suffixIcon?: string | Component
+    prefix?: string
+    suffix?: string
   }
   defineOptions({
     name: 'a-input',
@@ -59,6 +67,8 @@
     round: false,
     prefixIcon: undefined,
     suffixIcon: undefined,
+    prefix: undefined,
+    suffix: undefined,
   })
   const ns = useNamespace('input')
 
@@ -72,8 +82,8 @@
   }
 
   // 前缀与后缀
-  const _prefix = computed(() => props.prefixIcon !== undefined)
-  const _suffix = computed(() => props.suffixIcon !== undefined)
+  const _prefix = computed(() => props.prefixIcon || props.prefix)
+  const _suffix = computed(() => props.suffixIcon || props.suffix)
 </script>
 
 <style scoped></style>
