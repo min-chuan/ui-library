@@ -15,8 +15,15 @@
   }
 
   // focus 状态
-  @include mixins.s(('focus')) {
+  @include mixins.s('focus') {
     #{fn.getVarName('input', 'border-color')}: var(#{fn.getVarName('color', 'primary')});
+  }
+
+  // disabled 状态
+  @include mixins.s('disabled') {
+    #{fn.getVarName('input', 'text-color')}: var(#{fn.getVarName('text-color', 'disabled')});
+    #{fn.getVarName('input', 'border-color')}: var(#{fn.getVarName('border-color', 'disabled')});
+    #{fn.getVarName('input', 'bg-color')}: var(#{fn.getVarName('color-gray', 'light-9')});
   }
 
   // 文本框的容器

@@ -1,13 +1,14 @@
 <template>
-  <div :class="[ns.b(), ns.is('focus', _isFocus)]">
+  <div :class="[ns.b(), ns.is('focus', _isFocus), ns.is('disabled', disabled)]">
     <!-- 前置区域 -->
     <div :class="[ns.e('aside-wrapper')]"></div>
     <div :class="[ns.e('wrapper')]">
       <!-- 前缀区域 -->
       <input
-        :class="[ns.e('inner')]"
         type="text"
         placeholder="请输入内容"
+        :class="[ns.e('inner')]"
+        :disabled="disabled"
         @focus="focusHandler"
         @blur="blurHandler"
       />
@@ -22,8 +23,14 @@
   import { useNamespace } from '@ui-library/hooks'
   import { ref } from 'vue'
 
+  interface Props {
+    disabled?: boolean
+  }
   defineOptions({
     name: 'a-input',
+  })
+  withDefaults(defineProps<Props>(), {
+    disabled: false,
   })
   const ns = useNamespace('input')
 

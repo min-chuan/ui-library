@@ -52,12 +52,12 @@
   }
 
   // 圆角按钮的类名
-  @include mixins.s(('round')) {
+  @include mixins.s('round') {
     border-radius: 100px;
   }
 
   // 文本按钮的类名
-  @include mixins.s(('text')) {
+  @include mixins.s('text') {
     color: var(#{fn.getVarName('button', 'is-text-color')});
     border-color: transparent;
     background-color: transparent;
@@ -74,7 +74,7 @@
   }
 
   // 链接按钮的类名
-  @include mixins.s(('link')) {
+  @include mixins.s('link') {
     padding: 0;
     min-width: auto;
     height: auto;
@@ -97,7 +97,7 @@
   }
 
   // 边框按钮的类名
-  @include mixins.s(('border')) {
+  @include mixins.s('border') {
     color: var(#{fn.getVarName('button', 'is-border-text-color')});
     border-color: var(#{fn.getVarName('button', 'is-border-color')});
     background-color: transparent;
@@ -114,12 +114,12 @@
   }
 
   // 虚线边框按钮
-  @include mixins.s(('dashed')) {
+  @include mixins.s('dashed') {
     border-style: dashed;
   }
 
   // 块级边框按钮
-  @include mixins.s(('block')) {
+  @include mixins.s('block') {
     display: block;
     width: 100%;
   }
@@ -145,7 +145,7 @@
   }
 
   // 圆形按钮
-  @include mixins.s(('circle')) {
+  @include mixins.s('circle') {
     width: var(#{fn.getVarName('button', 'size')});
     min-width: auto;
     padding: 0;
