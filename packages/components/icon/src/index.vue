@@ -7,9 +7,11 @@
 <script setup lang="ts">
   import { useNamespace, useStyle } from '@ui-library/hooks'
   import { computed } from 'vue'
+  import type { Component } from 'vue'
   interface Props {
     color?: string
     size?: number | string
+    icon?: string | Component
   }
   defineOptions({
     name: 'a-icon',
@@ -17,6 +19,7 @@
   const props = withDefaults(defineProps<Props>(), {
     color: undefined,
     size: undefined,
+    icon: undefined,
   })
   const ns = useNamespace('icon')
 
