@@ -12,6 +12,9 @@
     <div :class="[ns.e('aside-wrapper')]"></div>
     <div :class="[ns.e('wrapper')]">
       <!-- 前缀区域 -->
+      <div v-if="_prefix" :class="[ns.e('fix-wrapper'), ns.e('prefix')]">
+        <a-icon :icon="prefixIcon"></a-icon>
+      </div>
       <input
         type="text"
         :placeholder="placeholder"
@@ -22,6 +25,9 @@
         @blur="blurHandler"
       />
       <!-- 后缀区域 -->
+      <div v-if="_suffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
+        <a-icon :icon="suffixIcon"></a-icon>
+      </div>
     </div>
     <!-- 后置区域 -->
     <div :class="[ns.e('aside-wrapper')]"></div>
@@ -29,8 +35,9 @@
 </template>
 
 <script setup lang="ts">
+  import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
-  import { ref } from 'vue'
+  import { computed, ref, type Component } from 'vue'
 
   interface Props {
     disabled?: boolean
@@ -38,16 +45,20 @@
     maxLength?: number | string
     size?: 'default' | 'small' | 'large'
     round?: boolean
+    prefixIcon?: string | Component
+    suffixIcon?: string | Component
   }
   defineOptions({
     name: 'a-input',
   })
-  withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<Props>(), {
     disabled: false,
     placeholder: '请输入内容',
     maxLength: undefined,
     size: 'default',
     round: false,
+    prefixIcon: undefined,
+    suffixIcon: undefined,
   })
   const ns = useNamespace('input')
 
@@ -59,6 +70,10 @@
   const blurHandler = () => {
     _isFocus.value = false
   }
+
+  // 前缀与后缀
+  const _prefix = computed(() => props.prefixIcon !== undefined)
+  const _suffix = computed(() => props.suffixIcon !== undefined)
 </script>
 
 <style scoped></style>

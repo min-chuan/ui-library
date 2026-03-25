@@ -32,10 +32,19 @@
     <a-input size="large" round></a-input>
   </div>
   <hr />
+
+  <p>输入框-前缀、后缀icon图标</p>
+  <div class="col-gap">
+    <a-input size="small" prefix-icon="icon-fangda-xianxing"></a-input>
+    <a-input :suffix-icon="Tv"></a-input>
+    <a-input size="large" prefix-icon="icon-fangda-xianxing" :suffix-icon="Tv"></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
   // import AInput from '@ui-library/components/input'
+  import { Tv } from '@ui-library/icons'
 </script>
 
 <style scoped></style>
