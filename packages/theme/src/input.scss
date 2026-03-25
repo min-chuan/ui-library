@@ -1,6 +1,10 @@
-@use './common//mixins.scss';
+@use './common/mixins.scss';
+@use './common/componentVar.scss' as comVar;
+@use './common/function.scss' as fn;
 
 @include mixins.b('input') {
+  @include mixins.set-component-var('input', comVar.getInputVar());
+
   display: inline-flex;
   align-items: center;
   width: 100%;
@@ -10,12 +14,12 @@
     align-items: center;
     box-sizing: border-box;
     width: 100%;
-    height: 32px;
-    line-height: 32px;
-    border: 2px solid red;
+    height: var(#{fn.getVarName('input', 'size')});
+    line-height: var(#{fn.getVarName('input', 'size')});
+    border: 2px solid var(#{fn.getVarName('input', 'border-color')});
     border-radius: 6px;
     padding: 0 10px;
-    background-color: #fff;
+    background-color: var(#{fn.getVarName('input', 'bg-color')});
     transition: 0.3s;
     // 文本框
     @include mixins.e('inner') {
@@ -25,8 +29,8 @@
       outline: none;
       padding: 0;
       background-color: transparent;
-      color: #333;
-      font-size: 14px;
+      color: var(#{fn.getVarName('input', 'text-color')});
+      font-size: var(#{fn.getVarName('input', 'font-size')});
       &::placeholder {
         color: #ccc;
       }
