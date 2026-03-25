@@ -2,6 +2,7 @@
 @use './function.scss' as fn;
 @use './config.scss';
 @use 'sass:map';
+@use 'sass:string';
 
 // 用于给:root动态生成主题基础色的css变量
 // --a-color-black
@@ -44,8 +45,15 @@
 @mixin set-component-var($com-type, $var, $var-key: 'default') {
   @each $key, $data in $var {
     $name: fn.getVarName($com-type, $key);
-    $value: var(#{map.get($var, $key, $var-key)});
-    #{$name}: #{$value};
+    $value: map.get($var, $key, $var-key);
+    @if $value {
+      // 判断值是否是css变量
+      $index: string.index($value, '--' + config.$namespace);
+      @if $index {
+        $value: var(#{$value});
+      }
+      #{$name}: #{$value};
+    }
   }
 }
 
