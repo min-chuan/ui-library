@@ -24,6 +24,14 @@
     <a-input size="large"></a-input>
   </div>
   <hr />
+
+  <p>输入框-圆角</p>
+  <div class="col-gap">
+    <a-input round></a-input>
+    <a-input size="small" round></a-input>
+    <a-input size="large" round></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">

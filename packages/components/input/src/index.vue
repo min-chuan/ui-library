@@ -1,5 +1,13 @@
 <template>
-  <div :class="[ns.b(), ns.is('focus', _isFocus), ns.is('disabled', disabled), ns.m('size', size)]">
+  <div
+    :class="[
+      ns.b(),
+      ns.is('focus', _isFocus),
+      ns.is('disabled', disabled),
+      ns.m('size', size),
+      ns.is('round', round),
+    ]"
+  >
     <!-- 前置区域 -->
     <div :class="[ns.e('aside-wrapper')]"></div>
     <div :class="[ns.e('wrapper')]">
@@ -29,6 +37,7 @@
     placeholder?: string
     maxLength?: number | string
     size?: 'default' | 'small' | 'large'
+    round?: boolean
   }
   defineOptions({
     name: 'a-input',
@@ -38,6 +47,7 @@
     placeholder: '请输入内容',
     maxLength: undefined,
     size: 'default',
+    round: false,
   })
   const ns = useNamespace('input')
 
