@@ -184,6 +184,17 @@
   </div>
   <hr />
 
+  <h3>输入框-keydown与keyup事件</h3>
+  <div class="col-gap">
+    <a-input
+      prepend="https://"
+      append=".com"
+      @keydown="handleKeydown"
+      @keyup="handleKeyup"
+    ></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -216,7 +227,7 @@
   /* 统计字数 */
   const value2 = ref('123456')
 
-  /* focus与blur */
+  /* focus / blur */
   const handleFocus = (e: FocusEvent) => {
     console.log('聚焦了', e)
   }
@@ -224,12 +235,20 @@
     console.log('失焦了', e)
   }
 
-  /* mouseenter与mouseleave */
+  /* mouseenter / mouseleave */
   const handleMouseenter = (e: MouseEvent) => {
     console.log('进入了', e.currentTarget)
   }
   const handleMouseleave = (e: MouseEvent) => {
     console.log('离开了', e.currentTarget)
+  }
+
+  /* keydown / keyup */
+  const handleKeydown = (e: KeyboardEvent) => {
+    console.log('按下按键', e)
+  }
+  const handleKeyup = (e: KeyboardEvent) => {
+    console.log('抬起按键', e)
   }
 </script>
 

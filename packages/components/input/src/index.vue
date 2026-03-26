@@ -24,6 +24,7 @@
         <!-- 文本内容 -->
         <span v-if="prefix">{{ prefix }}</span>
       </div>
+      <!-- 输入框 -->
       <input
         ref="_inputRef"
         :type="_inputType"
@@ -35,6 +36,8 @@
         @focus="focusEvent"
         @blur="blurEvent"
         @input="inputHandler"
+        @keydown="keydownEvent"
+        @keyup="keyupEvent"
       />
       <!-- 后缀区域 -->
       <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
@@ -113,8 +116,25 @@
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
 
   /* 事件相关 */
-  const emit = defineEmits(['input', 'clear', 'focus', 'blur', 'mouseenter', 'mouseleave'])
-  const { isFocus, blurEvent, focusEvent, mouseenterEvent, mouseleaveEvent } = useEvent()
+  const emit = defineEmits([
+    'input',
+    'clear',
+    'focus',
+    'blur',
+    'mouseenter',
+    'mouseleave',
+    'keydown',
+    'keyup',
+  ])
+  const {
+    isFocus,
+    blurEvent,
+    focusEvent,
+    mouseenterEvent,
+    mouseleaveEvent,
+    keydownEvent,
+    keyupEvent,
+  } = useEvent()
 
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })

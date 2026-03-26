@@ -30,6 +30,17 @@ export const useEvent = () => {
     emit('mouseleave', e)
   }
 
+  /* keydown / keyup */
+  const isKeydown = ref(false)
+  const keydownEvent = (e: KeyboardEvent) => {
+    isEnter.value = true
+    emit('keydown', e)
+  }
+  const keyupEvent = (e: KeyboardEvent) => {
+    isEnter.value = false
+    emit('keyup', e)
+  }
+
   return {
     isFocus,
     focusEvent,
@@ -37,5 +48,8 @@ export const useEvent = () => {
     isEnter,
     mouseenterEvent,
     mouseleaveEvent,
+    isKeydown,
+    keydownEvent,
+    keyupEvent,
   }
 }
