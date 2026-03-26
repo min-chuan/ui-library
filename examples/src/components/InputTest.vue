@@ -1,25 +1,23 @@
 <template>
-  <p>输入框</p>
+  <h3>输入框</h3>
   <div class="col-gap">
     <a-input></a-input>
   </div>
   <hr />
 
-  <p>输入框-禁用</p>
+  <h3>输入框-禁用</h3>
   <div class="col-gap">
     <a-input v-model="value" disabled></a-input>
-    <a-input v-model="value" disabled password></a-input>
-    <a-input v-model="value" disabled clearable></a-input>
   </div>
   <hr />
 
-  <p>输入框-placeholder & maxLength</p>
+  <h3>输入框-placeholder & maxLength</h3>
   <div class="col-gap">
     <a-input placeholder="请输入11位手机号" :max-length="11"></a-input>
   </div>
   <hr />
 
-  <p>输入框-尺寸</p>
+  <h3>输入框-尺寸</h3>
   <div class="col-gap">
     <a-input></a-input>
     <a-input size="small"></a-input>
@@ -27,7 +25,7 @@
   </div>
   <hr />
 
-  <p>输入框-圆角</p>
+  <h3>输入框-圆角</h3>
   <div class="col-gap">
     <a-input round></a-input>
     <a-input size="small" round></a-input>
@@ -35,7 +33,7 @@
   </div>
   <hr />
 
-  <p>输入框-前缀、后缀icon图标</p>
+  <h3>输入框-前缀、后缀icon图标</h3>
   <div class="col-gap">
     <a-input size="small" prefix-icon="icon-fangda-xianxing"></a-input>
     <a-input :suffix-icon="Tv"></a-input>
@@ -43,13 +41,13 @@
   </div>
   <hr />
 
-  <p>输入框-前缀、后缀文本内容</p>
+  <h3>输入框-前缀、后缀文本内容</h3>
   <div class="col-gap">
     <a-input prefix="￥" suffix="RMB"></a-input>
   </div>
   <hr />
 
-  <p>输入框-前置、后置区域</p>
+  <h3>输入框-前置、后置区域</h3>
   <div class="col-gap">
     <a-input>
       <!-- 前置 -->
@@ -83,13 +81,13 @@
     </a-input>
   </div>
 
-  <p>输入框-前置、后置文本</p>
+  <h3>输入框-前置、后置文本</h3>
   <div class="col-gap">
     <a-input prepend="https://" append=".com"></a-input>
   </div>
   <hr />
 
-  <p>输入框-前置、后置按钮尺寸</p>
+  <h3>输入框-前置、后置按钮尺寸</h3>
   <div class="col-gap">
     <a-input>
       <!-- 前置 -->
@@ -124,23 +122,38 @@
   </div>
   <hr />
 
-  <p>输入框-密码框</p>
+  <h3>输入框-密码框</h3>
   <div class="col-gap">
     <a-input password></a-input>
-    <a-input password clearable></a-input>
+    <span>禁用时不显示密码显示/隐藏图标</span>
+    <a-input v-model="value" disabled password></a-input>
   </div>
   <hr />
 
-  <p>输入框-数据双向绑定</p>
+  <h3>输入框-数据双向绑定</h3>
   <div class="col-gap">
     <a-input v-model="value" @input="handleInput"></a-input>
     {{ value }}
   </div>
   <hr />
 
-  <p>输入框-清空</p>
+  <h3>输入框-清空</h3>
   <div class="col-gap">
     <a-input clearable @input="handleInput2" @clear="handleClear"></a-input>
+    <span>同时拥有password和clearable属性时，只展示密码显示/隐藏图标</span>
+    <a-input password clearable></a-input>
+    <span>禁用时不显示清空图标</span>
+    <a-input v-model="value" disabled clearable></a-input>
+  </div>
+  <hr />
+
+  <h3>输入框-统计字数</h3>
+  <div class="col-gap">
+    <a-input max-length="5" count></a-input>
+    <span>没有max-length属性不展示统计字数</span>
+    <a-input count></a-input>
+    <span>禁用时不显示数字统计</span>
+    <a-input v-model="value" disabled max-length="5" count></a-input>
   </div>
   <hr />
 

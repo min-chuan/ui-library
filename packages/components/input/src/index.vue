@@ -43,6 +43,8 @@
         <a-icon v-if="_showPwdIcon" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
         <!-- 清除图标 -->
         <a-icon v-if="_showClearIcon" :icon="XCircle" @click="clearHandler"></a-icon>
+        <!-- 统计字数 -->
+        <span v-if="_showCount">{{ modelValue.length }}/{{ maxLength }}</span>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -76,8 +78,10 @@
     append?: string
     // 密码框
     password?: boolean
-    // 清空昂
+    // 清空
     clearable?: boolean
+    // 统计字数
+    count?: boolean
   }
   defineOptions({
     name: 'a-input',
@@ -95,6 +99,7 @@
     prepend: undefined,
     append: undefined,
     password: false,
+    count: undefined,
   })
   const ns = useNamespace('input')
   const emit = defineEmits(['input', 'clear'])
@@ -131,7 +136,12 @@
   /* 前缀与后缀 */
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
   const _isSuffix = computed(
-    () => props.suffixIcon || props.suffix || _showPwdIcon.value || _showClearIcon.value
+    () =>
+      props.suffixIcon ||
+      props.suffix ||
+      _showPwdIcon.value ||
+      _showClearIcon.value ||
+      _showCount.value
   )
 
   /* 前置与后置 */
@@ -146,6 +156,9 @@
   const _pwdVisible = ref(false)
   const _pwdIcon = computed(() => (_pwdVisible.value ? Eye : EyeOff))
   const _showPwdIcon = computed(() => props.password && !props.disabled)
+
+  /* 统计字数 */
+  const _showCount = computed(() => props.count && props.maxLength && !props.disabled)
 
   /* 提供尺寸数据 */
   provide('groupSize', props.size)
