@@ -134,6 +134,12 @@
     {{ value }}
   </div>
   <hr />
+
+  <p>输入框-清空</p>
+  <div class="col-gap">
+    <a-input clearable @input="handleInput2" @clear="handleClear"></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
@@ -146,6 +152,14 @@
   const handleInput = (value: string, e: InputEvent) => {
     console.log(value)
     console.log(e)
+  }
+
+  /* 清空 */
+  const handleInput2 = (value: string) => {
+    console.log(value)
+  }
+  const handleClear = () => {
+    console.log('清空')
   }
 </script>
 

@@ -40,6 +40,8 @@
         <span v-if="suffix">{{ suffix }}</span>
         <!-- 眼睛图标 -->
         <a-icon v-if="password" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
+        <!-- 清除图标 -->
+        <a-icon v-if="clearable && modelValue" :icon="XCircle" @click="clearHandler"></a-icon>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -54,7 +56,7 @@
   import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
   import { computed, provide, ref, useSlots, type Component } from 'vue'
-  import { Eye, EyeOff } from '@ui-library/icons'
+  import { Eye, EyeOff, XCircle } from '@ui-library/icons'
 
   interface Props {
     disabled?: boolean
@@ -73,6 +75,8 @@
     append?: string
     // 密码框
     password?: boolean
+    // 清空昂
+    clearable?: boolean
   }
   defineOptions({
     name: 'a-input',
@@ -102,8 +106,8 @@
     _isFocus.value = false
   }
 
-  /* 输入事件 */
-  const emit = defineEmits(['input'])
+  /* 输入相关 */
+  const emit = defineEmits(['input', 'clear'])
   const modelValue = defineModel<string>({ default: '' })
   const inputHandler = (e: InputEvent) => {
     const value = (e.currentTarget as HTMLInputElement).value
@@ -111,9 +115,19 @@
     emit('input', value, e)
   }
 
+  /* 清空相关 */
+
+  const clearHandler = () => {
+    modelValue.value = ''
+    emit('input', '')
+    emit('clear')
+  }
+
   /* 前缀与后缀 */
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
-  const _isSuffix = computed(() => props.suffixIcon || props.suffix || props.password)
+  const _isSuffix = computed(
+    () => props.suffixIcon || props.suffix || props.password || props.clearable
+  )
 
   /* 前置与后置 */
   const slots = useSlots()
