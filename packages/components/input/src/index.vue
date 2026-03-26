@@ -44,7 +44,9 @@
         <!-- 清除图标 -->
         <a-icon v-if="_showClearIcon" :icon="XCircle" @click="clearHandler"></a-icon>
         <!-- 统计字数 -->
-        <span v-if="_showCount">{{ modelValue.length }}/{{ maxLength }}</span>
+        <span v-if="_showCount" :class="[ns.is('color-error', _isColorDanger)]">
+          {{ modelValue.length }}/{{ maxLength }}
+        </span>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -159,6 +161,7 @@
 
   /* 统计字数 */
   const _showCount = computed(() => props.count && props.maxLength && !props.disabled)
+  const _isColorDanger = computed(() => modelValue.value.length > Number(props.maxLength))
 
   /* 提供尺寸数据 */
   provide('groupSize', props.size)

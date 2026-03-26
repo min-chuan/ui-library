@@ -154,6 +154,8 @@
     <a-input count></a-input>
     <span>禁用时不显示数字统计</span>
     <a-input v-model="value" disabled max-length="5" count></a-input>
+    <span>超过最大值时显示红色</span>
+    <a-input v-model="value2" max-length="5" count></a-input>
   </div>
   <hr />
 
@@ -185,6 +187,9 @@
   const handleClear = () => {
     console.log('清空')
   }
+
+  /* 统计字数 */
+  const value2 = ref('123456')
 </script>
 
 <style scoped></style>

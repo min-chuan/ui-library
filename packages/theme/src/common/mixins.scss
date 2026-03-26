@@ -3,6 +3,7 @@
 @use './config.scss';
 @use 'sass:map';
 @use 'sass:string';
+@use 'sass:meta';
 
 // 用于给:root动态生成主题基础色的css变量
 // --a-color-black
@@ -95,17 +96,19 @@
 @mixin s($attrs, $and: true) {
   $selector: '';
 
+  // 如果$attrs是字符串，转换为单元素列表
+  @if meta.type-of($attrs) == 'string' {
+    $attrs: ($attrs);
+  }
+
   @each $attr in $attrs {
     // 三元表达式 if(表达式,值1,值2)
-    $selector: $selector +
-      if(
-        sass($and): '&.' ; else: '.',
-      ) +
-      config.$is-prefix +
-      $attr +
-      ',';
+    $selector: $selector + if($and, '&.', '.') + config.$is-prefix + $attr + ',';
   }
-  @debug $selector;
+
+  // 移除最后一个逗号
+  $selector: string.slice($selector, 1, string.length($selector) - 1);
+
   #{$selector} {
     @content;
   }
