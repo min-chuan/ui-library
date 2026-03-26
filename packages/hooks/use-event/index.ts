@@ -1,5 +1,9 @@
 import { ref, getCurrentInstance } from 'vue'
 
+const hasValue = (element: EventTarget | null): element is EventTarget & { value: string } => {
+  return element !== null && 'value' in element
+}
+
 export const useEvent = () => {
   const instance = getCurrentInstance()
   if (!instance) {
@@ -31,14 +35,27 @@ export const useEvent = () => {
   }
 
   /* keydown / keyup */
-  const isKeydown = ref(false)
   const keydownEvent = (e: KeyboardEvent) => {
-    isEnter.value = true
     emit('keydown', e)
   }
   const keyupEvent = (e: KeyboardEvent) => {
-    isEnter.value = false
     emit('keyup', e)
+  }
+
+  /* input / change */
+  const inputEvent = (e: InputEvent) => {
+    if (hasValue(e.currentTarget)) {
+      emit('input', e.currentTarget.value, e)
+    } else {
+      emit('input', '', e)
+    }
+  }
+  const changeEvent = (e: Event) => {
+    if (hasValue(e.currentTarget)) {
+      emit('change', e.currentTarget.value, e)
+    } else {
+      emit('change', '', e)
+    }
   }
 
   return {
@@ -48,8 +65,9 @@ export const useEvent = () => {
     isEnter,
     mouseenterEvent,
     mouseleaveEvent,
-    isKeydown,
     keydownEvent,
     keyupEvent,
+    inputEvent,
+    changeEvent,
   }
 }

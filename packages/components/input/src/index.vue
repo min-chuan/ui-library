@@ -35,9 +35,10 @@
         :value="modelValue"
         @focus="focusEvent"
         @blur="blurEvent"
-        @input="inputHandler"
         @keydown="keydownEvent"
         @keyup="keyupEvent"
+        @input="inputHandler"
+        @change="changeEvent"
       />
       <!-- 后缀区域 -->
       <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
@@ -117,7 +118,6 @@
 
   /* 事件相关 */
   const emit = defineEmits([
-    'input',
     'clear',
     'focus',
     'blur',
@@ -125,6 +125,8 @@
     'mouseleave',
     'keydown',
     'keyup',
+    'input',
+    'change',
   ])
   const {
     isFocus,
@@ -134,14 +136,15 @@
     mouseleaveEvent,
     keydownEvent,
     keyupEvent,
+    inputEvent,
+    changeEvent,
   } = useEvent()
 
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })
   const inputHandler = (e: InputEvent) => {
-    const value = (e.currentTarget as HTMLInputElement).value
-    modelValue.value = value
-    emit('input', value, e)
+    modelValue.value = (e.currentTarget as HTMLInputElement).value
+    inputEvent(e)
   }
 
   /* 清空相关 */

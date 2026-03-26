@@ -195,6 +195,17 @@
   </div>
   <hr />
 
+  <h3>输入框-input与change事件</h3>
+  <div class="col-gap">
+    <a-input
+      prepend="https://"
+      append=".com"
+      @input="handleInput3"
+      @change="handleChange"
+    ></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -249,6 +260,14 @@
   }
   const handleKeyup = (e: KeyboardEvent) => {
     console.log('抬起按键', e)
+  }
+
+  /* input / change */
+  const handleInput3 = (value: string, e: KeyboardEvent) => {
+    console.log('input', value, e)
+  }
+  const handleChange = (value: string, e: KeyboardEvent) => {
+    console.log('change', value, e)
   }
 </script>
 
