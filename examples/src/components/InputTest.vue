@@ -56,6 +56,26 @@
       </template>
       <!-- 后置 -->
       <template #append>
+        <a-icon icon="icon-fangda-xianxing" />
+      </template>
+    </a-input>
+    <a-input>
+      <!-- 前置 -->
+      <template #prepend>
+        <a-button type="primary">提交</a-button>
+      </template>
+      <!-- 后置 -->
+      <template #append>
+        <a-button type="primary">提交</a-button>
+      </template>
+    </a-input>
+    <a-input>
+      <!-- 前置 -->
+      <template #prepend>
+        <a-icon icon="icon-fangda-xianxing" />
+      </template>
+      <!-- 后置 -->
+      <template #append>
         <a-button type="primary">提交</a-button>
       </template>
     </a-input>
