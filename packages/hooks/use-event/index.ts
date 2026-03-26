@@ -7,6 +7,8 @@ export const useEvent = () => {
   }
 
   const emit = instance.emit
+
+  /* focus / blur */
   const isFocus = ref(false)
   const focusEvent = (e: FocusEvent) => {
     isFocus.value = true
@@ -17,9 +19,23 @@ export const useEvent = () => {
     emit('blur', e)
   }
 
+  /* mouseenter / moseleave */
+  const isEnter = ref(false)
+  const mouseenterEvent = (e: MouseEvent) => {
+    isEnter.value = true
+    emit('mouseenter', e)
+  }
+  const mouseleaveEvent = (e: MouseEvent) => {
+    isEnter.value = false
+    emit('mouseleave', e)
+  }
+
   return {
     isFocus,
     focusEvent,
     blurEvent,
+    isEnter,
+    mouseenterEvent,
+    mouseleaveEvent,
   }
 }

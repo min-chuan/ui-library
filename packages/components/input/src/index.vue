@@ -8,6 +8,8 @@
       ns.is('round', round),
     ]"
     :style="[styledWidth]"
+    @mouseenter="mouseenterEvent"
+    @mouseleave="mouseleaveEvent"
   >
     <!-- 前置区域 -->
     <div v-if="_isPrepend" :class="[ns.e('aside-wrapper'), ns.e('prepend')]">
@@ -108,8 +110,11 @@
     width: undefined,
   })
   const ns = useNamespace('input')
-  const emit = defineEmits(['input', 'clear', 'focus', 'blur'])
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
+
+  /* 事件相关 */
+  const emit = defineEmits(['input', 'clear', 'focus', 'blur', 'mouseenter', 'mouseleave'])
+  const { isFocus, blurEvent, focusEvent, mouseenterEvent, mouseleaveEvent } = useEvent()
 
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })
@@ -118,9 +123,6 @@
     modelValue.value = value
     emit('input', value, e)
   }
-
-  /* 焦点相关 */
-  const { isFocus, blurEvent, focusEvent } = useEvent()
 
   /* 清空相关 */
   const clearHandler = () => {

@@ -173,6 +173,17 @@
   </div>
   <hr />
 
+  <h3>输入框-mouseenter与mouseleave事件</h3>
+  <div class="col-gap">
+    <a-input
+      prepend="https://"
+      append=".com"
+      @mouseenter="handleMouseenter"
+      @mouseleave="handleMouseleave"
+    ></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -211,6 +222,14 @@
   }
   const handleBlur = (e: FocusEvent) => {
     console.log('失焦了', e)
+  }
+
+  /* mouseenter与mouseleave */
+  const handleMouseenter = (e: MouseEvent) => {
+    console.log('进入了', e.currentTarget)
+  }
+  const handleMouseleave = (e: MouseEvent) => {
+    console.log('离开了', e.currentTarget)
   }
 </script>
 
