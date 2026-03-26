@@ -2,7 +2,7 @@
   <div
     :class="[
       ns.b(),
-      ns.is('focus', _isFocus),
+      ns.is('focus', isFocus),
       ns.is('disabled', disabled),
       ns.m('size', size),
       ns.is('round', round),
@@ -30,8 +30,8 @@
         :disabled="disabled"
         :maxlength="maxLength"
         :value="modelValue"
-        @focus="focusHandler"
-        @blur="blurHandler"
+        @focus="focusEvent"
+        @blur="blurEvent"
         @input="inputHandler"
       />
       <!-- 后缀区域 -->
@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
   import { AIcon } from '../../icon'
-  import { useNamespace, useStyle } from '@ui-library/hooks'
+  import { useEvent, useNamespace, useStyle } from '@ui-library/hooks'
   import { computed, provide, ref, useSlots, useTemplateRef, type Component } from 'vue'
   import { Eye, EyeOff, XCircle } from '@ui-library/icons'
 
@@ -108,17 +108,8 @@
     width: undefined,
   })
   const ns = useNamespace('input')
-  const emit = defineEmits(['input', 'clear'])
+  const emit = defineEmits(['input', 'clear', 'focus', 'blur'])
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
-
-  /* 焦点相关 */
-  const _isFocus = ref(false)
-  const focusHandler = () => {
-    _isFocus.value = true
-  }
-  const blurHandler = () => {
-    _isFocus.value = false
-  }
 
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })
@@ -127,6 +118,9 @@
     modelValue.value = value
     emit('input', value, e)
   }
+
+  /* 焦点相关 */
+  const { isFocus, blurEvent, focusEvent } = useEvent()
 
   /* 清空相关 */
   const clearHandler = () => {

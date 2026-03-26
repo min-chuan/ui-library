@@ -167,6 +167,12 @@
   </div>
   <hr />
 
+  <h3>输入框-focus与blur事件</h3>
+  <div class="col-gap">
+    <a-input @focus="handleFocus" @blur="handleBlur"></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -198,6 +204,14 @@
 
   /* 统计字数 */
   const value2 = ref('123456')
+
+  /* focus与blur */
+  const handleFocus = (e: FocusEvent) => {
+    console.log('聚焦了', e)
+  }
+  const handleBlur = (e: FocusEvent) => {
+    console.log('失焦了', e)
+  }
 </script>
 
 <style scoped></style>
