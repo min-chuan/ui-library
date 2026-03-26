@@ -27,8 +27,10 @@
         :class="[ns.e('inner')]"
         :disabled="disabled"
         :maxlength="maxLength"
+        :value="modelValue"
         @focus="focusHandler"
         @blur="blurHandler"
+        @input="inputHandler"
       />
       <!-- 后缀区域 -->
       <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
@@ -98,6 +100,15 @@
   }
   const blurHandler = () => {
     _isFocus.value = false
+  }
+
+  /* 输入事件 */
+  const emit = defineEmits(['input'])
+  const modelValue = defineModel<string>({ default: '' })
+  const inputHandler = (e: InputEvent) => {
+    const value = (e.currentTarget as HTMLInputElement).value
+    modelValue.value = value
+    emit('input', value, e)
   }
 
   /* 前缀与后缀 */

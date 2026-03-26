@@ -127,11 +127,26 @@
     <a-input password></a-input>
   </div>
   <hr />
+
+  <p>输入框-数据双向绑定</p>
+  <div class="col-gap">
+    <a-input v-model="value" @input="handleInput"></a-input>
+    {{ value }}
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
   // import AInput from '@ui-library/components/input'
   import { Tv } from '@ui-library/icons'
+  import { ref } from 'vue'
+
+  /* 数据双向绑定 */
+  const value = ref('hello')
+  const handleInput = (value: string, e: InputEvent) => {
+    console.log(value)
+    console.log(e)
+  }
 </script>
 
 <style scoped></style>
