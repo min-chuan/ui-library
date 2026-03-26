@@ -49,7 +49,7 @@
 <script setup lang="ts">
   import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, ref, useSlots, type Component } from 'vue'
+  import { computed, provide, ref, useSlots, type Component } from 'vue'
 
   interface Props {
     disabled?: boolean
@@ -98,10 +98,13 @@
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
   const _isSuffix = computed(() => props.suffixIcon || props.suffix)
 
-  // 前置与后置
+  /* 前置与后置 */
   const slots = useSlots()
   const _isPrepend = computed(() => !!(slots.prepend || props.prepend))
   const _isAppend = computed(() => !!(slots.append || props.append))
+
+  // 提供尺寸数据
+  provide('groupSize', props.size)
 </script>
 
 <style scoped></style>

@@ -86,6 +86,41 @@
     <a-input prepend="https://" append=".com"></a-input>
   </div>
   <hr />
+
+  <p>输入框-前置、后置按钮尺寸</p>
+  <div class="col-gap">
+    <a-input>
+      <!-- 前置 -->
+      <template #prepend>
+        <a-button type="primary">提交</a-button>
+      </template>
+      <!-- 后置 -->
+      <template #append>
+        <a-button type="primary">提交</a-button>
+      </template>
+    </a-input>
+    <a-input size="small">
+      <!-- 前置 -->
+      <template #prepend>
+        <a-button type="primary">提交</a-button>
+      </template>
+      <!-- 后置 -->
+      <template #append>
+        <a-button type="primary">提交</a-button>
+      </template>
+    </a-input>
+    <a-input size="large">
+      <!-- 前置 -->
+      <template #prepend>
+        <a-button type="primary">提交</a-button>
+      </template>
+      <!-- 后置 -->
+      <template #append>
+        <a-button type="primary">提交</a-button>
+      </template>
+    </a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
