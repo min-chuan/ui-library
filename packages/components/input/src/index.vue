@@ -39,14 +39,10 @@
         <a-icon v-if="suffixIcon" :icon="suffixIcon"></a-icon>
         <!-- 文本内容 -->
         <span v-if="suffix">{{ suffix }}</span>
-        <!-- 眼睛图标 -->
-        <a-icon v-if="password" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
+        <!-- 密码显示/隐藏图标 -->
+        <a-icon v-if="_showPwdIcon" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
         <!-- 清除图标 -->
-        <a-icon
-          v-if="clearable && modelValue && !password"
-          :icon="XCircle"
-          @click="clearHandler"
-        ></a-icon>
+        <a-icon v-if="_showClearIcon" :icon="XCircle" @click="clearHandler"></a-icon>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -128,11 +124,14 @@
     emit('input', '')
     emit('clear')
   }
+  const _showClearIcon = computed(
+    () => props.clearable && modelValue.value && !props.disabled && !props.password
+  )
 
   /* 前缀与后缀 */
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
   const _isSuffix = computed(
-    () => props.suffixIcon || props.suffix || props.password || props.clearable
+    () => props.suffixIcon || props.suffix || _showPwdIcon.value || _showClearIcon.value
   )
 
   /* 前置与后置 */
@@ -143,9 +142,10 @@
   /* input 类型 */
   const _inputType = computed(() => (props.password && !_pwdVisible.value ? 'password' : 'text'))
 
-  /* 密码显示 */
+  /* 密码框相关 */
   const _pwdVisible = ref(false)
   const _pwdIcon = computed(() => (_pwdVisible.value ? Eye : EyeOff))
+  const _showPwdIcon = computed(() => props.password && !props.disabled)
 
   /* 提供尺寸数据 */
   provide('groupSize', props.size)

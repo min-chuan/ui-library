@@ -7,7 +7,9 @@
 
   <p>输入框-禁用</p>
   <div class="col-gap">
-    <a-input disabled></a-input>
+    <a-input v-model="value" disabled></a-input>
+    <a-input v-model="value" disabled password></a-input>
+    <a-input v-model="value" disabled clearable></a-input>
   </div>
   <hr />
 
@@ -125,6 +127,7 @@
   <p>输入框-密码框</p>
   <div class="col-gap">
     <a-input password></a-input>
+    <a-input password clearable></a-input>
   </div>
   <hr />
 
