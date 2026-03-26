@@ -10,7 +10,8 @@
   >
     <!-- 前置区域 -->
     <div v-if="_isPrepend" :class="[ns.e('aside-wrapper'), ns.e('prepend')]">
-      <slot name="prepend"> </slot>
+      <slot v-if="$slots.prepend" name="prepend"> </slot>
+      <span v-if="prepend" :class="[ns.e('prepend-text')]">{{ prepend }}</span>
     </div>
     <div :class="[ns.e('wrapper'), ns.is('prepend', _isPrepend), ns.is('append', _isAppend)]">
       <!-- 前缀区域 -->
@@ -39,7 +40,8 @@
     </div>
     <!-- 后置区域 -->
     <div v-if="_isAppend" :class="[ns.e('aside-wrapper'), ns.e('append')]">
-      <slot name="append"> </slot>
+      <slot v-if="$slots.append" name="append"> </slot>
+      <span v-if="append" :class="[ns.e('append-text')]">{{ append }}</span>
     </div>
   </div>
 </template>
@@ -55,10 +57,15 @@
     maxLength?: number | string
     size?: 'default' | 'small' | 'large'
     round?: boolean
+    // 前置后置图标
     prefixIcon?: string | Component
     suffixIcon?: string | Component
+    // 前置后置内容
     prefix?: string
     suffix?: string
+    // 前置后置文本内容
+    prepend?: string
+    append?: string
   }
   defineOptions({
     name: 'a-input',
@@ -73,6 +80,8 @@
     suffixIcon: undefined,
     prefix: undefined,
     suffix: undefined,
+    prepend: undefined,
+    append: undefined,
   })
   const ns = useNamespace('input')
 
@@ -91,8 +100,8 @@
 
   // 前置与后置
   const slots = useSlots()
-  const _isPrepend = computed(() => !!slots.prepend)
-  const _isAppend = computed(() => !!slots.append)
+  const _isPrepend = computed(() => !!(slots.prepend || props.prepend))
+  const _isAppend = computed(() => !!(slots.append || props.append))
 </script>
 
 <style scoped></style>
