@@ -9,10 +9,12 @@
     ]"
   >
     <!-- 前置区域 -->
-    <div :class="[ns.e('aside-wrapper')]"></div>
+    <div v-if="_isPrepend" :class="[ns.e('aside-wrapper')]">
+      <slot name="prepend"> </slot>
+    </div>
     <div :class="[ns.e('wrapper')]">
       <!-- 前缀区域 -->
-      <div v-if="_prefix" :class="[ns.e('fix-wrapper'), ns.e('prefix')]">
+      <div v-if="_isPrefix" :class="[ns.e('fix-wrapper'), ns.e('prefix')]">
         <!-- 小图标 -->
         <a-icon v-if="prefixIcon" :icon="prefixIcon"></a-icon>
         <!-- 文本内容 -->
@@ -28,7 +30,7 @@
         @blur="blurHandler"
       />
       <!-- 后缀区域 -->
-      <div v-if="_suffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
+      <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
         <!-- 小图标 -->
         <a-icon v-if="suffixIcon" :icon="suffixIcon"></a-icon>
         <!-- 文本内容 -->
@@ -36,14 +38,16 @@
       </div>
     </div>
     <!-- 后置区域 -->
-    <div :class="[ns.e('aside-wrapper')]"></div>
+    <div v-if="_isAppend" :class="[ns.e('aside-wrapper')]">
+      <slot name="append"> </slot>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, ref, type Component } from 'vue'
+  import { computed, ref, useSlots, type Component } from 'vue'
 
   interface Props {
     disabled?: boolean
@@ -82,8 +86,13 @@
   }
 
   // 前缀与后缀
-  const _prefix = computed(() => props.prefixIcon || props.prefix)
-  const _suffix = computed(() => props.suffixIcon || props.suffix)
+  const _isPrefix = computed(() => props.prefixIcon || props.prefix)
+  const _isSuffix = computed(() => props.suffixIcon || props.suffix)
+
+  // 前置与后置
+  const slots = useSlots()
+  const _isPrepend = computed(() => slots.prepend)
+  const _isAppend = computed(() => slots.append)
 </script>
 
 <style scoped></style>

@@ -46,6 +46,21 @@
     <a-input prefix="￥" suffix="RMB"></a-input>
   </div>
   <hr />
+
+  <p>输入框-前置、后置区域</p>
+  <div class="col-gap">
+    <a-input>
+      <!-- 前置 -->
+      <template #prepend>
+        <a-icon icon="icon-fangda-xianxing" />
+      </template>
+      <!-- 后置 -->
+      <template #append>
+        <a-button type="primary">提交</a-button>
+      </template>
+    </a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
