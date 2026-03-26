@@ -159,6 +159,14 @@
   </div>
   <hr />
 
+  <h3>输入框-长度</h3>
+  <div class="col-gap">
+    <a-input width="200"></a-input>
+    <a-input width="200px"></a-input>
+    <a-input :width="200"></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />

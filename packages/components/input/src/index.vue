@@ -7,6 +7,7 @@
       ns.m('size', size),
       ns.is('round', round),
     ]"
+    :style="[styledWidth]"
   >
     <!-- 前置区域 -->
     <div v-if="_isPrepend" :class="[ns.e('aside-wrapper'), ns.e('prepend')]">
@@ -59,7 +60,7 @@
 
 <script setup lang="ts">
   import { AIcon } from '../../icon'
-  import { useNamespace } from '@ui-library/hooks'
+  import { useNamespace, useStyle } from '@ui-library/hooks'
   import { computed, provide, ref, useSlots, useTemplateRef, type Component } from 'vue'
   import { Eye, EyeOff, XCircle } from '@ui-library/icons'
 
@@ -84,6 +85,8 @@
     clearable?: boolean
     // 统计字数
     count?: boolean
+    // 长度
+    width?: number | string
   }
   defineOptions({
     name: 'a-input',
@@ -102,6 +105,7 @@
     append: undefined,
     password: false,
     count: undefined,
+    width: undefined,
   })
   const ns = useNamespace('input')
   const emit = defineEmits(['input', 'clear'])
@@ -162,6 +166,10 @@
   /* 统计字数 */
   const _showCount = computed(() => props.count && props.maxLength && !props.disabled)
   const _isColorDanger = computed(() => modelValue.value.length > Number(props.maxLength))
+
+  /* 长度 */
+  const uStyle = useStyle()
+  const styledWidth = computed(() => uStyle.width(props.width))
 
   /* 提供尺寸数据 */
   provide('groupSize', props.size)

@@ -13,5 +13,14 @@ export const useStyle = () => {
     return { color: value }
   }
 
-  return { fontSize, color }
+  const width = (value?: string | number) => {
+    if (value === undefined) return {}
+    let width = value
+    if (!Number.isNaN(+width)) {
+      width += 'px'
+    }
+    return { width }
+  }
+
+  return { fontSize, color, width }
 }
