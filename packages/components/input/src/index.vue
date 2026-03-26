@@ -22,7 +22,7 @@
         <span v-if="prefix">{{ prefix }}</span>
       </div>
       <input
-        type="text"
+        :type="_inputType"
         :placeholder="placeholder"
         :class="[ns.e('inner')]"
         :disabled="disabled"
@@ -36,6 +36,8 @@
         <a-icon v-if="suffixIcon" :icon="suffixIcon"></a-icon>
         <!-- 文本内容 -->
         <span v-if="suffix">{{ suffix }}</span>
+        <!-- 眼睛图标 -->
+        <a-icon v-if="password" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -50,6 +52,7 @@
   import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
   import { computed, provide, ref, useSlots, type Component } from 'vue'
+  import { Eye, EyeOff } from '@ui-library/icons'
 
   interface Props {
     disabled?: boolean
@@ -66,6 +69,8 @@
     // 前置后置文本内容
     prepend?: string
     append?: string
+    // 密码框
+    password?: boolean
   }
   defineOptions({
     name: 'a-input',
@@ -82,10 +87,11 @@
     suffix: undefined,
     prepend: undefined,
     append: undefined,
+    password: false,
   })
   const ns = useNamespace('input')
 
-  // 焦点相关
+  /* 焦点相关 */
   const _isFocus = ref(false)
   const focusHandler = () => {
     _isFocus.value = true
@@ -94,16 +100,23 @@
     _isFocus.value = false
   }
 
-  // 前缀与后缀
+  /* 前缀与后缀 */
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
-  const _isSuffix = computed(() => props.suffixIcon || props.suffix)
+  const _isSuffix = computed(() => props.suffixIcon || props.suffix || props.password)
 
   /* 前置与后置 */
   const slots = useSlots()
   const _isPrepend = computed(() => !!(slots.prepend || props.prepend))
   const _isAppend = computed(() => !!(slots.append || props.append))
 
-  // 提供尺寸数据
+  /* input 类型 */
+  const _inputType = computed(() => (props.password && !_pwdVisible.value ? 'password' : 'text'))
+
+  /* 密码显示 */
+  const _pwdVisible = ref(false)
+  const _pwdIcon = computed(() => (_pwdVisible.value ? Eye : EyeOff))
+
+  /* 提供尺寸数据 */
   provide('groupSize', props.size)
 </script>
 

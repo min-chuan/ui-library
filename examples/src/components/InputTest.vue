@@ -121,6 +121,12 @@
     </a-input>
   </div>
   <hr />
+
+  <p>输入框-密码框</p>
+  <div class="col-gap">
+    <a-input password></a-input>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
