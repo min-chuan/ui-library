@@ -73,24 +73,42 @@
         color: var(#{fn.getVarName('text-color', 'placeholder')});
       }
     }
+
+    // 前缀与后缀
+    @include mixins.e('fix-wrapper') {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      color: var(#{fn.getVarName('text-color', 'placeholder')});
+      font-size: var(#{fn.getVarName('input', 'font-size')});
+
+      // 前缀
+      @include mixins.e('prefix') {
+        padding-right: 5px;
+      }
+
+      // 后缀
+      @include mixins.e('suffix') {
+        padding-left: 5px;
+      }
+    }
   }
 
-  // 前缀与后缀
-  @include mixins.e('fix-wrapper') {
-    height: 100%;
+  // 前置与后置容器
+  @include mixins.e('aside-wrapper') {
+    // border: 2px solid red;
+    min-width: var(#{fn.getVarName('input', 'size')});
+    height: var(#{fn.getVarName('input', 'size')});
     display: flex;
+    justify-content: center;
     align-items: center;
-    color: var(#{fn.getVarName('text-color', 'placeholder')});
-    font-size: var(#{fn.getVarName('input', 'font-size')});
-
-    // 前缀
-    @include mixins.e('prefix') {
-      padding-right: 5px;
-    }
-
-    // 后缀
-    @include mixins.e('suffix') {
-      padding-left: 5px;
+    border-radius: var(#{fn.getVarName('input', 'round')});
+    box-sizing: border-box;
+    // box-shadow: 0 0 0 2px var(#{fn.getVarName('input', 'border-color')}) inset;
+    box-shadow: 0 0 0 2px var(#{fn.getVarName('border-color', 'default')}) inset;
+    transition: 0.3s;
+    @include mixins.b('button') {
+      min-width: inherit;
     }
   }
 }
