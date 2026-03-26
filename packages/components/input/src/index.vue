@@ -22,6 +22,7 @@
         <span v-if="prefix">{{ prefix }}</span>
       </div>
       <input
+        ref="_inputRef"
         :type="_inputType"
         :placeholder="placeholder"
         :class="[ns.e('inner')]"
@@ -41,7 +42,11 @@
         <!-- 眼睛图标 -->
         <a-icon v-if="password" :icon="_pwdIcon" @click="_pwdVisible = !_pwdVisible"></a-icon>
         <!-- 清除图标 -->
-        <a-icon v-if="clearable && modelValue" :icon="XCircle" @click="clearHandler"></a-icon>
+        <a-icon
+          v-if="clearable && modelValue && !password"
+          :icon="XCircle"
+          @click="clearHandler"
+        ></a-icon>
       </div>
     </div>
     <!-- 后置区域 -->
@@ -55,7 +60,7 @@
 <script setup lang="ts">
   import { AIcon } from '../../icon'
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, provide, ref, useSlots, type Component } from 'vue'
+  import { computed, provide, ref, useSlots, useTemplateRef, type Component } from 'vue'
   import { Eye, EyeOff, XCircle } from '@ui-library/icons'
 
   interface Props {
@@ -96,6 +101,8 @@
     password: false,
   })
   const ns = useNamespace('input')
+  const emit = defineEmits(['input', 'clear'])
+  const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
 
   /* 焦点相关 */
   const _isFocus = ref(false)
@@ -107,7 +114,6 @@
   }
 
   /* 输入相关 */
-  const emit = defineEmits(['input', 'clear'])
   const modelValue = defineModel<string>({ default: '' })
   const inputHandler = (e: InputEvent) => {
     const value = (e.currentTarget as HTMLInputElement).value
@@ -116,9 +122,9 @@
   }
 
   /* 清空相关 */
-
   const clearHandler = () => {
     modelValue.value = ''
+    _inputRef.value?.focus()
     emit('input', '')
     emit('clear')
   }
