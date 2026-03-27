@@ -5,12 +5,12 @@
     @mouseenter="mouseenterEvent"
     @mouseleave="mouseleaveEvent"
   >
-    <div :class="[ns.e('wrapper')]">
+    <div :class="[ns.e('wrapper'), ns.e('wrapper-multi')]">
       <!-- 输入框 -->
       <textarea
         ref="_inputRef"
         :placeholder="placeholder"
-        :class="[ns.e('inner')]"
+        :class="[ns.e('inner'), ns.e('multi')]"
         :disabled="disabled"
         :maxlength="maxLength"
         :value="modelValue"
@@ -59,7 +59,7 @@
     count: undefined,
     width: undefined,
   })
-  const ns = useNamespace('textarea')
+  const ns = useNamespace('input')
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
 
   /* 事件相关 */

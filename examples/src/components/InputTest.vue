@@ -232,6 +232,12 @@
   </div>
   <hr />
 
+  <h3>文本域</h3>
+  <div class="col-gap">
+    <a-textarea v-model="value2" count max-length="5"></a-textarea>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />

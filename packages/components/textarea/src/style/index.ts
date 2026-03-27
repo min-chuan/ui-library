@@ -1,1 +1,1 @@
-import '@ui-library/theme/src/textarea.scss'
+import '@ui-library/theme/src/input.scss'

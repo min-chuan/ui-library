@@ -112,6 +112,49 @@
     }
   }
 
+  // 文本域的容器
+  @include mixins.e('wrapper-multi') {
+    position: relative;
+    height: auto;
+    line-height: auto;
+    padding: 0;
+
+    // 文本域
+    @include mixins.e('multi') {
+      resize: vertical;
+      outline: none;
+      border: none;
+      padding: 5px 10px;
+      font-family: inherit;
+      min-height: 60px;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #ccc;
+        border-radius: 100px;
+      }
+      &::-webkit-scrollbar-track {
+        background-color: #efefef;
+      }
+    }
+
+    // 后缀
+    @include mixins.e('fix-wrapper') {
+      position: absolute;
+      height: 12px;
+      line-height: 12px;
+      border-radius: 12px;
+      padding: 2px;
+      right: 15px;
+      bottom: 3px;
+      font-size: 12px;
+      background-color: #fff;
+    }
+  }
+
   // 前置与后置容器
   @include mixins.e('aside-wrapper') {
     // min-width: var(#{fn.getVarName('input', 'size')});
