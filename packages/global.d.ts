@@ -10,6 +10,7 @@ declare module 'vue' {
     'a-input': (typeof import('./components/input'))['AInput']
     'a-textarea': (typeof import('./components/textarea'))['ATextarea']
     'a-row': (typeof import('./components/row'))['ARow']
+    'a-col': (typeof import('./components/col'))['ACol']
   }
 }
 
