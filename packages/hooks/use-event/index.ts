@@ -1,14 +1,9 @@
-import { ref, getCurrentInstance } from 'vue'
-
-const hasValue = (element: EventTarget | null): element is EventTarget & { value: string } => {
-  return element !== null && 'value' in element
-}
+import { ref } from 'vue'
+import { useInstance } from '../use-instance'
+import { hasValue } from '@ui-library/utils/types/events'
 
 export const useEvent = () => {
-  const instance = getCurrentInstance()
-  if (!instance) {
-    throw new Error('useEvent must be called within a setup function')
-  }
+  const instance = useInstance('useEvent')
 
   const emit = instance.emit
 

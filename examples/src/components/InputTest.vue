@@ -223,6 +223,15 @@
   </div>
   <hr />
 
+  <h3>输入框-expose 暴露成员</h3>
+  <div class="col-gap">
+    <a-button @click="inputRef?.focus()">获取焦点</a-button>
+    <a-button @click="inputRef?.select()">选中文本</a-button>
+    <a-button @click="inputRef?.clear()">清除内容</a-button>
+    <a-input ref="inputRef"></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -235,7 +244,7 @@
 <script setup lang="ts">
   // import AInput from '@ui-library/components/input'
   import { Tv } from '@ui-library/icons'
-  import { ref } from 'vue'
+  import { ref, useTemplateRef } from 'vue'
 
   /* 数据双向绑定 */
   const value = ref('hello')
@@ -245,8 +254,8 @@
   }
 
   /* 清空 */
-  const handleInput2 = (value: string) => {
-    console.log(value)
+  const handleInput2 = (value: string, e: InputEvent) => {
+    console.log(value, e.currentTarget)
   }
   const handleClear = () => {
     console.log('清空')
@@ -280,26 +289,29 @@
   }
 
   /* input / change */
-  const handleInput3 = (value: string, e: KeyboardEvent) => {
+  const handleInput3 = (value: string, e: InputEvent) => {
     console.log('input', value, e)
   }
-  const handleChange = (value: string, e: KeyboardEvent) => {
+  const handleChange = (value: string, e: Event) => {
     console.log('change', value, e)
   }
 
   /* 输入法组合事件 */
   const handleCompositionstart = (e: CompositionEvent) => {
-    console.log('输入法组合输入开始', e)
+    console.log('输入法组合输入开始', e.currentTarget)
   }
   const handleCompositionupdate = (e: CompositionEvent) => {
-    console.log('输入法组合输入更新', e)
+    console.log('输入法组合输入更新', e.currentTarget)
   }
   const handleCompositionend = (e: CompositionEvent) => {
-    console.log('输入法组合输入结束', e)
+    console.log('输入法组合输入结束', e.currentTarget)
   }
-  const handleInput4 = (value: string) => {
-    console.log('input:', value)
+  const handleInput4 = (value: string, e: InputEvent) => {
+    console.log('input:', value, e.currentTarget)
   }
+
+  /* 选中文本 */
+  const inputRef = useTemplateRef('inputRef')
 </script>
 
 <style scoped></style>

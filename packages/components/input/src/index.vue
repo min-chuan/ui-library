@@ -69,9 +69,10 @@
 
 <script setup lang="ts">
   import { AIcon } from '../../icon'
-  import { useEvent, useNamespace, useStyle } from '@ui-library/hooks'
+  import { useEvent, useExpose, useMockEvent, useNamespace, useStyle } from '@ui-library/hooks'
   import { computed, provide, ref, useSlots, useTemplateRef, type Component } from 'vue'
   import { Eye, EyeOff, XCircle } from '@ui-library/icons'
+  import { hasValue } from '@ui-library/utils/types/events'
 
   interface Props {
     disabled?: boolean
@@ -120,20 +121,21 @@
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
 
   /* 事件相关 */
-  const emit = defineEmits([
-    'clear',
-    'focus',
-    'blur',
-    'mouseenter',
-    'mouseleave',
-    'keydown',
-    'keyup',
-    'input',
-    'change',
-    'compositionstart',
-    'compositionupdate',
-    'compositionend',
-  ])
+  const emit = defineEmits<{
+    clear: []
+    focus: [e: FocusEvent]
+    blur: [e: FocusEvent]
+    mouseenter: [e: MouseEvent]
+    mouseleave: [e: MouseEvent]
+    keydown: [e: KeyboardEvent]
+    keyup: [e: KeyboardEvent]
+    input: [value: string, e: InputEvent]
+    change: [value: string, e: Event]
+    compositionstart: [e: CompositionEvent]
+    compositionupdate: [e: CompositionEvent]
+    compositionend: [e: CompositionEvent]
+  }>()
+
   const {
     isFocus,
     blurEvent,
@@ -150,6 +152,27 @@
     compositionupdateEvent,
   } = useEvent()
 
+  /* 清空相关 */
+  const { mockInputEvent } = useMockEvent()
+  const clearHandler = () => {
+    modelValue.value = ''
+    _inputRef.value?.focus()
+    const e = mockInputEvent(_inputRef)
+    emit('input', '', e)
+    emit('clear')
+  }
+  const _showClearIcon = computed(
+    () => props.clearable && modelValue.value && !props.disabled && !props.password
+  )
+
+  /* 对外暴露成员 */
+  const { focusExpose, selectExpose } = useExpose(_inputRef)
+  defineExpose({
+    focus: focusExpose,
+    select: selectExpose,
+    clear: clearHandler,
+  })
+
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })
   const inputHandler = (e: InputEvent) => {
@@ -160,19 +183,16 @@
   }
   // 解决因input事件比compositionend事件先触发导致的问题
   const compositionendHandler = (e: CompositionEvent) => {
-    compositionendEvent(e).then(() => inputHandler(e as any))
+    compositionendEvent(e).then(() => {
+      if (hasValue(e.currentTarget)) {
+        const inputEvent = mockInputEvent(_inputRef, e.currentTarget.value)
+        inputHandler(inputEvent)
+      } else {
+        // 降级
+        inputHandler(e as any)
+      }
+    })
   }
-
-  /* 清空相关 */
-  const clearHandler = () => {
-    modelValue.value = ''
-    _inputRef.value?.focus()
-    emit('input', '')
-    emit('clear')
-  }
-  const _showClearIcon = computed(
-    () => props.clearable && modelValue.value && !props.disabled && !props.password
-  )
 
   /* 前缀与后缀 */
   const _isPrefix = computed(() => props.prefixIcon || props.prefix)
