@@ -1,6 +1,16 @@
 @use './common/mixins.scss';
+@use 'sass:math';
 
 @include mixins.b('col') {
   display: block;
   min-height: 1px;
+}
+
+// 生成span类名
+@for $i from 1 through 24 {
+  $value: math.div($i, 24) * 100 * 1%;
+  .a-col-#{$i} {
+    width: $value;
+    flex: 0 0 $value;
+  }
 }

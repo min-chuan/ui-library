@@ -2,9 +2,30 @@
   <h3>Row</h3>
   <div class="col-gap">
     <a-row>
-      <a-col :span="3">1</a-col>
-      <a-col>2</a-col>
-      <a-col>3</a-col>
+      <a-col :span="24">24</a-col>
+    </a-row>
+    <a-row>
+      <a-col :span="12">12</a-col>
+      <a-col :span="12">12</a-col>
+    </a-row>
+    <a-row>
+      <a-col :span="8">8</a-col>
+      <a-col :span="8">8</a-col>
+      <a-col :span="8">8</a-col>
+    </a-row>
+    <a-row>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+    </a-row>
+    <a-row>
+      <a-col :span="4">4</a-col>
+      <a-col :span="4">4</a-col>
+      <a-col :span="4">4</a-col>
+      <a-col :span="4">4</a-col>
+      <a-col :span="4">4</a-col>
+      <a-col :span="4">4</a-col>
     </a-row>
   </div>
   <hr />
@@ -12,4 +33,11 @@
 
 <script setup lang="ts"></script>
 
-<style scoped></style>
+<style scoped>
+  .a-col {
+    background-color: #ccc;
+    &:nth-child(odd) {
+      background-color: #eee;
+    }
+  }
+</style>
