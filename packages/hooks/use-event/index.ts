@@ -59,14 +59,24 @@ export const useEvent = () => {
   }
 
   /* 输入法组合输入事件 */
+  const isComposition = ref(false)
   const compositionstartEvent = (e: CompositionEvent) => {
+    isComposition.value = true
     emit('compositionstart', e)
   }
   const compositionupdateEvent = (e: CompositionEvent) => {
     emit('compositionupdate', e)
   }
-  const compositionendEvent = (e: CompositionEvent) => {
-    emit('compositionend', e)
+  const compositionendEvent = (e: CompositionEvent): Promise<void> => {
+    return new Promise((resolve, reject) => {
+      if (isComposition.value) {
+        isComposition.value = false
+        emit('compositionend', e)
+        resolve()
+      } else {
+        reject()
+      }
+    })
   }
 
   return {
@@ -80,6 +90,7 @@ export const useEvent = () => {
     keyupEvent,
     inputEvent,
     changeEvent,
+    isComposition,
     compositionstartEvent,
     compositionupdateEvent,
     compositionendEvent,

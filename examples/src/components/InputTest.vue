@@ -213,6 +213,13 @@
       @compositionend="handleCompositionend"
       @compositionupdate="handleCompositionupdate"
     ></a-input>
+    <span>输入法组合事件过程中应该屏蔽input事件</span>
+    <a-input
+      @compositionstart="handleCompositionstart"
+      @compositionend="handleCompositionend"
+      @compositionupdate="handleCompositionupdate"
+      @input="handleInput4"
+    ></a-input>
   </div>
   <hr />
 
@@ -289,6 +296,9 @@
   }
   const handleCompositionend = (e: CompositionEvent) => {
     console.log('输入法组合输入结束', e)
+  }
+  const handleInput4 = (value: string) => {
+    console.log('input:', value)
   }
 </script>
 

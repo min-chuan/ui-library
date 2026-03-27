@@ -41,7 +41,7 @@
         @change="changeEvent"
         @compositionstart="compositionstartEvent"
         @compositionupdate="compositionupdateEvent"
-        @compositionend="compositionendEvent"
+        @compositionend="compositionendHandler"
       />
       <!-- 后缀区域 -->
       <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
@@ -144,6 +144,7 @@
     keyupEvent,
     inputEvent,
     changeEvent,
+    isComposition,
     compositionendEvent,
     compositionstartEvent,
     compositionupdateEvent,
@@ -152,8 +153,14 @@
   /* 输入相关 */
   const modelValue = defineModel<string>({ default: '' })
   const inputHandler = (e: InputEvent) => {
+    // 输入法组合事件时，不触法input事件
+    if (isComposition.value) return
     modelValue.value = (e.currentTarget as HTMLInputElement).value
     inputEvent(e)
+  }
+  // 解决因input事件比compositionend事件先触发导致的问题
+  const compositionendHandler = (e: CompositionEvent) => {
+    compositionendEvent(e).then(() => inputHandler(e as any))
   }
 
   /* 清空相关 */
