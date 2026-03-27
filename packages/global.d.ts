@@ -9,6 +9,7 @@ declare module 'vue' {
     'a-icon': (typeof import('./components/icon'))['AIcon']
     'a-input': (typeof import('./components/input'))['AInput']
     'a-textarea': (typeof import('./components/textarea'))['ATextarea']
+    'a-row': (typeof import('./components/row'))['ARow']
   }
 }
 
