@@ -8,7 +8,8 @@ declare module 'vue' {
     'a-button-group': (typeof import('./components/button-group'))['AButtonGroup']
     'a-icon': (typeof import('./components/icon'))['AIcon']
     'a-input': (typeof import('./components/input'))['AInput']
-    // 未来添加更多组件...
+    'a-textarea': (typeof import('./components/textarea'))['ATextarea']
   }
 }
+
 export {}
