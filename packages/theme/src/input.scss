@@ -142,7 +142,7 @@
     }
 
     // 后缀
-    @include mixins.e('fix-wrapper') {
+    @include mixins.e('suffix-multi') {
       position: absolute;
       height: 12px;
       line-height: 12px;
