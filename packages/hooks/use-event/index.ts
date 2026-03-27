@@ -58,6 +58,17 @@ export const useEvent = () => {
     }
   }
 
+  /* 输入法组合输入事件 */
+  const compositionstartEvent = (e: CompositionEvent) => {
+    emit('compositionstart', e)
+  }
+  const compositionupdateEvent = (e: CompositionEvent) => {
+    emit('compositionupdate', e)
+  }
+  const compositionendEvent = (e: CompositionEvent) => {
+    emit('compositionend', e)
+  }
+
   return {
     isFocus,
     focusEvent,
@@ -69,5 +80,8 @@ export const useEvent = () => {
     keyupEvent,
     inputEvent,
     changeEvent,
+    compositionstartEvent,
+    compositionupdateEvent,
+    compositionendEvent,
   }
 }

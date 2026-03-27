@@ -206,6 +206,16 @@
   </div>
   <hr />
 
+  <h3>输入框-输入法组合事件</h3>
+  <div class="col-gap">
+    <a-input
+      @compositionstart="handleCompositionstart"
+      @compositionend="handleCompositionend"
+      @compositionupdate="handleCompositionupdate"
+    ></a-input>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />
@@ -268,6 +278,17 @@
   }
   const handleChange = (value: string, e: KeyboardEvent) => {
     console.log('change', value, e)
+  }
+
+  /* 输入法组合事件 */
+  const handleCompositionstart = (e: CompositionEvent) => {
+    console.log('输入法组合输入开始', e)
+  }
+  const handleCompositionupdate = (e: CompositionEvent) => {
+    console.log('输入法组合输入更新', e)
+  }
+  const handleCompositionend = (e: CompositionEvent) => {
+    console.log('输入法组合输入结束', e)
   }
 </script>
 

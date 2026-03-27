@@ -39,6 +39,9 @@
         @keyup="keyupEvent"
         @input="inputHandler"
         @change="changeEvent"
+        @compositionstart="compositionstartEvent"
+        @compositionupdate="compositionupdateEvent"
+        @compositionend="compositionendEvent"
       />
       <!-- 后缀区域 -->
       <div v-if="_isSuffix" :class="[ns.e('fix-wrapper'), ns.e('suffix')]">
@@ -127,6 +130,9 @@
     'keyup',
     'input',
     'change',
+    'compositionstart',
+    'compositionupdate',
+    'compositionend',
   ])
   const {
     isFocus,
@@ -138,6 +144,9 @@
     keyupEvent,
     inputEvent,
     changeEvent,
+    compositionendEvent,
+    compositionstartEvent,
+    compositionupdateEvent,
   } = useEvent()
 
   /* 输入相关 */
