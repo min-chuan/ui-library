@@ -238,6 +238,13 @@
   </div>
   <hr />
 
+  <h3>文本域 - 行数控制</h3>
+  <div class="col-gap">
+    <a-textarea rows="10"></a-textarea>
+    <a-textarea :rows="5"></a-textarea>
+  </div>
+  <hr />
+
   <br />
   <br />
   <br />

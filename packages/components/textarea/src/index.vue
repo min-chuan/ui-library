@@ -14,6 +14,7 @@
         :disabled="disabled"
         :maxlength="maxLength"
         :value="modelValue"
+        :rows="rows"
         @focus="focusEvent"
         @blur="blurEvent"
         @keydown="keydownEvent"
@@ -44,10 +45,9 @@
     disabled?: boolean
     placeholder?: string
     maxLength?: number | string
-    // 统计字数
     count?: boolean
-    // 长度
     width?: number | string
+    rows?: number | string
   }
   defineOptions({
     name: 'a-textarea',
@@ -58,6 +58,7 @@
     maxLength: undefined,
     count: undefined,
     width: undefined,
+    rows: undefined,
   })
   const ns = useNamespace('input')
   const _inputRef = useTemplateRef<HTMLInputElement>('_inputRef')
