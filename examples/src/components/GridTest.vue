@@ -29,6 +29,17 @@
     </a-row>
   </div>
   <hr />
+
+  <h3>Row</h3>
+  <div class="col-gap">
+    <a-row :gutter="20">
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+    </a-row>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts"></script>

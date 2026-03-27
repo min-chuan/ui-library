@@ -4,6 +4,7 @@
 @include mixins.b('col') {
   display: block;
   min-height: 1px;
+  box-sizing: border-box;
 }
 
 // 生成span类名
