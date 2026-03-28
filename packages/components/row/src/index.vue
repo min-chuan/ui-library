@@ -1,16 +1,17 @@
 <template>
-  <component :is="tag" :class="[ns.b()]" :style="[styledMargin]">
+  <component :is="tag" :class="[ns.b()]" :style="[styledMargin, styledRowGap]">
     <slot></slot>
   </component>
 </template>
 
 <script setup lang="ts">
-  import { useNamespace } from '@ui-library/hooks'
+  import { useNamespace, useStyle } from '@ui-library/hooks'
   import { computed, provide } from 'vue'
 
   interface Props {
     tag?: string
     gutter?: number
+    gap?: number | string
   }
   defineOptions({
     name: 'a-row',
@@ -18,11 +19,12 @@
   const props = withDefaults(defineProps<Props>(), {
     tag: 'div',
     gutter: 0,
+    gap: undefined,
   })
 
   const ns = useNamespace('row')
 
-  // gutter
+  /* gutter 列间距*/
   provide('gutter', props.gutter)
   const styledMargin = computed(() => {
     if (!props.gutter) return {}
@@ -32,6 +34,10 @@
       marginRight: halfGutter,
     }
   })
+
+  /* gap 行间距*/
+  const { rowGap } = useStyle()
+  const styledRowGap = computed(() => rowGap(props.gap))
 </script>
 
 <style scoped></style>

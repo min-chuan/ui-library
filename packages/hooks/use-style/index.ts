@@ -1,11 +1,15 @@
+const transformStyleValue = (cssName: string, value?: string | number) => {
+  if (value === undefined) return {}
+  let result = value
+  if (!Number.isNaN(+result)) {
+    result += 'px'
+  }
+  return { [cssName]: result }
+}
+
 export const useStyle = () => {
   const fontSize = (value?: string | number) => {
-    if (value === undefined) return {}
-    let size = value
-    if (!Number.isNaN(+size)) {
-      size += 'px'
-    }
-    return { fontSize: size }
+    return transformStyleValue('fontSize', value)
   }
 
   const color = (value?: string) => {
@@ -14,13 +18,12 @@ export const useStyle = () => {
   }
 
   const width = (value?: string | number) => {
-    if (value === undefined) return {}
-    let width = value
-    if (!Number.isNaN(+width)) {
-      width += 'px'
-    }
-    return { width }
+    return transformStyleValue('width', value)
   }
 
-  return { fontSize, color, width }
+  const rowGap = (value?: string | number) => {
+    return transformStyleValue('rowGap', value)
+  }
+
+  return { fontSize, color, width, rowGap }
 }
