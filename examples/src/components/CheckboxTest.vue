@@ -1,7 +1,8 @@
 <template>
   <h3>基础用法</h3>
-  <div class="col-gap">
-    <a-checkbox label="测试">123</a-checkbox>
+  <div>
+    <a-checkbox label="北京市"></a-checkbox>
+    <a-checkbox label="上海市"></a-checkbox>
   </div>
   <hr />
 </template>

@@ -6,6 +6,7 @@
       <input :class="[ns.e('input')]" type="checkbox" />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
+        <!-- 小图标 -->
         <a-icon :icon="Check" :class="[ns.e('icon-check')]"></a-icon>
       </span>
     </span>
