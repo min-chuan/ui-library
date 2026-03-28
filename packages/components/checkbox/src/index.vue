@@ -1,9 +1,9 @@
 <template>
-  <component :is="tag" :class="[ns.b(), ns.is('checked', checked)]">
+  <component :is="tag" :class="[ns.b(), ns.is('checked', checked), ns.is('disabled', disabled)]">
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
       <!-- 真实复选框 -->
-      <input :class="[ns.e('input')]" type="checkbox" :checked="checked" />
+      <input :class="[ns.e('input')]" type="checkbox" :disabled="disabled" :checked="checked" />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
         <!-- 小图标 -->
@@ -24,12 +24,14 @@
     tag?: string
     label?: string
     checked?: boolean
+    disabled?: boolean
   }
   defineOptions({ name: 'a-checkbox' })
   withDefaults(defineProps<Props>(), {
     tag: 'label',
     label: undefined,
     checked: false,
+    disabled: false,
   })
   const ns = useNamespace('checkbox')
 </script>

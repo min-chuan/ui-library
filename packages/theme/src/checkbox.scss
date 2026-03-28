@@ -24,6 +24,11 @@
     #{fn.getVarName('checkbox', 'border-color')}: var(
       #{fn.getVarName('checkbox', 'checked-border-color')}
     );
+    // TODO: 与基础状态一样，为什么要改？
+    #{fn.getVarName('checkbox', 'text-color')}: var(
+      #{fn.getVarName('checkbox', 'checked-text-color')}
+    );
+    // TODO: 与基础状态一样，为什么要改？
     #{fn.getVarName('checkbox', 'icon-color')}: var(
       #{fn.getVarName('checkbox', 'checked-icon-color')}
     );
@@ -33,11 +38,22 @@
       transform: scale(1);
     }
   }
-  // @include mixins.s('checked') {
-  //   #{fn.getVarName('checkbox', 'bg-color')}: var(#{fn.getVarName('color', 'primary')});
-  //   #{fn.getVarName('checkbox', 'border-color')}: var(#{fn.getVarName('color', 'primary')});
-  //   #{fn.getVarName('checkbox', 'icon-scale')}: scale(1);
-  // }
+
+  // 禁用状态
+  @include mixins.s('disabled') {
+    #{fn.getVarName('checkbox', 'bg-color')}: var(
+      #{fn.getVarName('checkbox', 'disabled-bg-color')}
+    );
+    #{fn.getVarName('checkbox', 'border-color')}: var(
+      #{fn.getVarName('checkbox', 'disabled-border-color')}
+    );
+    #{fn.getVarName('checkbox', 'text-color')}: var(
+      #{fn.getVarName('checkbox', 'disabled-text-color')}
+    );
+    #{fn.getVarName('checkbox', 'icon-color')}: var(
+      #{fn.getVarName('checkbox', 'disabled-icon-color')}
+    );
+  }
 
   // 复选框容器
   @include mixins.e('wrapper') {
@@ -57,7 +73,7 @@
       align-items: center;
       border-radius: var(#{fn.getVarName('checkbox', 'round')});
       background-color: var(#{fn.getVarName('checkbox', 'bg-color')});
-      color: #fff;
+      color: var(#{fn.getVarName('checkbox', 'icon-color')});
       border: 2px solid var(#{fn.getVarName('checkbox', 'border-color')});
       width: 20px;
       height: 20px;
@@ -65,7 +81,7 @@
       transition: 0.3s;
       // 小图标
       @include mixins.e('icon-check') {
-        transform: var(#{fn.getVarName('checkbox', 'icon-scale')});
+        transform: scale(0);
         transition: 0.3s;
       }
     }

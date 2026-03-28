@@ -179,6 +179,19 @@
     'checked-icon-color': (
       'default': fn.getVarName('color', 'white'),
     ),
+    // 禁用状态(作为值)
+    'disabled-text-color': (
+        'default': fn.getVarName('text-color', 'disabled'),
+      ),
+    'disabled-border-color': (
+      'default': fn.getVarName('border-color', 'disabled'),
+    ),
+    'disabled-bg-color': (
+      'default': fn.getVarName('color', 'gray', 'light-9'),
+    ),
+    'disabled-icon-color': (
+      'default': fn.getVarName('border-color', 'hover'),
+    ),
 
     'size': (
       'default': fn.getVarName('component-size', 'default'),
