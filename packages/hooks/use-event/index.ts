@@ -3,7 +3,7 @@ import { useInstance } from '../use-instance'
 import { hasValue } from '@ui-library/utils/types/events'
 
 export const useEvent = () => {
-  const instance = useInstance('useEvent')
+  const instance = useInstance()
 
   const emit = instance.emit
 

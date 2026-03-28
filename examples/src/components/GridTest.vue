@@ -110,6 +110,18 @@
       </a-container>
     </a-container>
   </div>
+
+  <h3>Container - 非直接子节点警告</h3>
+  <div class="col-gap">
+    <a-aside></a-aside>
+    <a-container>
+      <a-aside>
+        <a-header></a-header>
+        <a-main></a-main>
+        <a-footer></a-footer>
+      </a-aside>
+    </a-container>
+  </div>
   <hr />
 </template>
 
