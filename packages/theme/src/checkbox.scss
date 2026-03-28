@@ -13,9 +13,31 @@
   cursor: pointer;
   user-select: none;
 
+  // hover状态
   &:hover {
     #{fn.getVarName('checkbox', 'border-color')}: var(#{fn.getVarName('border-color', 'hover')});
   }
+
+  // 选中状态
+  @include mixins.s('checked') {
+    #{fn.getVarName('checkbox', 'bg-color')}: var(#{fn.getVarName('checkbox', 'checked-bg-color')});
+    #{fn.getVarName('checkbox', 'border-color')}: var(
+      #{fn.getVarName('checkbox', 'checked-border-color')}
+    );
+    #{fn.getVarName('checkbox', 'icon-color')}: var(
+      #{fn.getVarName('checkbox', 'checked-icon-color')}
+    );
+
+    // 小图标
+    @include mixins.e('icon-check', false) {
+      transform: scale(1);
+    }
+  }
+  // @include mixins.s('checked') {
+  //   #{fn.getVarName('checkbox', 'bg-color')}: var(#{fn.getVarName('color', 'primary')});
+  //   #{fn.getVarName('checkbox', 'border-color')}: var(#{fn.getVarName('color', 'primary')});
+  //   #{fn.getVarName('checkbox', 'icon-scale')}: scale(1);
+  // }
 
   // 复选框容器
   @include mixins.e('wrapper') {
@@ -35,7 +57,7 @@
       align-items: center;
       border-radius: var(#{fn.getVarName('checkbox', 'round')});
       background-color: var(#{fn.getVarName('checkbox', 'bg-color')});
-      color: #000;
+      color: #fff;
       border: 2px solid var(#{fn.getVarName('checkbox', 'border-color')});
       width: 20px;
       height: 20px;
@@ -43,7 +65,7 @@
       transition: 0.3s;
       // 小图标
       @include mixins.e('icon-check') {
-        transform: scale(0);
+        transform: var(#{fn.getVarName('checkbox', 'icon-scale')});
         transition: 0.3s;
       }
     }

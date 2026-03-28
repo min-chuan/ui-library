@@ -153,9 +153,10 @@
 
 @function getCheckboxVar($type: '') {
   $checkbox: (
+    // 基础状态(作为变量)
     'text-color': (
-      'default': fn.getVarName('text-color', 'primary'),
-    ),
+        'default': fn.getVarName('text-color', 'primary'),
+      ),
     'border-color': (
       'default': fn.getVarName('border-color', 'default'),
     ),
@@ -165,6 +166,20 @@
     'icon-color': (
       'default': fn.getVarName('color', 'white'),
     ),
+    // 勾选状态(作为值)
+    'checked-text-color': (
+        'default': fn.getVarName('text-color', 'primary'),
+      ),
+    'checked-border-color': (
+      'default': fn.getVarName('color', 'primary'),
+    ),
+    'checked-bg-color': (
+      'default': fn.getVarName('color', 'primary'),
+    ),
+    'checked-icon-color': (
+      'default': fn.getVarName('color', 'white'),
+    ),
+
     'size': (
       'default': fn.getVarName('component-size', 'default'),
     ),
@@ -173,7 +188,7 @@
     ),
     'round': (
       'default': fn.getVarName('component-round', 'default'),
-    ),
+    )
   );
   @return $checkbox;
 }
