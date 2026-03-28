@@ -76,7 +76,7 @@
   <h3>Container</h3>
   <div class="col-gap">
     <a-container>
-      <a-aside></a-aside>
+      <a-aside width="200"></a-aside>
       <a-container>
         <a-header></a-header>
         <a-main></a-main>
