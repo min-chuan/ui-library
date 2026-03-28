@@ -72,6 +72,19 @@
     </a-row>
   </div>
   <hr />
+
+  <h3>Container</h3>
+  <div class="col-gap">
+    <a-container>
+      <a-aside></a-aside>
+      <a-container>
+        <a-header></a-header>
+        <a-main></a-main>
+        <a-footer></a-footer>
+      </a-container>
+    </a-container>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts"></script>

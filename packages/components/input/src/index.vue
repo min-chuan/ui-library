@@ -70,7 +70,7 @@
 <script setup lang="ts">
   import { AIcon } from '../../icon'
   import { useEvent, useExpose, useMockEvent, useNamespace, useStyle } from '@ui-library/hooks'
-  import { computed, provide, ref, useSlots, useTemplateRef, type Component } from 'vue'
+  import { computed, provide, ref, useTemplateRef, type Component } from 'vue'
   import { Eye, EyeOff, XCircle } from '@ui-library/icons'
   import { hasValue } from '@ui-library/utils/types/events'
 
@@ -206,7 +206,7 @@
   )
 
   /* 前置与后置 */
-  const slots = useSlots()
+  const slots = defineSlots()
   const _isPrepend = computed(() => !!(slots.prepend || props.prepend))
   const _isAppend = computed(() => !!(slots.append || props.append))
 

@@ -11,6 +11,11 @@ declare module 'vue' {
     'a-textarea': (typeof import('./components/textarea'))['ATextarea']
     'a-row': (typeof import('./components/row'))['ARow']
     'a-col': (typeof import('./components/col'))['ACol']
+    'a-container': (typeof import('./components/container'))['AContainer']
+    'a-header': (typeof import('./components/container'))['AHeader']
+    'a-aside': (typeof import('./components/container'))['AAside']
+    'a-main': (typeof import('./components/container'))['AMain']
+    'a-footer': (typeof import('./components/container'))['AFooter']
   }
 }
 
