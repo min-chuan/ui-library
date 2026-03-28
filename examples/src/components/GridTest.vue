@@ -78,9 +78,9 @@
     <a-container>
       <a-aside width="200"></a-aside>
       <a-container>
-        <a-header></a-header>
+        <a-header height="80"></a-header>
         <a-main></a-main>
-        <a-footer></a-footer>
+        <a-footer height="80"></a-footer>
       </a-container>
     </a-container>
   </div>

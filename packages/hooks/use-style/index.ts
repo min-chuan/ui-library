@@ -21,9 +21,13 @@ export const useStyle = () => {
     return transformStyleValue('width', value)
   }
 
+  const height = (value?: string | number) => {
+    return transformStyleValue('height', value)
+  }
+
   const rowGap = (value?: string | number) => {
     return transformStyleValue('rowGap', value)
   }
 
-  return { fontSize, color, width, rowGap }
+  return { fontSize, color, width, height, rowGap }
 }
