@@ -98,6 +98,19 @@
     </a-container>
   </div>
   <hr />
+
+  <h3>Container - direction 自动判断</h3>
+  <div class="col-gap">
+    <a-container>
+      <a-aside width="200"></a-aside>
+      <a-container>
+        <a-header height="80"></a-header>
+        <a-main></a-main>
+        <a-footer height="80"></a-footer>
+      </a-container>
+    </a-container>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts"></script>
