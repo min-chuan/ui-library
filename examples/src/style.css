@@ -16,3 +16,16 @@ body {
   gap: 10px 0;
   overflow: hidden;
 }
+
+.a-header {
+  background-color: #bbb;
+}
+.a-aside {
+  background-color: #ccc;
+}
+.a-main {
+  background-color: #eee;
+}
+.a-footer {
+  background-color: #aaa;
+}
