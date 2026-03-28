@@ -1,5 +1,5 @@
 <template>
-  <component :is="tag" :class="[ns.b(), spanClass]" :style="[styledGutter]">
+  <component :is="tag" :class="[ns.b(), spanClass, offsetClass]" :style="[styledGutter]">
     <slot></slot>
   </component>
 </template>
@@ -11,6 +11,7 @@
   interface Props {
     tag?: string
     span?: number
+    offset?: number
   }
   defineOptions({
     name: 'a-col',
@@ -18,16 +19,22 @@
   const props = withDefaults(defineProps<Props>(), {
     tag: 'div',
     span: undefined,
+    offset: undefined,
   })
 
   const ns = useNamespace('col')
 
-  // span类名
+  /* span类名 */
   const spanClass = computed(() => {
     return props.span ? `${ns.namespace}-col-${props.span}` : ''
   })
 
-  // gutter类名
+  /* offset类名 */
+  const offsetClass = computed(() => {
+    return props.offset ? `${ns.namespace}-col-offset-${props.offset}` : ''
+  })
+
+  /* gutter */
   const _gutter = inject('gutter', 0)
   const styledGutter = computed(() => {
     if (!_gutter) return {}

@@ -7,11 +7,15 @@
   box-sizing: border-box;
 }
 
-// 生成span类名
 @for $i from 1 through 24 {
   $value: math.div($i, 24) * 100 * 1%;
+  // 生成span类名
   .a-col-#{$i} {
     width: $value;
     flex: 0 0 $value;
+  }
+  // 生成offset类名
+  .a-col-offset-#{$i} {
+    margin-left: $value;
   }
 }
