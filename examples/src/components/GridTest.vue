@@ -1,5 +1,5 @@
 <template>
-  <h3>Row</h3>
+  <h3>Col - span</h3>
   <div class="col-gap">
     <a-row>
       <a-col :span="24">24</a-col>
@@ -40,7 +40,7 @@
     </a-row>
   </div>
 
-  <h3>Row - offset 偏移量</h3>
+  <h3>Col - offset 偏移量</h3>
   <div class="col-gap">
     <a-row :gutter="20">
       <a-col :span="6">6</a-col>
@@ -56,6 +56,16 @@
       <a-col :span="6">6</a-col>
       <a-col :span="6">6</a-col>
       <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+      <a-col :span="6">6</a-col>
+    </a-row>
+  </div>
+  <hr />
+
+  <h3>Row - justify</h3>
+  <div class="col-gap">
+    <a-row justify="space-around">
       <a-col :span="6">6</a-col>
       <a-col :span="6">6</a-col>
       <a-col :span="6">6</a-col>

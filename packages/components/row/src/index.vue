@@ -1,5 +1,9 @@
 <template>
-  <component :is="tag" :class="[ns.b()]" :style="[styledMargin, styledRowGap]">
+  <component
+    :is="tag"
+    :class="[ns.b(), ns.is(`justify-${justify}`, !!justify)]"
+    :style="[styledMargin, styledRowGap]"
+  >
     <slot></slot>
   </component>
 </template>
@@ -12,6 +16,7 @@
     tag?: string
     gutter?: number
     gap?: number | string
+    justify?: 'start' | 'center' | 'end' | 'space-between' | 'space-around' | 'space-evenly'
   }
   defineOptions({
     name: 'a-row',
@@ -20,6 +25,7 @@
     tag: 'div',
     gutter: 0,
     gap: undefined,
+    justify: undefined,
   })
 
   const ns = useNamespace('row')

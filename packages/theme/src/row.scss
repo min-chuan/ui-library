@@ -1,7 +1,23 @@
 @use './common/mixins.scss';
+@use 'sass:map';
+
+$justify: (
+  'start': flex-start,
+  'center': center,
+  'end': flex-end,
+  'space-between': space-between,
+  'space-around': space-around,
+  'space-evenly': space-evenly,
+);
 
 @include mixins.b('row') {
   display: flex;
   flex-wrap: wrap;
   box-sizing: border-box;
+
+  @each $key, $data in $justify {
+    @include mixins.s('justify-' + $key) {
+      justify-content: $data;
+    }
+  }
 }
