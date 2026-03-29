@@ -6,7 +6,7 @@
       ns.is('checked', checked),
       ns.is('disabled', disabled),
       ns.m(type),
-      ns.m('size', size),
+      ns.m('size', cbSize),
     ]"
   >
     <!-- 复选框容器 -->
@@ -29,16 +29,11 @@
 <script setup lang="ts">
   import { useNamespace } from '@ui-library/hooks'
   import { Check } from '@ui-library/icons'
-  interface Props {
-    tag?: string
-    label?: string
-    checked?: boolean
-    disabled?: boolean
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
-    size?: 'small' | 'default' | 'large'
-  }
+  import { useCheckbox } from './composables'
+  import { CheckboxProps } from './types'
+
   defineOptions({ name: 'a-checkbox' })
-  withDefaults(defineProps<Props>(), {
+  withDefaults(defineProps<CheckboxProps>(), {
     tag: 'label',
     label: undefined,
     checked: false,
@@ -47,6 +42,7 @@
     size: 'default',
   })
   const ns = useNamespace('checkbox')
+  const { cbSize } = useCheckbox()
 </script>
 
 <style scoped></style>

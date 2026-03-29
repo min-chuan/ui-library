@@ -1,9 +1,9 @@
 import { ref } from 'vue'
-import { useInstance } from '../use-instance'
+import { useCurrentInstance } from '../use-current-instance'
 import { hasValue } from '@ui-library/utils/types/events'
 
 export const useEvent = () => {
-  const instance = useInstance()
+  const instance = useCurrentInstance()
 
   const emit = instance.emit
 
