@@ -98,11 +98,11 @@
   <hr />
 
   <h3>多选框组</h3>
-  <a-checkbox-group>
+  <a-checkbox-group size="small">
     <a-checkbox label="北京市"></a-checkbox>
-    <a-checkbox label="上海市"></a-checkbox>
+    <a-checkbox label="上海市" size="large"></a-checkbox>
     <a-checkbox label="广州市"></a-checkbox>
-    <a-checkbox label="深圳市"></a-checkbox>
+    <a-checkbox label="深圳市" size="default"></a-checkbox>
     <a-checkbox label="杭州市"></a-checkbox>
   </a-checkbox-group>
   <hr />

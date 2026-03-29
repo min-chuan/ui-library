@@ -30,25 +30,19 @@
   import { useNamespace } from '@ui-library/hooks'
   import { Check } from '@ui-library/icons'
   import { useCheckbox } from './composables'
-  export interface Props {
-    tag?: string
-    label?: string
-    checked?: boolean
-    disabled?: boolean
-    type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
-    size?: 'small' | 'default' | 'large'
-  }
+  import type { CheckboxProps } from './types'
+
   defineOptions({ name: 'a-checkbox' })
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<CheckboxProps>(), {
     tag: 'label',
     label: undefined,
     checked: false,
     disabled: false,
     type: 'default',
-    size: 'default',
+    size: undefined,
   })
 
-  export type CheckboxProps = typeof props
+  export type CheckboxPropsInner = typeof props
 
   const ns = useNamespace('checkbox')
   const { cbSize, isChecked, isDisabled } = useCheckbox()
