@@ -3,8 +3,8 @@
     :is="tag"
     :class="[
       ns.b(),
-      ns.is('checked', checked),
-      ns.is('disabled', disabled),
+      ns.is('checked', isChecked),
+      ns.is('disabled', isDisabled),
       ns.m(type),
       ns.m('size', cbSize),
     ]"
@@ -12,7 +12,7 @@
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
       <!-- 真实复选框 -->
-      <input :class="[ns.e('input')]" type="checkbox" :disabled="disabled" :checked="checked" />
+      <input :class="[ns.e('input')]" type="checkbox" :disabled="isDisabled" :checked="isChecked" />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
         <!-- 小图标 -->
@@ -30,10 +30,16 @@
   import { useNamespace } from '@ui-library/hooks'
   import { Check } from '@ui-library/icons'
   import { useCheckbox } from './composables'
-  import { CheckboxProps } from './types'
-
+  export interface Props {
+    tag?: string
+    label?: string
+    checked?: boolean
+    disabled?: boolean
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
+    size?: 'small' | 'default' | 'large'
+  }
   defineOptions({ name: 'a-checkbox' })
-  withDefaults(defineProps<CheckboxProps>(), {
+  const props = withDefaults(defineProps<Props>(), {
     tag: 'label',
     label: undefined,
     checked: false,
@@ -41,8 +47,11 @@
     type: 'default',
     size: 'default',
   })
+
+  export type CheckboxProps = typeof props
+
   const ns = useNamespace('checkbox')
-  const { cbSize } = useCheckbox()
+  const { cbSize, isChecked, isDisabled } = useCheckbox()
 </script>
 
 <style scoped></style>
