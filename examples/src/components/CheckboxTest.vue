@@ -106,8 +106,20 @@
     <a-checkbox label="杭州市"></a-checkbox>
   </a-checkbox-group>
   <hr />
+
+  <h3>单个复选框的 v-model</h3>
+  <div>
+    <a-checkbox v-model="value1" label="北京市"></a-checkbox>
+    <span>{{ value1 }}</span>
+  </div>
+  <hr />
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { ref } from 'vue'
+
+  /* v-model */
+  const value1 = ref(false)
+</script>
 
 <style scoped></style>
