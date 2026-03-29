@@ -17,6 +17,7 @@ declare module 'vue' {
     'a-main': (typeof import('./components/container'))['AMain']
     'a-footer': (typeof import('./components/container'))['AFooter']
     'a-checkbox': (typeof import('./components/checkbox'))['ACheckbox']
+    'a-checkbox-group': (typeof import('./components/checkbox'))['ACheckboxGroup']
   }
 }
 
