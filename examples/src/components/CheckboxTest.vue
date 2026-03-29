@@ -1,26 +1,45 @@
 <template>
-  <h3>基础用法</h3>
+  <h3>基础状态</h3>
   <div>
     <a-checkbox label="北京市"></a-checkbox>
+    <a-checkbox label="上海市"></a-checkbox>
+    <a-checkbox label="上海市"></a-checkbox>
+    <a-checkbox label="上海市"></a-checkbox>
     <a-checkbox label="上海市"></a-checkbox>
   </div>
   <hr />
 
-  <h3>勾选状态</h3>
+  <h3>基础状态(勾选)</h3>
   <div>
     <a-checkbox label="北京市" checked></a-checkbox>
+    <a-checkbox label="上海市" checked></a-checkbox>
+    <a-checkbox label="上海市" checked></a-checkbox>
+    <a-checkbox label="上海市" checked></a-checkbox>
     <a-checkbox label="上海市" checked></a-checkbox>
   </div>
   <hr />
 
-  <h3>勾选状态</h3>
+  <h3>基础状态(禁用)</h3>
   <div>
     <a-checkbox label="北京市" disabled></a-checkbox>
+    <a-checkbox label="上海市" disabled></a-checkbox>
+    <a-checkbox label="上海市" disabled></a-checkbox>
+    <a-checkbox label="上海市" disabled></a-checkbox>
+    <a-checkbox label="上海市" disabled></a-checkbox>
+  </div>
+  <hr />
+
+  <h3>基础状态(勾选/禁用)</h3>
+  <div>
+    <a-checkbox label="北京市" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" checked disabled></a-checkbox>
     <a-checkbox label="上海市" checked disabled></a-checkbox>
   </div>
   <hr />
 
-  <h3>主题颜色</h3>
+  <h3>主题状态</h3>
   <div>
     <a-checkbox label="北京市"></a-checkbox>
     <a-checkbox label="上海市" type="primary"></a-checkbox>
@@ -30,7 +49,17 @@
   </div>
   <hr />
 
-  <h3>主题颜色 - disabled</h3>
+  <h3>主题状态(勾选)</h3>
+  <div>
+    <a-checkbox label="北京市" checked></a-checkbox>
+    <a-checkbox label="上海市" type="primary" checked></a-checkbox>
+    <a-checkbox label="上海市" type="success" checked></a-checkbox>
+    <a-checkbox label="上海市" type="warning" checked></a-checkbox>
+    <a-checkbox label="上海市" type="error" checked></a-checkbox>
+  </div>
+  <hr />
+
+  <h3>主题状态(禁用)</h3>
   <div>
     <a-checkbox label="北京市" disabled></a-checkbox>
     <a-checkbox label="上海市" type="primary" disabled></a-checkbox>
@@ -40,23 +69,31 @@
   </div>
   <hr />
 
-  <h3>主题颜色 - checked</h3>
+  <h3>主题状态(勾选/禁用)</h3>
   <div>
-    <a-checkbox checked label="北京市"></a-checkbox>
-    <a-checkbox checked label="上海市" type="primary"></a-checkbox>
-    <a-checkbox checked label="上海市" type="success"></a-checkbox>
-    <a-checkbox checked label="上海市" type="warning"></a-checkbox>
-    <a-checkbox checked label="上海市" type="error"></a-checkbox>
+    <a-checkbox label="北京市" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" type="primary" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" type="success" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" type="warning" checked disabled></a-checkbox>
+    <a-checkbox label="上海市" type="error" checked disabled></a-checkbox>
   </div>
   <hr />
 
-  <h3>主题颜色 - checked / disabled</h3>
+  <h3>尺寸</h3>
   <div>
-    <a-checkbox checked label="北京市" disabled></a-checkbox>
-    <a-checkbox checked label="上海市" type="primary" disabled></a-checkbox>
-    <a-checkbox checked label="上海市" type="success" disabled></a-checkbox>
-    <a-checkbox checked label="上海市" type="warning" disabled></a-checkbox>
-    <a-checkbox checked label="上海市" type="error" disabled></a-checkbox>
+    <a-checkbox label="北京市"></a-checkbox>
+    <a-checkbox label="上海市" size="small"></a-checkbox>
+    <a-checkbox label="上海市" size="default"></a-checkbox>
+    <a-checkbox label="上海市" size="large"></a-checkbox>
+  </div>
+  <hr />
+
+  <h3>尺寸(勾选)</h3>
+  <div>
+    <a-checkbox checked label="北京市"></a-checkbox>
+    <a-checkbox checked label="上海市" size="small"></a-checkbox>
+    <a-checkbox checked label="上海市" size="default"></a-checkbox>
+    <a-checkbox checked label="上海市" size="large"></a-checkbox>
   </div>
   <hr />
 </template>

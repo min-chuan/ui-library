@@ -200,14 +200,21 @@
       'default': fn.getVarName('border-color', 'hover'),
       'type': fn.getVarName('color', 'white'),
     ),
-
+    // 尺寸
     'size': (
-      'default': fn.getVarName('component-size', 'default'),
+        'default': fn.getVarName('component-size', 'default'),
+      ),
+    'check-size': (
+      // 复选框矩形尺寸
+      'default': fn.getVarName('checkbox-size', 'default')
+    ),
+    'check-icon-size': (
+      'default': fn.getVarName('checkbox-icon-size', 'default'),
     ),
     'font-size': (
       'default': fn.getVarName('font-size', 'default'),
     ),
-    'round': (
+    'check-round': (
       'default': fn.getVarName('component-round', 'default'),
     )
   );

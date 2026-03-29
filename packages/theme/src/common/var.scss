@@ -3,7 +3,7 @@
 
 $types: ('black', 'gray', 'white', 'primary', 'success', 'warning', 'error');
 $types-base: ('primary', 'success', 'warning', 'error');
-
+$size: ('small', 'default', 'large');
 /* 主题色设置 */
 // !default 表示变量有初始值，但是允许被用户重新改写
 $colors: () !default;
@@ -137,6 +137,28 @@ $component-round: map.deep-merge(
   $component-round
 );
 
+/* 复选框-图标尺寸 */
+$checkbox-icon-size: () !default;
+$checkbox-icon-size: map.deep-merge(
+  (
+    'small': 12px,
+    'default': 16px,
+    'large': 20px,
+  ),
+  $checkbox-icon-size
+);
+
+/* 复选框-尺寸 */
+$checkbox-size: () !default;
+$checkbox-size: map.deep-merge(
+  (
+    'small': 16px,
+    'default': 20px,
+    'large': 24px,
+  ),
+  $checkbox-size
+);
+
 // 全局通用样式
 $global: (
   'text-color': $text-color,
@@ -144,4 +166,6 @@ $global: (
   'font-size': $font-size,
   'component-size': $component-size,
   'component-round': $component-round,
+  'checkbox-icon-size': $checkbox-icon-size,
+  'checkbox-size': $checkbox-size,
 );

@@ -25,11 +25,9 @@
     #{fn.getVarName('checkbox', 'border-color')}: var(
       #{fn.getVarName('checkbox', 'checked-border-color')}
     );
-    // TODO: 与基础状态一样，为什么要改？
     #{fn.getVarName('checkbox', 'text-color')}: var(
       #{fn.getVarName('checkbox', 'checked-text-color')}
     );
-    // TODO: 与基础状态一样，为什么要改？
     #{fn.getVarName('checkbox', 'icon-color')}: var(
       #{fn.getVarName('checkbox', 'checked-icon-color')}
     );
@@ -56,12 +54,25 @@
     );
   }
 
-  // 主题色
+  // 循环生成主题色
   @each $type in var.$types-base {
     @include mixins.m($type) {
       @include mixins.s(checked) {
         @include mixins.set-component-var('checkbox', comVar.getCheckboxVar($type), 'type');
       }
+    }
+  }
+
+  // 循环生成尺寸
+  @each $s in var.$size {
+    @include mixins.m('size', $s) {
+      #{fn.getVarName('checkbox', 'size')}: var(#{fn.getVarName('component-size', $s)});
+      #{fn.getVarName('checkbox', 'check-size')}: var(#{fn.getVarName('checkbox-size', $s)});
+      #{fn.getVarName('checkbox', 'check-icon-size')}: var(
+        #{fn.getVarName('checkbox-icon-size', $s)}
+      );
+      #{fn.getVarName('checkbox', 'font-size')}: var(#{fn.getVarName('font-size', $s)});
+      #{fn.getVarName('checkbox', 'check-round')}: var(#{fn.getVarName('component-round', $s)});
     }
   }
 
@@ -81,18 +92,19 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      border-radius: var(#{fn.getVarName('checkbox', 'round')});
+      border-radius: var(#{fn.getVarName('checkbox', 'check-round')});
       background-color: var(#{fn.getVarName('checkbox', 'bg-color')});
       color: var(#{fn.getVarName('checkbox', 'icon-color')});
       border: 2px solid var(#{fn.getVarName('checkbox', 'border-color')});
-      width: 20px;
-      height: 20px;
+      width: var(#{fn.getVarName('checkbox', 'check-size')});
+      height: var(#{fn.getVarName('checkbox', 'check-size')});
       box-sizing: border-box;
       transition: 0.3s;
       // 小图标
       @include mixins.e('icon-check') {
         transform: scale(0);
         transition: 0.3s;
+        font-size: var(#{fn.getVarName('checkbox', 'check-icon-size')});
       }
     }
   }
