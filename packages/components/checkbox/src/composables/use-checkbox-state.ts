@@ -1,15 +1,16 @@
 import { useCurrentInstance } from '@ui-library/hooks/use-current-instance'
-import { computed, type ComputedRef } from 'vue'
+import { computed, type ComputedRef, type WritableComputedRef } from 'vue'
 import type { CheckboxPropsInner } from '../index.vue'
 import type { CheckboxGroupProps } from '../types'
 
 interface Params {
+  model: WritableComputedRef<string | number | boolean>
   isGroupMode: ComputedRef<boolean>
   groupProps?: ComputedRef<CheckboxGroupProps>
 }
 
 export const useCheckboxState = (params: Params) => {
-  const { isGroupMode, groupProps } = params
+  const { isGroupMode, groupProps, model } = params
 
   const instance = useCurrentInstance<CheckboxPropsInner>()
 
@@ -25,7 +26,9 @@ export const useCheckboxState = (params: Params) => {
   })
 
   /* 选中状态 */
-  const isChecked = computed(() => instance.props.checked)
+  const isChecked = computed(() => {
+    return model.value
+  })
 
   /* 禁用状态 */
   const isDisabled = computed(() => instance.props.disabled)

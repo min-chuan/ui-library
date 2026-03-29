@@ -1,10 +1,23 @@
 import { useCheckboxState } from './use-checkbox-state'
 import { useCheckboxGroup } from './use-checkbox-group'
+import { useCheckboxModel } from './use-checkbox-model'
+import type { ModelRef } from 'vue'
 
-export const useCheckbox = () => {
+interface Params {
+  cbModel: ModelRef<string | number | boolean>
+}
+
+export const useCheckbox = (params: Params) => {
+  const { cbModel } = params
+  const { model } = useCheckboxModel({ cbModel })
+
   const { isGroupMode, groupProps } = useCheckboxGroup()
 
-  const { cbSize, isChecked, isDisabled } = useCheckboxState({ isGroupMode, groupProps })
+  const { cbSize, isChecked, isDisabled } = useCheckboxState({
+    isGroupMode,
+    groupProps,
+    model,
+  })
 
   return {
     cbSize,
@@ -12,5 +25,6 @@ export const useCheckbox = () => {
     isDisabled,
     isGroupMode,
     groupProps,
+    model,
   }
 }
