@@ -1,6 +1,7 @@
 @use './common/mixins.scss';
 @use './common/componentVar.scss' as comVar;
 @use './common/function.scss' as fn;
+@use './common/var.scss';
 
 @include mixins.b('checkbox') {
   // 私有变量
@@ -18,7 +19,7 @@
     #{fn.getVarName('checkbox', 'border-color')}: var(#{fn.getVarName('border-color', 'hover')});
   }
 
-  // 选中状态
+  // 勾选状态
   @include mixins.s('checked') {
     #{fn.getVarName('checkbox', 'bg-color')}: var(#{fn.getVarName('checkbox', 'checked-bg-color')});
     #{fn.getVarName('checkbox', 'border-color')}: var(
@@ -53,6 +54,15 @@
     #{fn.getVarName('checkbox', 'icon-color')}: var(
       #{fn.getVarName('checkbox', 'disabled-icon-color')}
     );
+  }
+
+  // 主题色
+  @each $type in var.$types-base {
+    @include mixins.m($type) {
+      @include mixins.s(checked) {
+        @include mixins.set-component-var('checkbox', comVar.getCheckboxVar($type), 'type');
+      }
+    }
   }
 
   // 复选框容器

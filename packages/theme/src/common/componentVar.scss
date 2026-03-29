@@ -169,28 +169,36 @@
     // 勾选状态(作为值)
     'checked-text-color': (
         'default': fn.getVarName('text-color', 'primary'),
+        'type': fn.getVarName('text-color', 'primary'),
       ),
     'checked-border-color': (
       'default': fn.getVarName('color', 'primary'),
+      'type': fn.getVarName('color', $type),
     ),
     'checked-bg-color': (
       'default': fn.getVarName('color', 'primary'),
+      'type': fn.getVarName('color', $type),
     ),
     'checked-icon-color': (
       'default': fn.getVarName('color', 'white'),
+      'type': fn.getVarName('color', 'white'),
     ),
     // 禁用状态(作为值)
     'disabled-text-color': (
         'default': fn.getVarName('text-color', 'disabled'),
+        'type': fn.getVarName('text-color', 'disabled'),
       ),
     'disabled-border-color': (
       'default': fn.getVarName('border-color', 'disabled'),
+      'type': fn.getVarName('color', $type, 'light-5'),
     ),
     'disabled-bg-color': (
       'default': fn.getVarName('color', 'gray', 'light-9'),
+      'type': fn.getVarName('color', $type, 'light-5'),
     ),
     'disabled-icon-color': (
       'default': fn.getVarName('border-color', 'hover'),
+      'type': fn.getVarName('color', 'white'),
     ),
 
     'size': (

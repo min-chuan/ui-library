@@ -1,5 +1,8 @@
 <template>
-  <component :is="tag" :class="[ns.b(), ns.is('checked', checked), ns.is('disabled', disabled)]">
+  <component
+    :is="tag"
+    :class="[ns.b(), ns.is('checked', checked), ns.is('disabled', disabled), ns.m(type)]"
+  >
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
       <!-- 真实复选框 -->
@@ -25,6 +28,7 @@
     label?: string
     checked?: boolean
     disabled?: boolean
+    type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
   }
   defineOptions({ name: 'a-checkbox' })
   withDefaults(defineProps<Props>(), {
@@ -32,6 +36,7 @@
     label: undefined,
     checked: false,
     disabled: false,
+    type: 'default',
   })
   const ns = useNamespace('checkbox')
 </script>
