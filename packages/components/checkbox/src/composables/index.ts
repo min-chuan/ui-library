@@ -1,7 +1,7 @@
 import { useCheckboxState } from './use-checkbox-state'
 import { useCheckboxGroup } from './use-checkbox-group'
 import { useCheckboxModel } from './use-checkbox-model'
-import { ModelRef } from 'vue'
+import type { ModelRef } from 'vue'
 
 interface Params {
   cbModel: ModelRef<string | number | boolean>
