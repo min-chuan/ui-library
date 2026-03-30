@@ -12,7 +12,13 @@
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
       <!-- 真实复选框 -->
-      <input v-model="model" :class="[ns.e('input')]" type="checkbox" :disabled="isDisabled" />
+      <input
+        v-model="model"
+        :class="[ns.e('input')]"
+        type="checkbox"
+        :value="value"
+        :disabled="isDisabled"
+      />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
         <!-- 小图标 -->

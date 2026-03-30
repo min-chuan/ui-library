@@ -37,7 +37,7 @@ export const useCheckboxModel = (params: Params) => {
         // 复选框组模式
         const groupModelValue = groupProvide!.groupModel.value
         if (value) {
-          groupModelValue.push(props.value)
+          groupProvide!.groupModel.value = [...groupModelValue, props.value]
         } else {
           groupProvide!.groupModel.value = groupModelValue.filter((item) => item !== props.value)
         }
