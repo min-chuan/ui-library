@@ -4,7 +4,7 @@ import type { CheckboxPropsInner } from '../index.vue'
 import type { CheckboxGroupProps } from '../types'
 
 interface Params {
-  model: WritableComputedRef<string | number | boolean>
+  model: WritableComputedRef<boolean>
   isGroupMode: ComputedRef<boolean>
   groupProps?: ComputedRef<CheckboxGroupProps>
 }

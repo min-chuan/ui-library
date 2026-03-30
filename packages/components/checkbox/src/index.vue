@@ -3,7 +3,7 @@
     :is="tag"
     :class="[
       ns.b(),
-      ns.is('checked', !!isChecked),
+      ns.is('checked', isChecked),
       ns.is('disabled', isDisabled),
       ns.m(type),
       ns.m('size', cbSize),
@@ -12,13 +12,7 @@
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
       <!-- 真实复选框 -->
-      <input
-        v-model="model"
-        :class="[ns.e('input')]"
-        type="checkbox"
-        :disabled="isDisabled"
-        :checked="!!isChecked"
-      />
+      <input v-model="model" :class="[ns.e('input')]" type="checkbox" :disabled="isDisabled" />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
         <!-- 小图标 -->
@@ -36,7 +30,7 @@
   import { useNamespace } from '@ui-library/hooks'
   import { Check } from '@ui-library/icons'
   import { useCheckbox } from './composables'
-  import type { CheckboxProps } from './types'
+  import type { CheckboxProps, CheckboxValue } from './types'
 
   defineOptions({ name: 'a-checkbox' })
   const props = withDefaults(defineProps<CheckboxProps>(), {
@@ -46,17 +40,21 @@
     disabled: false,
     type: 'default',
     size: undefined,
+    trueValue: true,
+    falseValue: false,
   })
 
   export type CheckboxPropsInner = typeof props
 
   const ns = useNamespace('checkbox')
 
-  const cbModel = defineModel<string | number | boolean>({ default: false })
+  const cbModel = defineModel<CheckboxValue>({ default: false })
   // 如果外部传入了 checked 属性，则使用它来初始化 cbModel 的值
-  if (props.checked) cbModel.value = props.checked
+  cbModel.value = props.checked ? props.trueValue : props.falseValue
 
-  const { cbSize, isChecked, isDisabled, model } = useCheckbox({ cbModel })
+  const { cbSize, isChecked, isDisabled, model } = useCheckbox({
+    cbModel,
+  })
 </script>
 
 <style scoped></style>

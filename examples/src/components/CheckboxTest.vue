@@ -113,6 +113,13 @@
     <span>{{ value1 }}</span>
   </div>
   <hr />
+
+  <h3>ture-value与false-value</h3>
+  <div>
+    <a-checkbox v-model="value2" true-value="yes" false-value="no" label="北京市"></a-checkbox>
+    <span>{{ value2 }}</span>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
@@ -120,6 +127,9 @@
 
   /* v-model */
   const value1 = ref(false)
+
+  /* ture-value与false-value */
+  const value2 = ref(false)
 </script>
 
 <style scoped></style>
