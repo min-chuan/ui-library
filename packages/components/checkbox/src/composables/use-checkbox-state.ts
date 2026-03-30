@@ -13,11 +13,12 @@ export const useCheckboxState = (params: Params) => {
   const { isGroupMode, groupProps, model } = params
 
   const instance = useCurrentInstance<CheckboxPropsInner>()
+  const props = instance.props
 
   /* 尺寸大小 */
   const cbSize = computed(() => {
-    if (instance.props.size) {
-      return instance.props.size
+    if (props.size) {
+      return props.size
     } else if (isGroupMode.value && groupProps?.value.size) {
       return groupProps.value.size
     } else {
@@ -31,7 +32,7 @@ export const useCheckboxState = (params: Params) => {
   })
 
   /* 禁用状态 */
-  const isDisabled = computed(() => instance.props.disabled)
+  const isDisabled = computed(() => props.disabled)
 
   return {
     cbSize,

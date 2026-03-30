@@ -55,6 +55,10 @@
   const { cbSize, isChecked, isDisabled, model } = useCheckbox({
     cbModel,
   })
+
+  defineEmits<{
+    change: [value: CheckboxValue]
+  }>()
 </script>
 
 <style scoped></style>

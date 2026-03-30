@@ -12,17 +12,22 @@ export const useCheckboxModel = (params: Params) => {
 
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
+  const emit = instance.emit
 
   const model = computed({
     get() {
       return cbModel.value === props.trueValue
     },
     set(value) {
+      // eslint-disable-next-line
+      let targetValue: CheckboxValue = value
       if (value) {
-        cbModel.value = props.trueValue
+        targetValue = props.trueValue
       } else {
-        cbModel.value = props.falseValue
+        targetValue = props.falseValue
       }
+      cbModel.value = targetValue
+      emit('change', targetValue)
     },
   })
 
