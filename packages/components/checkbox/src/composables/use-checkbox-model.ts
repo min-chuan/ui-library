@@ -35,16 +35,20 @@ export const useCheckboxModel = (params: Params) => {
       // 没有props.value 降级为单个复选框模式
       if (isGroupMode.value && props.value) {
         // 复选框组模式
+        // eslint-disable-next-line
+        let targetValue: CheckboxValue[] = []
         const groupModelValue = groupProvide!.groupModel.value
         if (value) {
-          groupProvide!.groupModel.value = [...groupModelValue, props.value]
+          targetValue = [...groupModelValue, props.value]
         } else {
-          groupProvide!.groupModel.value = groupModelValue.filter((item) => item !== props.value)
+          targetValue = groupModelValue.filter((item) => item !== props.value)
         }
+        groupProvide!.groupModel.value = targetValue
+        groupProvide!.changeEvent(targetValue)
       } else {
         // 单个复选框模式
         // eslint-disable-next-line
-        let targetValue: CheckboxValue = value
+        let targetValue: CheckboxValue = ''
         if (value) {
           targetValue = props.trueValue
         } else {

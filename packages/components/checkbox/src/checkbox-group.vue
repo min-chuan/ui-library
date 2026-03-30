@@ -18,8 +18,14 @@
   /* 双向绑定 model */
   const groupModel = defineModel<CheckboxValue[]>({ default: () => [] })
 
+  /* change事件 */
+  const emit = defineEmits<{ change: [value: CheckboxValue[]] }>()
+  const changeEvent = (value: CheckboxValue[]) => {
+    emit('change', value)
+  }
+
   /* 将 props 转换为响应式对象，并提供给子组件 */
-  const provides = { ...toRefs(props), groupModel }
+  const provides = { ...toRefs(props), groupModel, changeEvent }
   provide(CHECKBOX_GROUP_PROVIDE, provides)
 </script>
 

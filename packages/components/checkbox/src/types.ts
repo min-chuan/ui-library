@@ -22,4 +22,5 @@ export interface CheckboxGroupProps {
 
 export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {
   groupModel: ModelRef<CheckboxValue[]>
+  changeEvent: (value: CheckboxValue[]) => void
 }

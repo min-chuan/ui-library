@@ -144,9 +144,21 @@
   </a-checkbox-group>
   {{ value4 }}
   <hr />
+
+  <h3>复选框组 change事件</h3>
+  <a-checkbox-group v-model="value5" @change="handleGroupChange">
+    <a-checkbox label="北京市" value="beijing"></a-checkbox>
+    <a-checkbox label="上海市" value="shanghai"></a-checkbox>
+    <a-checkbox label="广州市" value="guangzhou"></a-checkbox>
+    <a-checkbox label="深圳市" value="shenzhen"></a-checkbox>
+    <a-checkbox label="杭州市" value="hangzhou"></a-checkbox>
+  </a-checkbox-group>
+  {{ value5 }}
+  <hr />
 </template>
 
 <script setup lang="ts">
+  import type { CheckboxValue } from '@ui-library/components/checkbox/src/types'
   import { ref } from 'vue'
 
   /* v-model */
@@ -164,6 +176,13 @@
 
   /* 复选框组 v-model */
   const value4 = ref<string[]>(['beijing'])
+
+  /* 复选框组 change事件 */
+  const value5 = ref<string[]>(['beijing'])
+
+  const handleGroupChange = (value: CheckboxValue[]) => {
+    console.log(value)
+  }
 </script>
 
 <style scoped></style>
