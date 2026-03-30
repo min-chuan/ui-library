@@ -14,6 +14,7 @@ export interface CheckboxProps {
   trueValue?: CheckboxValue
   falseValue?: CheckboxValue
   value?: CheckboxValue
+  loading?: boolean
 }
 
 export interface CheckboxGroupProps {

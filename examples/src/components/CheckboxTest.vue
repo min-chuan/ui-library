@@ -155,6 +155,16 @@
   </a-checkbox-group>
   {{ value5 }}
   <hr />
+
+  <h3>loading动画</h3>
+  <div>
+    <a-checkbox label="北京市" loading></a-checkbox>
+    <a-checkbox type="primary" label="上海市" size="small" loading></a-checkbox>
+    <a-checkbox type="success" label="广州市" size="default" loading></a-checkbox>
+    <a-checkbox type="warning" label="深圳市" size="large" loading></a-checkbox>
+    <a-checkbox type="error" label="杭州市" size="large" loading></a-checkbox>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">

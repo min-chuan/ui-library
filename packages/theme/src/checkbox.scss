@@ -39,7 +39,8 @@
   }
 
   // 禁用状态
-  @include mixins.s('disabled') {
+  @include mixins.s(('disabled', 'loading')) {
+    cursor: not-allowed;
     #{fn.getVarName('checkbox', 'bg-color')}: var(
       #{fn.getVarName('checkbox', 'disabled-bg-color')}
     );
@@ -57,7 +58,7 @@
   // 循环生成主题色
   @each $type in var.$types-base {
     @include mixins.m($type) {
-      @include mixins.s(checked) {
+      @include mixins.s(('checked', 'loading')) {
         @include mixins.set-component-var('checkbox', comVar.getCheckboxVar($type), 'type');
       }
     }

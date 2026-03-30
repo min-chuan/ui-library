@@ -4,9 +4,10 @@
     :class="[
       ns.b(),
       ns.is('checked', isChecked),
-      ns.is('disabled', isDisabled),
+      ns.is('disabled', isDisabled || isLoading),
       ns.m(type),
       ns.m('size', cbSize),
+      ns.is('loading', isLoading),
     ]"
   >
     <!-- 复选框容器 -->
@@ -17,12 +18,18 @@
         :class="[ns.e('input')]"
         type="checkbox"
         :value="value"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isLoading"
       />
       <!-- 模拟复选框 -->
       <span :class="[ns.e('inner')]">
+        <!-- 加载图标 -->
+        <a-icon
+          v-if="isLoading"
+          :icon="Loader"
+          :class="[ns.e('icon-loading'), ns.is('loading-animate', isLoading)]"
+        ></a-icon>
         <!-- 小图标 -->
-        <a-icon :icon="Check" :class="[ns.e('icon-check')]"></a-icon>
+        <a-icon v-else :icon="Check" :class="[ns.e('icon-check')]"></a-icon>
       </span>
     </span>
     <!-- label描述文本 -->
@@ -34,7 +41,7 @@
 
 <script setup lang="ts">
   import { useNamespace } from '@ui-library/hooks'
-  import { Check } from '@ui-library/icons'
+  import { Check, Loader } from '@ui-library/icons'
   import { useCheckbox } from './composables'
   import type { CheckboxProps, CheckboxValue } from './types'
 
@@ -49,6 +56,7 @@
     trueValue: true,
     falseValue: false,
     value: undefined,
+    loading: false,
   })
 
   export type CheckboxPropsInner = typeof props
@@ -59,7 +67,7 @@
   // 如果外部传入了 checked 属性，则使用它来初始化 cbModel 的值
   cbModel.value = props.checked ? props.trueValue : props.falseValue
 
-  const { cbSize, isChecked, isDisabled, model } = useCheckbox({
+  const { cbSize, isChecked, isDisabled, model, isLoading } = useCheckbox({
     cbModel,
   })
 

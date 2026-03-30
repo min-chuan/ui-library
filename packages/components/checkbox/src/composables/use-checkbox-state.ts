@@ -34,9 +34,13 @@ export const useCheckboxState = (params: Params) => {
   /* 禁用状态 */
   const isDisabled = computed(() => props.disabled)
 
+  /* 加载状态 */
+  const isLoading = computed(() => props.loading)
+
   return {
     cbSize,
     isChecked,
     isDisabled,
+    isLoading,
   }
 }
