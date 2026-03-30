@@ -6,19 +6,21 @@
 
 <script setup lang="ts">
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, provide } from 'vue'
-  import { CHECKBOX_GROUP_PROPS } from './const'
-  import type { CheckboxGroupProps } from './types'
+  import { provide, toRefs } from 'vue'
+  import { CHECKBOX_GROUP_PROVIDE } from './const'
+  import type { CheckboxGroupProps, CheckboxValue } from './types'
 
   defineOptions({ name: 'a-checkbox-group' })
   const ns = useNamespace('checkbox-group')
 
   const props = defineProps<CheckboxGroupProps>()
 
-  // 将 props 转换为响应式对象，并提供给子组件
-  const groupProps = computed<CheckboxGroupProps>(() => ({ ...props }))
+  /* 双向绑定 model */
+  const groupModel = defineModel<CheckboxValue[]>({ default: () => [] })
 
-  provide(CHECKBOX_GROUP_PROPS, groupProps)
+  /* 将 props 转换为响应式对象，并提供给子组件 */
+  const provides = { ...toRefs(props), groupModel }
+  provide(CHECKBOX_GROUP_PROVIDE, provides)
 </script>
 
 <style scoped></style>

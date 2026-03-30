@@ -42,6 +42,7 @@
     size: undefined,
     trueValue: true,
     falseValue: false,
+    value: undefined,
   })
 
   export type CheckboxPropsInner = typeof props

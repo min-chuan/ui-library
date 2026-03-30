@@ -1,4 +1,4 @@
-import type { InjectionKey, ComputedRef } from 'vue'
-import type { CheckboxGroupProps } from './types'
+import type { InjectionKey } from 'vue'
+import type { CheckboxGroupProvide } from './types'
 
-export const CHECKBOX_GROUP_PROPS = Symbol() as InjectionKey<ComputedRef<CheckboxGroupProps>>
+export const CHECKBOX_GROUP_PROVIDE = Symbol() as InjectionKey<CheckboxGroupProvide>

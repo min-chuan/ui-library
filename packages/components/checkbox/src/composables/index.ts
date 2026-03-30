@@ -10,14 +10,18 @@ interface Params {
 
 export const useCheckbox = (params: Params) => {
   const { cbModel } = params
-  const { model } = useCheckboxModel({ cbModel })
 
-  const { isGroupMode, groupProps } = useCheckboxGroup()
+  /* 注入来自CheckboxGroup的数据 */
+  const { isGroupMode, groupProvide } = useCheckboxGroup()
 
+  /* 数据绑定相关 */
+  const { model } = useCheckboxModel({ cbModel, isGroupMode, groupProvide })
+
+  /* checkbox状态相关 */
   const { cbSize, isChecked, isDisabled } = useCheckboxState({
-    isGroupMode,
-    groupProps,
     model,
+    isGroupMode,
+    groupProvide,
   })
 
   return {
@@ -25,7 +29,7 @@ export const useCheckbox = (params: Params) => {
     isChecked,
     isDisabled,
     isGroupMode,
-    groupProps,
+    groupProvide,
     model,
   }
 }

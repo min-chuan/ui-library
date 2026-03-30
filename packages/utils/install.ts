@@ -18,7 +18,9 @@ export const componentInstall = <T extends Component>(component: T): T & Plugin 
   } else {
     // 如果没有 name 属性，仍然添加 install 方法但不注册组件
     installable.install = (app: App) => {
-      console.warn('Component has no name property, cannot register with app.component()')
+      console.warn(
+        '[ui-library] Component has no name property, cannot register with app.component()'
+      )
     }
   }
 

@@ -97,7 +97,7 @@
   </div>
   <hr />
 
-  <h3>多选框组</h3>
+  <h3>复选框组</h3>
   <a-checkbox-group size="small">
     <a-checkbox label="北京市"></a-checkbox>
     <a-checkbox label="上海市" size="large"></a-checkbox>
@@ -133,6 +133,17 @@
     <span>{{ value3 }}</span>
   </div>
   <hr />
+
+  <h3>复选框组 v-model</h3>
+  <a-checkbox-group v-model="value4">
+    <a-checkbox label="北京市" value="beijing"></a-checkbox>
+    <a-checkbox label="上海市" value="shanghai"></a-checkbox>
+    <a-checkbox label="广州市" value="guangzhou"></a-checkbox>
+    <a-checkbox label="深圳市" value="shenzhen"></a-checkbox>
+    <a-checkbox label="杭州市" value="hangzhou"></a-checkbox>
+  </a-checkbox-group>
+  {{ value4 }}
+  <hr />
 </template>
 
 <script setup lang="ts">
@@ -150,6 +161,9 @@
   const handleChange = (value: string | number | boolean) => {
     console.log(value)
   }
+
+  /* 复选框组 v-model */
+  const value4 = ref<string[]>(['beijing'])
 </script>
 
 <style scoped></style>

@@ -1,16 +1,16 @@
 import { useCurrentInstance } from '@ui-library/hooks/use-current-instance'
 import { computed, type ComputedRef, type WritableComputedRef } from 'vue'
 import type { CheckboxPropsInner } from '../index.vue'
-import type { CheckboxGroupProps } from '../types'
+import type { CheckboxGroupProvide } from '../types'
 
 interface Params {
   model: WritableComputedRef<boolean>
   isGroupMode: ComputedRef<boolean>
-  groupProps?: ComputedRef<CheckboxGroupProps>
+  groupProvide?: CheckboxGroupProvide
 }
 
 export const useCheckboxState = (params: Params) => {
-  const { isGroupMode, groupProps, model } = params
+  const { isGroupMode, groupProvide, model } = params
 
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
@@ -19,8 +19,8 @@ export const useCheckboxState = (params: Params) => {
   const cbSize = computed(() => {
     if (props.size) {
       return props.size
-    } else if (isGroupMode.value && groupProps?.value.size) {
-      return groupProps.value.size
+    } else if (isGroupMode.value && groupProvide!.size.value) {
+      return groupProvide!.size.value
     } else {
       return 'default'
     }

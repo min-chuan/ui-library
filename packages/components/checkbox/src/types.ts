@@ -1,3 +1,6 @@
+import type { ModelRef, ToRefs } from 'vue'
+import type { LooseRequired } from '@ui-library/utils/types/common'
+
 export type CheckboxSize = 'small' | 'default' | 'large'
 export type CheckboxValue = string | boolean | number
 
@@ -10,8 +13,13 @@ export interface CheckboxProps {
   size?: CheckboxSize
   trueValue?: CheckboxValue
   falseValue?: CheckboxValue
+  value?: CheckboxValue
 }
 
 export interface CheckboxGroupProps {
   size?: CheckboxSize
+}
+
+export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {
+  groupModel: ModelRef<CheckboxValue[]>
 }

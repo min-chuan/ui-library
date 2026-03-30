@@ -1,16 +1,15 @@
 import { computed, inject } from 'vue'
-import { CHECKBOX_GROUP_PROPS } from '../const'
+import { CHECKBOX_GROUP_PROVIDE } from '../const'
 
 // 获取checkbox-group组件中的数据
 export const useCheckboxGroup = () => {
   // 注入checkbox-group组件中的数据
-  const groupProps = inject(CHECKBOX_GROUP_PROPS, undefined)
-
+  const groupProvide = inject(CHECKBOX_GROUP_PROVIDE, undefined)
   // 判断checkbox是否在checkbox-group组件中
-  const isGroupMode = computed(() => groupProps !== undefined)
+  const isGroupMode = computed(() => groupProvide !== undefined)
 
   return {
     isGroupMode,
-    groupProps,
+    groupProvide,
   }
 }
