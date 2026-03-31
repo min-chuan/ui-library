@@ -15,12 +15,12 @@ export interface CheckboxProps {
   falseValue?: CheckboxValue
   value?: CheckboxValue
   loading?: boolean
-  beforeChange?: () => Promise<void>
+  beforeChange?: (newValue: CheckboxValue, oldValue: CheckboxValue) => Promise<void>
 }
 
 export interface CheckboxGroupProps {
   size?: CheckboxSize
-  beforeChange?: () => Promise<void>
+  beforeChange?: (newValue: CheckboxValue[], oldValue: CheckboxValue[]) => Promise<void>
 }
 
 export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {

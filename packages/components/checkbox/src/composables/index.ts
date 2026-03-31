@@ -16,7 +16,11 @@ export const useCheckbox = (params: Params) => {
   const { isGroupMode, groupProvide } = useCheckboxGroup()
 
   /* 数据绑定相关 */
-  const { model } = useCheckboxModel({ cbModel, isGroupMode, groupProvide })
+  const { model, getValueFromModel, getGroupValueFromModel } = useCheckboxModel({
+    cbModel,
+    isGroupMode,
+    groupProvide,
+  })
 
   /* checkbox状态相关 */
   const { cbSize, isChecked, isDisabled, isLoading } = useCheckboxState({
@@ -32,6 +36,9 @@ export const useCheckbox = (params: Params) => {
     isDisabled,
     isLoading,
     model,
+    cbModel,
+    getValueFromModel,
+    getGroupValueFromModel,
   })
 
   return {

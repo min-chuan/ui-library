@@ -1,4 +1,4 @@
-import { computed, type ModelRef, type ComputedRef } from 'vue'
+import { computed, type ModelRef, type ComputedRef, type WritableComputedRef } from 'vue'
 import type { CheckboxValue, CheckboxGroupProvide } from '../types'
 import { useCurrentInstance } from '@ui-library/hooks'
 import type { CheckboxPropsInner } from '../index.vue'
@@ -16,16 +16,12 @@ export const useCheckboxModel = (params: Params) => {
   const props = instance.props
   const emit = instance.emit
 
-  if (isGroupMode.value && props.value === undefined) {
-    console.warn('[ui-library] [a-checkbox] 在复选框组模式下，单个复选框必须提供 value 属性')
-  }
-
   const model = computed({
     get() {
       // 没有props.value 降级为单个复选框模式
-      if (isGroupMode.value && props.value) {
+      if (isGroupMode.value) {
         // 复选框组模式
-        return groupProvide!.groupModel.value.includes(props.value)
+        return groupProvide!.groupModel.value.includes(props.value!)
       } else {
         // 单个复选框模式
         return cbModel.value === props.trueValue
@@ -33,32 +29,44 @@ export const useCheckboxModel = (params: Params) => {
     },
     set(value) {
       // 没有props.value 降级为单个复选框模式
-      if (isGroupMode.value && props.value) {
+      if (isGroupMode.value) {
         // 复选框组模式
-        // eslint-disable-next-line
-        let targetValue: CheckboxValue[] = []
         const groupModelValue = groupProvide!.groupModel.value
-        if (value) {
-          targetValue = [...groupModelValue, props.value]
-        } else {
-          targetValue = groupModelValue.filter((item) => item !== props.value)
-        }
+        let targetValue: CheckboxValue[] = getGroupValueFromModel(
+          value,
+          groupModelValue,
+          props.value!
+        )
         groupProvide!.groupModel.value = targetValue
         groupProvide!.changeEvent(targetValue)
       } else {
         // 单个复选框模式
-        // eslint-disable-next-line
-        let targetValue: CheckboxValue = ''
-        if (value) {
-          targetValue = props.trueValue
-        } else {
-          targetValue = props.falseValue
-        }
+        let targetValue: CheckboxValue = getValueFromModel(value, props)
         cbModel.value = targetValue
         emit('change', targetValue)
       }
     },
   })
 
-  return { model }
+  // 复选框组模式下，根据model的值获取cbModel的值
+  const getGroupValueFromModel = (
+    modelValue: boolean,
+    groupModelValue: CheckboxValue[],
+    valueProp: CheckboxValue
+  ): CheckboxValue[] => {
+    if (modelValue) {
+      return [...groupModelValue, valueProp]
+    }
+    return groupModelValue.filter((item) => item !== valueProp)
+  }
+
+  // 单个复选框模式下，根据model的值获取cbModel的值
+  const getValueFromModel = (modelValue: boolean, props: CheckboxPropsInner): CheckboxValue => {
+    if (modelValue) {
+      return props.trueValue
+    }
+    return props.falseValue
+  }
+
+  return { model, getGroupValueFromModel, getValueFromModel }
 }

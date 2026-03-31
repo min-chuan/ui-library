@@ -206,6 +206,34 @@
     <span>{{ value8 }}</span>
   </div>
   <hr />
+
+  <h3>单个复选框-beforeChange 接收newVaue与oldValue</h3>
+  <div>
+    <a-checkbox
+      v-model="value9"
+      label="北京市"
+      true-value="yes"
+      false-value="no"
+      :before-change="handleBeforeChange3"
+    ></a-checkbox>
+    <span>{{ value9 }}</span>
+  </div>
+  <hr />
+
+  <h3>复选框组-beforeChange 接收newVaue与oldValue</h3>
+  <a-checkbox-group
+    v-model="value10"
+    :before-change="handleBeforeChange4"
+    @change="handleGroupChange"
+  >
+    <a-checkbox label="北京市" value="beijing"></a-checkbox>
+    <a-checkbox label="上海市" value="shanghai"></a-checkbox>
+    <a-checkbox label="广州市" value="guangzhou"></a-checkbox>
+    <a-checkbox label="深圳市" value="shenzhen"></a-checkbox>
+    <a-checkbox label="杭州市" value="hangzhou"></a-checkbox>
+  </a-checkbox-group>
+  {{ value10 }}
+  <hr />
 </template>
 
 <script setup lang="ts">
@@ -252,6 +280,29 @@
     return new Promise((_resolve, reject) => {
       setTimeout(() => {
         reject()
+      }, 1000)
+    })
+  }
+
+  /* 单个复选框-beforeChange 失败 */
+  const value9 = ref('yes')
+  const handleBeforeChange3 = (newValue: any, oldValue: any): Promise<void> => {
+    return new Promise((resolve) => {
+      console.log(`newValue: ${newValue} oldValue: ${oldValue}`)
+      setTimeout(() => {
+        resolve()
+      }, 1000)
+    })
+  }
+
+  /* 单个复选框-beforeChange 失败 */
+  const value10 = ref(['shanghai'])
+  const handleBeforeChange4 = (newValue: any, oldValue: any): Promise<void> => {
+    return new Promise((resolve) => {
+      console.log('newValue:', newValue)
+      console.log('oldValue:', oldValue)
+      setTimeout(() => {
+        resolve()
       }, 1000)
     })
   }
