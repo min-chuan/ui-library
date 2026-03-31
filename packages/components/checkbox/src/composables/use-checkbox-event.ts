@@ -1,13 +1,13 @@
 import { useCurrentInstance } from '@ui-library/hooks'
 import type { CheckboxPropsInner } from '../index.vue'
-import { computed, type ComputedRef, type WritableComputedRef } from 'vue'
+import { computed, type ComputedRef, type WritableComputedRef, type Ref } from 'vue'
 import type { CheckboxGroupProvide } from '../types'
 
 interface Params {
   isGroupMode: ComputedRef<boolean>
   groupProvide?: CheckboxGroupProvide
   isDisabled: ComputedRef<boolean>
-  isLoading: ComputedRef<boolean>
+  isLoading: Ref<boolean>
   model: WritableComputedRef<boolean>
 }
 export const useCheckboxEvent = (params: Params) => {
@@ -29,12 +29,15 @@ export const useCheckboxEvent = (params: Params) => {
     isLoading.value = true
     beforeChange
       .value()
-      .then(() => {
-        model.value = !model.value
-      })
+      .then(updateData)
       .catch()
       .finally(() => (isLoading.value = false))
     return
+  }
+
+  // 异步操作成功后，手动修改v-model的数据
+  const updateData = () => {
+    model.value = !model.value
   }
 
   return { clickEvent }

@@ -168,14 +168,23 @@
 
   <h3>单个复选框-beforeChange</h3>
   <div>
-    <a-checkbox v-model="value6" label="北京市" :before-change="handleBeforeChange"></a-checkbox>
+    <a-checkbox
+      v-model="value6"
+      label="北京市"
+      :before-change="handleBeforeChange"
+      @change="handleChange"
+    ></a-checkbox>
     <a-checkbox label="北京市" disabled :before-change="handleBeforeChange"></a-checkbox>
     <span>{{ value6 }}</span>
   </div>
   <hr />
 
   <h3>复选框组-beforeChange</h3>
-  <a-checkbox-group v-model="value7" :before-change="handleBeforeChange">
+  <a-checkbox-group
+    v-model="value7"
+    :before-change="handleBeforeChange"
+    @change="handleGroupChange"
+  >
     <a-checkbox label="北京市" value="beijing"></a-checkbox>
     <a-checkbox label="上海市" value="shanghai"></a-checkbox>
     <a-checkbox label="广州市" value="guangzhou"></a-checkbox>
