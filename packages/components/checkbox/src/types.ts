@@ -1,4 +1,4 @@
-import type { ModelRef, ToRefs } from 'vue'
+import type { ModelRef, Ref, ToRefs } from 'vue'
 import type { LooseRequired } from '@ui-library/utils/types/common'
 
 export type CheckboxSize = 'small' | 'default' | 'large'
@@ -29,3 +29,5 @@ export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {
   groupModel: ModelRef<CheckboxValue[]>
   changeEvent: (value: CheckboxValue[]) => void
 }
+
+export type CheckboxAllProvide = { allOptions: Ref<CheckboxValue[]> }

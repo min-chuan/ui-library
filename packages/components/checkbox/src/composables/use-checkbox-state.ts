@@ -6,7 +6,7 @@ import type { CheckboxGroupProvide } from '../types'
 interface Params {
   model: WritableComputedRef<boolean>
   isGroupMode: ComputedRef<boolean>
-  groupProvide?: CheckboxGroupProvide
+  groupProvide: CheckboxGroupProvide | undefined
 }
 
 export const useCheckboxState = (params: Params) => {

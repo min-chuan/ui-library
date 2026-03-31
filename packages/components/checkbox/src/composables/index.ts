@@ -12,14 +12,16 @@ interface Params {
 export const useCheckbox = (params: Params) => {
   const { cbModel } = params
 
-  /* 注入来自CheckboxGroup的数据 */
-  const { isGroupMode, groupProvide } = useCheckboxGroup()
+  /* 注入上级组件传入的数据 */
+  const { isGroupMode, groupProvide, isAllMode, allProvide } = useCheckboxGroup()
 
   /* 数据绑定相关 */
   const { model, getValueFromModel, getGroupValueFromModel } = useCheckboxModel({
     cbModel,
     isGroupMode,
     groupProvide,
+    isAllMode,
+    allProvide,
   })
 
   /* checkbox状态相关 */

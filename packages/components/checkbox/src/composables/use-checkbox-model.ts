@@ -1,5 +1,5 @@
 import { computed, type ModelRef, type ComputedRef, type WritableComputedRef } from 'vue'
-import type { CheckboxValue, CheckboxGroupProvide } from '../types'
+import type { CheckboxValue, CheckboxGroupProvide, CheckboxAllProvide } from '../types'
 import { useCurrentInstance } from '@ui-library/hooks'
 import type { CheckboxPropsInner } from '../index.vue'
 // 数据处理模块
@@ -7,10 +7,12 @@ import type { CheckboxPropsInner } from '../index.vue'
 interface Params {
   cbModel: ModelRef<CheckboxValue>
   isGroupMode: ComputedRef<boolean>
-  groupProvide?: CheckboxGroupProvide
+  groupProvide: CheckboxGroupProvide | undefined
+  isAllMode: ComputedRef<boolean>
+  allProvide: CheckboxAllProvide | undefined
 }
 export const useCheckboxModel = (params: Params) => {
-  const { cbModel, isGroupMode, groupProvide } = params
+  const { cbModel, isGroupMode, groupProvide, isAllMode, allProvide } = params
 
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
@@ -47,6 +49,11 @@ export const useCheckboxModel = (params: Params) => {
       }
     },
   })
+
+  // 初始化所有可选项
+  if (isAllMode.value && !props.all && props.value !== undefined) {
+    allProvide!.allOptions.value.push(props.value)
+  }
 
   // 复选框组模式下，根据model的值获取cbModel的值
   const getGroupValueFromModel = (

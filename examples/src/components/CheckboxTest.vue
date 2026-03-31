@@ -236,7 +236,7 @@
   <hr />
 
   <h3>复选框 全选</h3>
-  <a-checkbox-all>
+  <a-checkbox-all v-model="checkedList">
     <a-checkbox value="beijing">北京市</a-checkbox>
     <a-checkbox value="shanghai">上海市</a-checkbox>
     <a-checkbox value="guangzhou">广州市</a-checkbox>
@@ -244,6 +244,29 @@
     <a-checkbox value="hangzhou">杭州市</a-checkbox>
   </a-checkbox-all>
   <hr />
+  {{ checkedList }}
+
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
 </template>
 
 <script setup lang="ts">
@@ -316,6 +339,9 @@
       }, 1000)
     })
   }
+
+  /* 复选框 全选 */
+  const checkedList = ref<CheckboxValue[]>(['beijing', 'shanghai'])
 </script>
 
 <style scoped></style>

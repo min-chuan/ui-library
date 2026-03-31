@@ -12,7 +12,7 @@ import type { CheckboxGroupProvide, CheckboxValue } from '../types'
 
 interface Params {
   isGroupMode: ComputedRef<boolean>
-  groupProvide?: CheckboxGroupProvide
+  groupProvide: CheckboxGroupProvide | undefined
   isDisabled: ComputedRef<boolean>
   isLoading: Ref<boolean>
   cbModel: ModelRef<CheckboxValue>
