@@ -10,8 +10,6 @@
     <ACheckboxGroup v-model="allModel">
       <slot></slot>
     </ACheckboxGroup>
-    <div>{{ allModel }}</div>
-    <div>{{ options }}</div>
   </div>
 </template>
 
@@ -19,7 +17,7 @@
   import { ACheckbox, ACheckboxGroup } from '@ui-library/components'
 
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, ref, type VNode } from 'vue'
+  import { computed, ref, watchEffect, type VNode } from 'vue'
   import type { CheckboxValue } from './types'
   defineOptions({
     name: 'a-checkbox-all',
@@ -45,6 +43,15 @@
   const indeterminate = ref(false)
   /* 全选状态 */
   const isAllChecked = ref(false)
+
+  /* 设置选中状态 */
+  watchEffect(() => {
+    const checkedLength = allModel.value.length
+    const allLength = options.value.length
+
+    indeterminate.value = checkedLength < allLength && checkedLength > 0
+    isAllChecked.value = checkedLength === allLength
+  })
 </script>
 
 <style scoped></style>
