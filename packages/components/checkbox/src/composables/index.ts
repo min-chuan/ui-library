@@ -3,6 +3,7 @@ import { useCheckboxGroup } from './use-checkbox-group'
 import { useCheckboxModel } from './use-checkbox-model'
 import type { ModelRef } from 'vue'
 import type { CheckboxValue } from '../types'
+import { useCheckboxEvent } from './use-checkbox-event'
 
 interface Params {
   cbModel: ModelRef<CheckboxValue>
@@ -13,6 +14,9 @@ export const useCheckbox = (params: Params) => {
 
   /* 注入来自CheckboxGroup的数据 */
   const { isGroupMode, groupProvide } = useCheckboxGroup()
+
+  /* 事件相关 */
+  const { clickEvent } = useCheckboxEvent()
 
   /* 数据绑定相关 */
   const { model } = useCheckboxModel({ cbModel, isGroupMode, groupProvide })
@@ -28,9 +32,8 @@ export const useCheckbox = (params: Params) => {
     cbSize,
     isChecked,
     isDisabled,
-    isGroupMode,
-    groupProvide,
     model,
     isLoading,
+    clickEvent,
   }
 }

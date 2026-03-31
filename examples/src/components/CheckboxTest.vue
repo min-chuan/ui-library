@@ -165,6 +165,12 @@
     <a-checkbox type="error" label="杭州市" size="large" loading></a-checkbox>
   </div>
   <hr />
+
+  <h3>阻止点击切换行为</h3>
+  <div>
+    <a-checkbox label="北京市"></a-checkbox>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">

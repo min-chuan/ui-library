@@ -9,6 +9,7 @@
       ns.m('size', cbSize),
       ns.is('loading', isLoading),
     ]"
+    @click="clickEvent"
   >
     <!-- 复选框容器 -->
     <span :class="[ns.e('wrapper')]">
@@ -67,7 +68,7 @@
   // 如果外部传入了 checked 属性，则使用它来初始化 cbModel 的值
   cbModel.value = props.checked ? props.trueValue : props.falseValue
 
-  const { cbSize, isChecked, isDisabled, model, isLoading } = useCheckbox({
+  const { cbSize, isChecked, isDisabled, model, isLoading, clickEvent } = useCheckbox({
     cbModel,
   })
 
