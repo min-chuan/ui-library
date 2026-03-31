@@ -166,10 +166,22 @@
   </div>
   <hr />
 
-  <h3>阻止点击切换行为</h3>
+  <h3>单个复选框-beforeChange</h3>
   <div>
-    <a-checkbox label="北京市"></a-checkbox>
+    <a-checkbox v-model="value6" label="北京市" :before-change="handleBeforeChange"></a-checkbox>
+    <span>{{ value6 }}</span>
   </div>
+  <hr />
+
+  <h3>复选框组-beforeChange</h3>
+  <a-checkbox-group v-model="value7" :before-change="handleBeforeChange">
+    <a-checkbox label="北京市" value="beijing"></a-checkbox>
+    <a-checkbox label="上海市" value="shanghai"></a-checkbox>
+    <a-checkbox label="广州市" value="guangzhou"></a-checkbox>
+    <a-checkbox label="深圳市" value="shenzhen"></a-checkbox>
+    <a-checkbox label="杭州市" value="hangzhou"></a-checkbox>
+  </a-checkbox-group>
+  {{ value7 }}
   <hr />
 </template>
 
@@ -198,6 +210,17 @@
 
   const handleGroupChange = (value: CheckboxValue[]) => {
     console.log(value)
+  }
+
+  /* 阻止点击切换行为 */
+  const value6 = ref(false)
+  const value7 = ref(['beijing'])
+  const handleBeforeChange = (): Promise<void> => {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve()
+      }, 1000)
+    })
   }
 </script>
 

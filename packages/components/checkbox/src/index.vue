@@ -1,6 +1,7 @@
 <template>
   <component
     :is="tag"
+    ref="checkboxRef"
     :class="[
       ns.b(),
       ns.is('checked', isChecked),
@@ -58,6 +59,7 @@
     falseValue: false,
     value: undefined,
     loading: false,
+    beforeChange: undefined,
   })
 
   export type CheckboxPropsInner = typeof props
@@ -74,6 +76,7 @@
 
   defineEmits<{
     change: [value: CheckboxValue]
+    click: [e: MouseEvent]
   }>()
 </script>
 
