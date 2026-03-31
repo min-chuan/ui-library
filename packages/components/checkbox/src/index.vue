@@ -60,6 +60,8 @@
     value: undefined,
     loading: false,
     beforeChange: undefined,
+    all: false,
+    indeterminate: false,
   })
 
   export type CheckboxPropsInner = typeof props

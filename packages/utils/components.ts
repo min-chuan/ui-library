@@ -13,6 +13,7 @@ import {
   AMain,
   ACheckbox,
   ACheckboxGroup,
+  ACheckboxAll,
 } from '@ui-library/components'
 
 // 导出所有组件组成的数组
@@ -31,4 +32,5 @@ export default [
   AFooter,
   ACheckbox,
   ACheckboxGroup,
+  ACheckboxAll,
 ]

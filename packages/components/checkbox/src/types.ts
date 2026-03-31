@@ -16,6 +16,8 @@ export interface CheckboxProps {
   value?: CheckboxValue
   loading?: boolean
   beforeChange?: (newValue: CheckboxValue, oldValue: CheckboxValue) => Promise<void>
+  all?: boolean
+  indeterminate?: boolean
 }
 
 export interface CheckboxGroupProps {
