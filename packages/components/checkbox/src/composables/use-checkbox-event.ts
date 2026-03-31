@@ -13,28 +13,28 @@ interface Params {
 export const useCheckboxEvent = (params: Params) => {
   const { groupProvide, isGroupMode, isDisabled, isLoading, model } = params
 
+  const beforeChange = computed(() =>
+    isGroupMode.value ? groupProvide?.beforeChange.value : props.beforeChange
+  )
+
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
   const clickEvent = (e: MouseEvent) => {
+    if (!beforeChange.value) return
     // 如果处于禁用或加载状态，不处理
     if (isDisabled.value || isLoading.value) return
+    // 阻止复选框选中状态的默认行为
+    e.preventDefault()
 
-    if (isGroupMode.value && groupProvide!.beforeChange.value) {
-      e.preventDefault()
-      groupProvide!.beforeChange.value().then(() => {
+    isLoading.value = true
+    beforeChange
+      .value()
+      .then(() => {
         model.value = !model.value
       })
-      return
-    }
-
-    if (props.beforeChange) {
-      // 阻止复选框选中状态的默认行为
-      e.preventDefault()
-      props.beforeChange().then(() => {
-        model.value = !model.value
-      })
-      return
-    }
+      .catch()
+      .finally(() => (isLoading.value = false))
+    return
   }
 
   return { clickEvent }

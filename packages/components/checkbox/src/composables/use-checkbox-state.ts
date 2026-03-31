@@ -1,5 +1,5 @@
 import { useCurrentInstance } from '@ui-library/hooks/use-current-instance'
-import { computed, type ComputedRef, type WritableComputedRef } from 'vue'
+import { computed, ref, type ComputedRef, type WritableComputedRef } from 'vue'
 import type { CheckboxPropsInner } from '../index.vue'
 import type { CheckboxGroupProvide } from '../types'
 
@@ -35,7 +35,7 @@ export const useCheckboxState = (params: Params) => {
   const isDisabled = computed(() => props.disabled)
 
   /* 加载状态 */
-  const isLoading = computed(() => props.loading)
+  const isLoading = ref(false)
 
   return {
     cbSize,
