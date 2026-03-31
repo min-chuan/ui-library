@@ -236,7 +236,7 @@
   <hr />
 
   <h3>复选框 全选</h3>
-  <a-checkbox-all v-model="value11">
+  <a-checkbox-all v-model="value11" @change="handleChange5">
     <a-checkbox value="beijing">北京市</a-checkbox>
     <a-checkbox value="shanghai">上海市</a-checkbox>
     <a-checkbox value="guangzhou">广州市</a-checkbox>
@@ -342,6 +342,9 @@
 
   /* 复选框 全选 */
   const value11 = ref<CheckboxValue[]>(['shanghai', 'guangzhou'])
+  const handleChange5 = (value: CheckboxValue[], isAllChecked: boolean) => {
+    console.log('change:', value, isAllChecked)
+  }
 </script>
 
 <style scoped></style>

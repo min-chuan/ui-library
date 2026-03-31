@@ -2,7 +2,9 @@
   <div :class="[ns.b()]">
     <!-- 全选 -->
     <div :class="[ns.e('label')]">
-      <ACheckbox v-model="isAllChecked" all :indeterminate="indeterminate">全选</ACheckbox>
+      <ACheckbox v-model="isAllChecked" all :indeterminate="indeterminate" @change="changeHandler">
+        全选
+      </ACheckbox>
     </div>
 
     <!-- 可选项 -->
@@ -17,7 +19,7 @@
   import { ACheckbox, ACheckboxGroup } from '@ui-library/components'
 
   import { useNamespace } from '@ui-library/hooks'
-  import { computed, ref, watchEffect, type VNode } from 'vue'
+  import { computed, ref, toRaw, watch, watchEffect, type VNode } from 'vue'
   import type { CheckboxValue } from './types'
   defineOptions({
     name: 'a-checkbox-all',
@@ -41,6 +43,7 @@
 
   /* 中间状态 */
   const indeterminate = ref(false)
+
   /* 全选状态 */
   const isAllChecked = ref(false)
 
@@ -52,6 +55,22 @@
     indeterminate.value = checkedLength < allLength && checkedLength > 0
     isAllChecked.value = checkedLength === allLength
   })
+
+  /* 事件相关 */
+  const emit = defineEmits<{ change: [value: CheckboxValue[], isAllChecked: boolean] }>()
+  watch(allModel, (value) => {
+    emit('change', toRaw(value), isAllChecked.value)
+  })
+
+  /* 全选与反选 */
+  const changeHandler = (value: CheckboxValue) => {
+    let val = value as boolean
+    let result: CheckboxValue[] = []
+    if (val) {
+      result = options.value
+    }
+    allModel.value = result
+  }
 </script>
 
 <style scoped></style>
