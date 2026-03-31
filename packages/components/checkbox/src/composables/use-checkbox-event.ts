@@ -30,7 +30,7 @@ export const useCheckboxEvent = (params: Params) => {
     beforeChange
       .value()
       .then(updateData)
-      .catch()
+      .catch(() => console.log('[ui-library] [a-checkbox] 异步操作失败'))
       .finally(() => (isLoading.value = false))
     return
   }

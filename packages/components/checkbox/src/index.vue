@@ -68,7 +68,12 @@
 
   const cbModel = defineModel<CheckboxValue>({ default: false })
   // 如果外部传入了 checked 属性，则使用它来初始化 cbModel 的值
-  cbModel.value = props.checked ? props.trueValue : props.falseValue
+  const initialCbModel = () => {
+    if (cbModel.value === false) {
+      cbModel.value = props.checked ? props.trueValue : props.falseValue
+    }
+  }
+  initialCbModel()
 
   const { cbSize, isChecked, isDisabled, model, isLoading, clickEvent } = useCheckbox({
     cbModel,

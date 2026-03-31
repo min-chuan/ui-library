@@ -193,6 +193,19 @@
   </a-checkbox-group>
   {{ value7 }}
   <hr />
+
+  <h3>单个复选框-beforeChange 失败</h3>
+  <div>
+    <a-checkbox
+      v-model="value8"
+      label="北京市"
+      true-value="yes"
+      false-value="no"
+      :before-change="handleBeforeChange2"
+    ></a-checkbox>
+    <span>{{ value8 }}</span>
+  </div>
+  <hr />
 </template>
 
 <script setup lang="ts">
@@ -229,6 +242,16 @@
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve()
+      }, 1000)
+    })
+  }
+
+  /* 单个复选框-beforeChange 失败 */
+  const value8 = ref('yes')
+  const handleBeforeChange2 = (): Promise<void> => {
+    return new Promise((_resolve, reject) => {
+      setTimeout(() => {
+        reject()
       }, 1000)
     })
   }
