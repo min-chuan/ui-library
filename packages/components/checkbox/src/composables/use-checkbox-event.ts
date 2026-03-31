@@ -16,13 +16,17 @@ export const useCheckboxEvent = (params: Params) => {
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
   const clickEvent = (e: MouseEvent) => {
-    if (isGroupMode && groupProvide!.beforeChange.value) {
+    // 如果处于禁用或加载状态，不处理
+    if (isDisabled.value || isLoading.value) return
+
+    if (isGroupMode.value && groupProvide!.beforeChange.value) {
       e.preventDefault()
       groupProvide!.beforeChange.value().then(() => {
         model.value = !model.value
       })
       return
     }
+
     if (props.beforeChange) {
       // 阻止复选框选中状态的默认行为
       e.preventDefault()

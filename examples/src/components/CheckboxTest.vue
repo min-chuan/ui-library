@@ -169,6 +169,7 @@
   <h3>单个复选框-beforeChange</h3>
   <div>
     <a-checkbox v-model="value6" label="北京市" :before-change="handleBeforeChange"></a-checkbox>
+    <a-checkbox label="北京市" disabled :before-change="handleBeforeChange"></a-checkbox>
     <span>{{ value6 }}</span>
   </div>
   <hr />
