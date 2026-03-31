@@ -4,7 +4,7 @@
     ref="checkboxRef"
     :class="[
       ns.b(),
-      ns.is('checked', isChecked),
+      ns.is('checked', isChecked || indeterminate),
       ns.is('disabled', isDisabled || isLoading),
       ns.m(type),
       ns.m('size', cbSize),
@@ -30,8 +30,11 @@
           :icon="Loader"
           :class="[ns.e('icon-loading'), ns.is('loading-animate', isLoading)]"
         ></a-icon>
-        <!-- 小图标 -->
-        <a-icon v-else :icon="Check" :class="[ns.e('icon-check')]"></a-icon>
+        <template v-else>
+          <a-icon v-if="indeterminate" :icon="Minus" :class="[ns.e('icon-check')]"></a-icon>
+          <!-- 选中图标 -->
+          <a-icon v-else :icon="Check" :class="[ns.e('icon-check')]"></a-icon>
+        </template>
       </span>
     </span>
     <!-- label描述文本 -->
@@ -43,7 +46,7 @@
 
 <script setup lang="ts">
   import { useNamespace } from '@ui-library/hooks'
-  import { Check, Loader } from '@ui-library/icons'
+  import { Check, Loader, Minus } from '@ui-library/icons'
   import { useCheckbox } from './composables'
   import type { CheckboxProps, CheckboxValue } from './types'
 
