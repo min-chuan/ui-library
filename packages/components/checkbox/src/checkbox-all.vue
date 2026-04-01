@@ -5,6 +5,7 @@
       <ACheckbox
         v-model="isAllChecked"
         all
+        :disabled="disabled"
         :type="type"
         :size="size"
         :indeterminate="indeterminate"
@@ -16,7 +17,7 @@
 
     <!-- 可选项 -->
     <div :class="[ns.e('options')]"></div>
-    <ACheckboxGroup v-model="allModel" :size="size" :type="type">
+    <ACheckboxGroup v-model="allModel" :disabled="disabled" :size="size" :type="type">
       <slot></slot>
     </ACheckboxGroup>
   </div>
@@ -38,6 +39,7 @@
     size: undefined,
     type: undefined,
     text: '全选',
+    disabled: undefined,
   })
 
   /* 数据绑定 */

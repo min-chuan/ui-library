@@ -18,24 +18,25 @@ export const useCheckboxState = (params: Params) => {
   /* 主题类型 */
   const cbType = computed(() => {
     let type = 'default'
-    if (props.type) {
-      type = props.type
-    } else if (isGroupMode.value && groupProvide!.type.value) {
+    // 就近原则
+    if (isGroupMode.value && groupProvide!.type.value) {
       type = groupProvide!.type.value
+    } else if (props.type) {
+      type = props.type
     }
-    console.log('xxx', type)
     return type
   })
 
   /* 尺寸大小 */
   const cbSize = computed(() => {
-    if (props.size) {
-      return props.size
-    } else if (isGroupMode.value && groupProvide!.size.value) {
-      return groupProvide!.size.value
-    } else {
-      return 'default'
+    let size = 'default'
+    // 就近原则
+    if (isGroupMode.value && groupProvide!.size.value) {
+      size = groupProvide!.size.value
+    } else if (props.size) {
+      size = props.size
     }
+    return size
   })
 
   /* 选中状态 */
@@ -44,7 +45,16 @@ export const useCheckboxState = (params: Params) => {
   })
 
   /* 禁用状态 */
-  const isDisabled = computed(() => props.disabled)
+  const isDisabled = computed(() => {
+    let disabled = false
+    // 就远原则
+    if (props.disabled) {
+      disabled = props.disabled
+    } else if (isGroupMode.value && groupProvide!.disabled.value) {
+      disabled = groupProvide!.disabled.value
+    }
+    return disabled
+  })
 
   /* 加载状态 */
   const isLoading = ref(false)

@@ -55,7 +55,7 @@
     tag: 'label',
     label: undefined,
     checked: false,
-    disabled: false,
+    disabled: undefined,
     type: undefined,
     size: undefined,
     trueValue: true,

@@ -24,6 +24,7 @@ export interface CheckboxProps {
 export interface CheckboxGroupProps {
   size?: CheckboxSize
   type?: CheckboxType
+  disabled?: boolean
   beforeChange?: (newValue: CheckboxValue[], oldValue: CheckboxValue[]) => Promise<void>
 }
 
@@ -37,4 +38,5 @@ export interface CheckboxAllProps {
   size?: CheckboxSize
   type?: CheckboxType
   text?: string
+  disabled?: boolean
 }

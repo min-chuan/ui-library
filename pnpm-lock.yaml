@@ -81,12 +81,18 @@ importers:
       '@ui-library/components':
         specifier: workspace:^
         version: link:../packages/components
+      '@ui-library/hooks':
+        specifier: workspace:^
+        version: link:../packages/hooks
       '@ui-library/icons':
         specifier: workspace:^
         version: link:../packages/icons
       '@ui-library/theme':
         specifier: workspace:^
         version: link:../packages/theme
+      '@ui-library/utils':
+        specifier: workspace:^
+        version: link:../packages/utils
       vue:
         specifier: ^3.5.30
         version: 3.5.30(typescript@5.9.3)

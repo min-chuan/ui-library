@@ -236,7 +236,6 @@
   <hr />
 
   <h3>复选框 全选</h3>
-  <!-- 测试examples文件热更新 -->
   <a-checkbox-all
     v-model="value11"
     type="error"
@@ -245,6 +244,16 @@
     text="check all"
     @change="handleChange5"
   >
+    <a-checkbox value="beijing">北京市</a-checkbox>
+    <a-checkbox value="shanghai">上海市</a-checkbox>
+    <a-checkbox value="guangzhou">广州市</a-checkbox>
+    <a-checkbox value="shenzhen">深圳市</a-checkbox>
+    <a-checkbox value="hangzhou">杭州市</a-checkbox>
+  </a-checkbox-all>
+  <hr />
+
+  <h3>全选复选框 禁用</h3>
+  <a-checkbox-all v-model="value11" disabled type="success" @change="handleChange5">
     <a-checkbox value="beijing">北京市</a-checkbox>
     <a-checkbox value="shanghai">上海市</a-checkbox>
     <a-checkbox value="guangzhou">广州市</a-checkbox>
