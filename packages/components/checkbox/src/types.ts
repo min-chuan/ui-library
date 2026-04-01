@@ -29,3 +29,7 @@ export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {
   groupModel: ModelRef<CheckboxValue[]>
   changeEvent: (value: CheckboxValue[]) => void
 }
+
+export interface CheckboxAllProps {
+  direction?: 'vertical' | 'horizontal'
+}

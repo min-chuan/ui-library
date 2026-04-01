@@ -1,5 +1,5 @@
 <template>
-  <div :class="[ns.b()]">
+  <div :class="[ns.b(), ns.is('horizontal', isHorzontal)]">
     <!-- 全选 -->
     <div :class="[ns.e('label')]">
       <ACheckbox v-model="isAllChecked" all :indeterminate="indeterminate" @change="changeHandler">
@@ -20,11 +20,15 @@
 
   import { useNamespace } from '@ui-library/hooks'
   import { computed, ref, toRaw, watch, watchEffect, type VNode } from 'vue'
-  import type { CheckboxValue } from './types'
+  import type { CheckboxAllProps, CheckboxValue } from './types'
   defineOptions({
     name: 'a-checkbox-all',
   })
   const ns = useNamespace('checkbox-all')
+
+  const props = withDefaults(defineProps<CheckboxAllProps>(), {
+    direction: 'vertical',
+  })
 
   /* 数据绑定 */
   const allModel = defineModel<CheckboxValue[]>({ default: () => [] })
@@ -71,6 +75,9 @@
     }
     allModel.value = result
   }
+
+  /* direction */
+  const isHorzontal = computed(() => props.direction === 'horizontal')
 </script>
 
 <style scoped></style>
