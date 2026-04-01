@@ -3,13 +3,14 @@ import type { LooseRequired } from '@ui-library/utils/types/common'
 
 export type CheckboxSize = 'small' | 'default' | 'large'
 export type CheckboxValue = string | boolean | number
+export type CheckboxType = 'default' | 'primary' | 'success' | 'warning' | 'error'
 
 export interface CheckboxProps {
   tag?: string
   label?: string
   checked?: boolean
   disabled?: boolean
-  type?: 'default' | 'primary' | 'success' | 'warning' | 'error'
+  type?: CheckboxType
   size?: CheckboxSize
   trueValue?: CheckboxValue
   falseValue?: CheckboxValue
@@ -22,6 +23,7 @@ export interface CheckboxProps {
 
 export interface CheckboxGroupProps {
   size?: CheckboxSize
+  type?: CheckboxType
   beforeChange?: (newValue: CheckboxValue[], oldValue: CheckboxValue[]) => Promise<void>
 }
 
@@ -32,4 +34,7 @@ export type CheckboxGroupProvide = ToRefs<LooseRequired<CheckboxGroupProps>> & {
 
 export interface CheckboxAllProps {
   direction?: 'vertical' | 'horizontal'
+  size?: CheckboxSize
+  type?: CheckboxType
+  text?: string
 }

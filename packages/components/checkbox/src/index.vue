@@ -6,7 +6,7 @@
       ns.b(),
       ns.is('checked', isChecked || indeterminate),
       ns.is('disabled', isDisabled || isLoading),
-      ns.m(type),
+      ns.m(cbType),
       ns.m('size', cbSize),
       ns.is('loading', isLoading),
     ]"
@@ -56,7 +56,7 @@
     label: undefined,
     checked: false,
     disabled: false,
-    type: 'default',
+    type: undefined,
     size: undefined,
     trueValue: true,
     falseValue: false,
@@ -80,7 +80,7 @@
   }
   initialCbModel()
 
-  const { cbSize, isChecked, isDisabled, model, isLoading, clickEvent } = useCheckbox({
+  const { cbSize, cbType, isChecked, isDisabled, model, isLoading, clickEvent } = useCheckbox({
     cbModel,
   })
 

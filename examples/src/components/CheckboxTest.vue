@@ -236,7 +236,15 @@
   <hr />
 
   <h3>复选框 全选</h3>
-  <a-checkbox-all v-model="value11" direction="horizontal" @change="handleChange5">
+  <!-- 测试examples文件热更新 -->
+  <a-checkbox-all
+    v-model="value11"
+    type="error"
+    direction="horizontal"
+    size="large"
+    text="check all"
+    @change="handleChange5"
+  >
     <a-checkbox value="beijing">北京市</a-checkbox>
     <a-checkbox value="shanghai">上海市</a-checkbox>
     <a-checkbox value="guangzhou">广州市</a-checkbox>
@@ -245,28 +253,7 @@
   </a-checkbox-all>
   <hr />
 
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
-  <br />
+  <div style="height: 500px"></div>
 </template>
 
 <script setup lang="ts">

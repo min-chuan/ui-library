@@ -15,6 +15,18 @@ export const useCheckboxState = (params: Params) => {
   const instance = useCurrentInstance<CheckboxPropsInner>()
   const props = instance.props
 
+  /* 主题类型 */
+  const cbType = computed(() => {
+    let type = 'default'
+    if (props.type) {
+      type = props.type
+    } else if (isGroupMode.value && groupProvide!.type.value) {
+      type = groupProvide!.type.value
+    }
+    console.log('xxx', type)
+    return type
+  })
+
   /* 尺寸大小 */
   const cbSize = computed(() => {
     if (props.size) {
@@ -39,6 +51,7 @@ export const useCheckboxState = (params: Params) => {
 
   return {
     cbSize,
+    cbType,
     isChecked,
     isDisabled,
     isLoading,

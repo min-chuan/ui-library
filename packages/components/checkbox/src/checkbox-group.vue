@@ -1,5 +1,6 @@
 <template>
   <div :class="[ns.b()]">
+    <!-- 测试热更新 - 工作区包修改 -->
     <slot></slot>
   </div>
 </template>

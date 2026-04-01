@@ -2,14 +2,21 @@
   <div :class="[ns.b(), ns.is('horizontal', isHorzontal)]">
     <!-- 全选 -->
     <div :class="[ns.e('label')]">
-      <ACheckbox v-model="isAllChecked" all :indeterminate="indeterminate" @change="changeHandler">
-        全选
+      <ACheckbox
+        v-model="isAllChecked"
+        all
+        :type="type"
+        :size="size"
+        :indeterminate="indeterminate"
+        @change="changeHandler"
+      >
+        {{ text }}
       </ACheckbox>
     </div>
 
     <!-- 可选项 -->
     <div :class="[ns.e('options')]"></div>
-    <ACheckboxGroup v-model="allModel">
+    <ACheckboxGroup v-model="allModel" :size="size" :type="type">
       <slot></slot>
     </ACheckboxGroup>
   </div>
@@ -28,6 +35,9 @@
 
   const props = withDefaults(defineProps<CheckboxAllProps>(), {
     direction: 'vertical',
+    size: undefined,
+    type: undefined,
+    text: '全选',
   })
 
   /* 数据绑定 */

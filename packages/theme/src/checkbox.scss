@@ -14,6 +14,8 @@
   cursor: pointer;
   user-select: none;
 
+  /* 测试CSS热更新 - 添加测试注释 */
+
   // hover状态
   &:hover {
     #{fn.getVarName('checkbox', 'border-color')}: var(#{fn.getVarName('border-color', 'hover')});
@@ -113,6 +115,7 @@
   // label描述文本
   @include mixins.e('label') {
     /* 变量: color/font-size */
+    white-space: nowrap;
     margin-left: 8px;
     color: var(#{fn.getVarName('checkbox', 'text-color')});
     line-height: 1;
